@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.35" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.37" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.35 · Sistema do Dojo</title>
+<title>Arandu v3.3.37 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Arandu v3.3.35">
-<meta name="application-name" content="Arandu v3.3.35">
+<meta name="apple-mobile-web-app-title" content="Arandu v3.3.37">
+<meta name="application-name" content="Arandu v3.3.37">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI5IiBmaWxsPSIjMDAwMDAwIi8+CiAgPGcgZmlsbD0iI2NmNGEzMCI+CiAgICA8IS0tIGthc2FnaTogYSB2aWdhIGN1cnZhIGRvIHRvcG8sIGNvbSBhcyBwb250YXMgbGV2YW50YWRhcyAtLT4KICAgIDxwYXRoIGQ9Ik02LjQgNy42YzQuNiAyLjEgOS40IDMuMSAxMy42IDMuMXM5LS45OSAxMy42LTMuMWMuNiAxLjEuOSAyIC45IDIuOS00LjcgMi4xLTkuNSAzLjItMTQuNSAzLjJTMTEgMTIuNiA2LjMgMTAuNWMwLS45LjAtMS44LjEtMi45eiIvPgogICAgPHJlY3QgeD0iOC4yIiB5PSIxMi40IiB3aWR0aD0iMjMuNiIgaGVpZ2h0PSIyLjkiIHJ4PSIxLjIiLz4KICAgIDxyZWN0IHg9IjEyLjQiIHk9IjE1LjMiIHdpZHRoPSI0LjIiIGhlaWdodD0iNC42Ii8+CiAgICA8cmVjdCB4PSIyMy40IiB5PSIxNS4zIiB3aWR0aD0iNC4yIiBoZWlnaHQ9IjQuNiIvPgogICAgPHJlY3QgeD0iNS40IiB5PSIxOS45IiB3aWR0aD0iMjkuMiIgaGVpZ2h0PSIzLjEiIHJ4PSIxLjMiLz4KICAgIDxwYXRoIGQ9Ik0xMi45IDE1LjNoMy4yYzAgNi42LjUgMTIuNiAxLjUgMTguMWgtNC42YzEtNS42IDEuNS0xMS42LS4xLTE4LjF6Ii8+CiAgICA8cGF0aCBkPSJNMjMuOSAxNS4zaDMuMmMtMS42IDYuNS0xLjEgMTIuNS0uMSAxOC4xaC00LjZjMS01LjUgMS41LTExLjUgMS41LTE4LjF6Ii8+CiAgPC9nPgo8L3N2Zz4=">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -494,6 +494,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
   background: var(--neg-soft); color: var(--neg);
   font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
 }
+/* na sidebar web o badge de pendência também é sólido: fundo vermelho, número branco */
+.sidebar .nav-badge{ background: #d92d20; color: #fff; font-weight: 800; }
 
 .sidebar-foot{ margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 .user-card{
@@ -1300,7 +1302,10 @@ dialog.sheet[open]{
 /* menu de páginas (popover do topo, só no mobile) */
 .nav-pop{
   position: fixed; top: calc(54px + 8px); right: 12px; left: auto;
-  margin: 0; width: 208px; padding: 7px;
+  margin: 0; width: 208px; padding: 7px; box-sizing: border-box;
+  /* popover nativo abre com largura de encaixe: sem esta linha o canto direito
+     era ignorado e o menu pousava no meio da tela */
+  inset: calc(54px + 8px) var(--shell-pad, 18px) auto auto;
   border: 1px solid var(--line); border-radius: var(--r-m);
   background: var(--surface);
   box-shadow: var(--shadow-3);
@@ -1321,9 +1326,12 @@ dialog.sheet[open]{
 .nav-pop a[aria-current="page"]{ background: var(--accent-soft); color: var(--accent-ink); }
 .nav-pop a[aria-current="page"] svg{ color: var(--accent-ink); }
 .nav-pop-badge{
-  margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px;
+  margin-left: auto; min-width: 19px; height: 19px; padding: 0 6px;
   display: grid; place-items: center; border-radius: var(--r-full);
-  background: var(--neg); color: #fff; font-size: 10px; font-weight: 700;
+  /* sempre vermelho, nos dois temas: é contagem de pendência, não decoração.
+     O hex fixo evita o --neg do tema escuro, que é um coral claro. */
+  background: #d92d20; color: #fff; font-size: 10.5px; font-weight: 800;
+  font-variant-numeric: tabular-nums; letter-spacing: .01em;
 }
 .nav-pop-sep{ display: block; height: 1px; background: var(--line-soft); margin: 6px 4px; }
 .nav-pop-status{
@@ -1446,6 +1454,47 @@ html[data-theme="dark"] .cell-coh[data-l="4"]{ color: #0b0c0e; }
 .kpi-grid{
   display: grid; gap: 16px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+}
+.kpi-grid--resumo{ grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+@media (max-width: 420px){ .kpi-grid--resumo{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ---------- resumo da base de alunos: um cartão, seis números ----------
+   Fica no cabeçalho da página, acima de Nova matrícula, e ocupa a linha
+   inteira (o cabeçalho é um flex-wrap: o cartão desce para a linha de baixo,
+   antes dos botões). É um cartão arrastável como os outros da web. */
+.page-head > .resumo-alunos{ flex: 1 1 100%; order: 9; margin-top: 4px; }
+/* no celular o resumo vem antes dos botões: título, resumo, depois as ações */
+@media (max-width: 900px){
+  .page-head{ row-gap: 12px; }
+  .page-head > .ph-txt{ order: 1; flex: 1 1 100%; }
+  .page-head > .resumo-alunos{ order: 2; flex: 1 1 100%; margin-top: 0; }
+  .page-head > .page-actions{ order: 3; flex: 1 1 100%; }
+}
+.resumo-alunos{ padding: 14px 16px; }
+.resumo-grid{
+  display: grid; gap: 14px 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.resumo-item{ display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.resumo-lbl{
+  font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.resumo-val{
+  font-family: var(--font-display); font-size: 22px; line-height: 1.05;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.resumo-item small{
+  font-size: 10.5px; line-height: 1.25; color: var(--ink-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@media (max-width: 900px){
+  .resumo-alunos{ padding: 13px 14px; }
+  .resumo-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px 8px; }
+  .resumo-val{ font-size: 21px; }
+}
+@media (max-width: 360px){
+  .resumo-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media(max-width: 420px){
   .kpi-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1889,13 +1938,6 @@ html[data-theme="dark"] .belt-svg{
    Calendário de frequência do mês (página Frequência)
    ------------------------------------------------------------ */
 .cal-card{ margin-bottom: 0; }
-/* dia futuro: uma interrogação no lugar de "confirmar treino" */
-.cal-off-label--interro{
-  font-family: var(--font-display); font-size: 15px; line-height: 1;
-  letter-spacing: 0; opacity: .5;
-}
-.cal-day.is-future .cal-off-label--interro{ opacity: .62; }
-.cal-day.is-future:hover .cal-off-label--interro{ opacity: 1; }
 .cal-card .card-head{ align-items: flex-start; }
 .cal-grid{
   display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -1989,22 +2031,74 @@ html[data-theme="dark"] .belt-svg{
   .cal-day{ padding: 5px 1px 4px; }
   .cal-day .cal-num{ font-size: 9.5px; }
 }
-/* dia futuro com aula prevista: treino agendado, clicável para abrir e confirmar */
+/* dia futuro com aula prevista: mesmo tom da célula, borda cinza claro igual à
+   dos outros dias — nada de âmbar, que lia como "pendente" */
 .cal-day.is-agendado{
-  background: var(--surface);
+  background: var(--surface-2);
   background-image: none;
-  border-color: color-mix(in srgb, var(--warn) 42%, var(--line));
+  border-color: var(--line-soft);
   color: var(--ink-2);
   cursor: pointer;
 }
+.cal-day.is-agendado:hover{ border-color: var(--line); }
+/* mapa de calor desligado: dia com aula prevista fica igual a um dia comum */
+.cal-day.is-neutro{ border-color: var(--line-soft); }
+
+/* pontos das turmas (vermelho = Adulto, azul = Kids) nos dias em que elas treinam */
+.cal-dots{
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  margin-block: auto;
+}
+.cal-dots.is-single{ gap: 0; }
+.cal-dot{
+  display: block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--line); flex: none;
+}
+.cal-dot--adulto{ background: var(--adulto); }
+.cal-dot--kids{ background: var(--kids); }
+.cal-foot .cal-dot{ width: 8px; height: 8px; }
+.cal-chip--dots{ gap: 5px; }
+.cal-chip--dots .cal-dot{ margin-right: 1px; }
+.cal-chip--dots .cal-dot:first-of-type{ margin-left: 1px; }
+
+/* chaveamento do mapa de calor, embaixo do calendário */
+.cal-switch-row{
+  display: flex; justify-content: center;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft);
+}
+.cal-switch{
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 40px; padding: 7px 12px 7px 8px;
+  border: 1px solid var(--line-soft); border-radius: var(--r-full);
+  background: var(--surface-2); color: var(--ink-2); text-align: left;
+  transition: border-color .16s var(--ease), background .16s var(--ease);
+}
+.cal-switch:hover{ border-color: var(--line); }
+.cal-switch-track{
+  position: relative; width: 34px; height: 20px; flex: none;
+  border-radius: var(--r-full); background: color-mix(in srgb, var(--ink-3) 32%, var(--surface));
+  transition: background .18s var(--ease);
+}
+.cal-switch-track i{
+  position: absolute; top: 3px; left: 3px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
+  transition: transform .18s var(--ease);
+}
+.cal-switch.is-on .cal-switch-track{ background: var(--accent); }
+.cal-switch.is-on .cal-switch-track i{ transform: translateX(14px); }
+.cal-switch-txt{
+  display: flex; flex-direction: column; gap: 1px;
+  font-size: 12px; font-weight: 650; line-height: 1.2;
+}
+.cal-switch-txt small{
+  font-size: 10px; font-weight: 500; letter-spacing: .01em;
+  color: var(--ink-3);
+}
+.cal-switch:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 .cal-day.is-agendado .cal-num{ color: var(--ink-2); }
 .cal-day.is-future:not(.is-off):not(.is-agendado){ cursor: pointer; }
-.cal-off-label--agenda{
-  font-size: 8px; letter-spacing: .04em; line-height: 1.25;
-  color: color-mix(in srgb, var(--warn) 88%, transparent);
-  text-align: center;
-}
-@media (max-width: 480px){ .cal-off-label--agenda{ font-size: 7px; } }
+
 
 /* dia de semana com aula prevista e nenhuma presença: sem barras, só o aviso no centro */
 .cal-day.is-vazio{ justify-content: center; }
@@ -2027,6 +2121,11 @@ html[data-theme="dark"] .belt-svg{
 .cal-day.is-empty{
   background: var(--surface-2); color: var(--ink-3);
   box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+/* o mapa de calor desligado manda na cara do dia: vale até sobre .is-empty */
+.cal-day.is-neutro{
+  background: var(--surface-2); background-image: none;
+  border-color: var(--line-soft); box-shadow: none; color: var(--ink-2);
 }
 .cal-foot i{ width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex: none; }
 .cal-foot i.lv1{ background: transparent; border: 1.5px solid color-mix(in srgb, var(--cal-weak) 85%, var(--line)); }
@@ -2062,11 +2161,10 @@ html[data-theme="dark"] .belt-svg{
 
 /* mobile: menu de páginas em duas colunas, cabe na tela sem rolar */
 @media (max-width: 480px){
-  /* 30% mais estreito: eram 300px (quase a tela toda), agora 210px.
-     Continua centralizado na tela — só a largura mudou. */
+  /* 30% mais estreito (210px) e encostado no canto direito, sob o botão do menu. */
   .nav-pop{
-    width: min(210px, calc(100vw - 32px));
-    left: 0; right: 0; margin-inline: auto;   /* sempre no centro horizontal */
+    width: min(210px, calc(100vw - 24px));
+    left: auto; right: 12px; margin: 0;       /* canto direito da tela */
   }
   /* uma coluna só: ler de cima para baixo é mais rápido que varrer duas */
   .nav-pop-list{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -2111,41 +2209,86 @@ html[data-theme="dark"] .belt-svg{
 /* ------------------------------------------------------------
    Alunos no celular: filtros atrás de um botão e cartão enxuto
    ------------------------------------------------------------ */
+/* ---------- filtros de Alunos: botão ao lado de Nova matrícula e um painel
+   que abre POR CIMA da lista. Aberto, o painel não empurra mais o botão nem
+   estica a página: a lista fica no lugar. Na web é um popover ancorado no
+   botão; no celular, uma janela fixa encostada no topo. ---------- */
+.filtros-card{ position: relative; margin: 0; }
 .filtros-toggle{ display: none; }
+.btn--filtros{
+  min-height: 38px; padding: 0 13px; gap: 7px;
+  font-size: 13px; font-weight: 650; color: var(--ink-2);
+}
+.btn--filtros svg{ color: var(--ink-3); }
+.btn--filtros[aria-expanded="true"]{
+  border-color: var(--accent);
+  background: var(--accent-soft); color: var(--accent-ink);
+}
+.btn--filtros[aria-expanded="true"] svg{ color: var(--accent-ink); }
+.filtros-caret{ display: inline-flex; margin-left: 1px; opacity: .7; transition: transform .18s var(--ease); }
+.filtros-caret.is-open{ transform: rotate(180deg); }
+.filtros-count{
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-full);
+  display: inline-grid; place-items: center;
+  background: var(--accent); color: var(--accent-contrast);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+}
+.filtros-wrap{ display: none; }
+.filtros-wrap.is-open{
+  display: block;
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
+  width: min(620px, calc(100vw - 48px));
+  padding: 13px 14px 14px;
+  border: 1px solid var(--line); border-radius: var(--r-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-3);
+}
+.filtros-head{ display: none; }
+/* a cortina escurece a página e fecha o painel ao toque — só no celular */
+.filtros-scrim{ display: none; }
+@media (max-width: 900px){
+  .filtros-scrim{
+    display: block; position: fixed; inset: 0; z-index: 55;
+    /* só escurece: desfoque deixava a página com cara de borrão */
+    background: color-mix(in srgb, var(--canvas) 55%, transparent);
+    animation: pop-in .14s var(--ease);
+  }
+  .filtros-wrap.is-open{ z-index: 60; }
+}
+/* na web os filtros continuam abertos, como sempre foram: só o celular
+   precisa do painel sobreposto. O botão Filtros é coisa de tela pequena. */
+@media (min-width: 901px){
+  .btn--filtros{ display: none; }
+  .filtros-wrap{ display: block; }
+}
 .quebra-cartao{ display: none; }
 .row-info{ display: none; }
 @media (max-width: 900px){
-  /* Botão de Filtros compacto, do tamanho do texto: sem cartão em volta e
-     sem ocupar a largura toda (antes parecia um campo vazio gigante). */
+  /* painel fixo: encostado no topo, sobre a lista, com rolagem própria */
+  .filtros-card{ margin: 0; }
+  .filtros-wrap.is-open{
+    position: fixed; inset: calc(var(--topbar-h) + 8px) 12px auto 12px;
+    width: auto; max-height: calc(100dvh - var(--topbar-h) - 30px);
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 12px 13px 14px; border-radius: var(--r-m);
+    background: var(--surface-2);
+    border-color: var(--line-strong, var(--line));
+    box-shadow: var(--shadow-3);
+  }
+  .filtros-head{
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; padding-bottom: 9px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .filtros-head b{ font-size: 12px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .filtros-head-actions{ display: flex; align-items: center; gap: 4px; }
   .filtros-card{ margin-bottom: 12px; }
-  .filtros-toggle{
-    display: inline-flex; align-items: center; gap: 7px;
-    width: auto; min-height: 36px; padding: 0 12px 0 10px;
-    border: 1px solid var(--line); border-radius: var(--r-full);
-    background: var(--surface);
-    font-size: 12.5px; font-weight: 650; color: var(--ink-2);
-  }
-  .filtros-toggle[aria-expanded="true"]{ border-color: var(--accent); color: var(--ink); background: var(--accent-soft); }
-  .filtros-toggle svg{ width: 14px; height: 14px; color: var(--ink-3); }
-  .filtros-toggle[aria-expanded="true"] svg{ color: var(--accent-ink); }
-  .filtros-count{
-    min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-full);
-    display: inline-grid; place-items: center;
-    background: var(--accent); color: var(--accent-contrast);
-    font-family: var(--font-mono); font-size: 10px; font-weight: 700;
-  }
-  .filtros-caret{ display: inline-flex; margin-left: 1px; opacity: .7; transition: transform .18s var(--ease); }
-  .filtros-caret.is-open{ transform: rotate(180deg); }
-  .filtros-host{ display: none; }
+  .filtros-toggle{ display: inline-flex; align-items: center; min-height: 36px; }
+  .btn--filtros{ min-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: var(--r-full); }
   /* ordem no painel: busca + inverter na 1ª linha, chips de ordenação na 2ª */
   .filtros-host .search{ order: 1; flex: 1 1 0 !important; min-width: 0 !important; }
   .filtros-host .filtros-dir{ order: 2; flex: none; }
   .filtros-host .seg{ order: 3; flex: 0 0 100%; }
-  .filtros-host.is-open{
-    display: block; margin-top: 10px; padding: 13px 14px;
-    border: 1px solid var(--line-soft); border-radius: var(--r-s);
-    background: var(--surface);
-  }
   .row-info{
     display: block; font-size: 11.5px; color: var(--ink-3);
     margin-top: 3px; line-height: 1.35;
@@ -2691,15 +2834,14 @@ body.is-dragging [data-card].is-draggable:hover{ box-shadow: none !important; }
 .user-chip .who small{ font-size: 10.5px; color: var(--ink-dim); line-height: 1.1; white-space: nowrap; }
 .user-chip svg{ color: var(--ink-dim); flex: none; }
 /* no celular o login mora dentro do menu de páginas (ocupa a linha inteira) */
-.nav-pop-list hr{ grid-column: 1 / -1; width: 100%; margin: 6px 0 2px; border: 0; border-top: 1px solid var(--line-soft); }
-.nav-pop-list .nav-pop-user{ grid-column: 1 / -1; }
+.nav-pop-list{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .nav-pop-user .who small{ white-space: normal; }
 @media (max-width: 900px){
   .user-chip{ display: none; }
 }
 .nav-pop-user{
   display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-  margin-top: 6px; padding: 9px 10px; border-radius: 10px;
+  padding: 9px 10px; border-radius: 10px;
   border: 1px solid var(--line-soft); background: var(--surface-2); color: var(--ink); cursor: pointer;
 }
 .nav-pop-user .who{ display: flex; flex-direction: column; gap: 1px; min-width: 0; }
@@ -3046,10 +3188,13 @@ html[data-theme="light"] .porta-box{
     justify-content: flex-start; gap: 8px;
     width: 100%; flex-wrap: wrap;
   }
-  /* a ordem visual: Nova matrícula · Filtros */
-  .page-head .page-actions .btn--primary{ order: 1; }
-  .page-head .page-actions .filtros-card{ order: 2; margin: 0; }
-  .page-head .page-actions .filtros-toggle{ min-height: 36px; }
+  /* a ordem visual: Nova matrícula · Filtros, sempre na mesma linha */
+  /* só a página Alunos (a que tem o botão Filtros) trava os botões numa linha */
+  .page-head .page-actions:has(.btn--filtros){ flex-wrap: nowrap !important; gap: 8px; }
+  .page-head .page-actions .btn--primary{ order: 1; flex: 1 1 auto; min-width: 0; }
+  .page-head .page-actions .btn--filtros{ order: 2; flex: 0 0 auto; white-space: nowrap; }
+  .page-head .page-actions .btn--primary,
+  .page-head .page-actions .btn--filtros{ min-height: 40px; }
 
   /* Nova matrícula: fundo tingido com o acento, sem o bloco branco */
   .page-head .page-actions .btn--primary{
@@ -3068,32 +3213,26 @@ html[data-theme="light"] .porta-box{
 
 
 /* ------------------------------------------------------------
-   Celular · botão de tema saiu da barra do topo e vive no menu de
-   páginas, logo abaixo de Ajustes. Na web ele continua na sidebar.
+   Celular · o tema não vive no menu de páginas nem na barra do topo:
+   fica na página Ajustes > Aparência. Na web segue na sidebar.
    ------------------------------------------------------------ */
 .desk-only-tema{ display: grid; }
 @media (max-width: 900px){ .desk-only-tema{ display: none; } }
 
-.nav-pop-tema{
-  display: flex; align-items: center; gap: 8px;
-  width: 100%; min-height: 38px; padding: 8px 10px;
-  border-radius: var(--r-xs);
-  font-size: 12px; font-weight: 600; color: var(--ink-2); text-align: left;
+
+
+/* Alunos no celular: Nova matrícula e Filtros na mesma linha e com a mesma
+   altura — o par fica alinhado mesmo quando o botão de filtros tem contador. */
+@media (max-width: 900px){
+  .page-head .page-actions .btn--primary,
+  .page-head .page-actions .btn--filtros{ min-height: 40px; align-self: center; }
 }
-.nav-pop-tema svg{ width: 15px; height: 15px; color: var(--ink-3); flex: none; }
-.nav-pop-tema span{ flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nav-pop-tema small{
-  font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--ink-3); font-weight: 700;
-}
-.nav-pop-tema:hover{ background: var(--surface-2); color: var(--ink); }
-.nav-pop-tema:hover svg{ color: var(--accent); }
 
 </style>
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.35 "" · build 2026-12-01 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.37 "" · build 2026-12-01 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4223,7 +4362,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.35', build: 'no' };
+const APP = { version: '3.3.37', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -4306,7 +4445,7 @@ const BELTS_BY_GROUP = {
 };
 const GROUPS = {
   Adulto: { label: 'Adulto', days: [1, 2, 3, 4, 5], start: '19:10', end: '21:00', note: 'seg a sex · 19:10 às 21:00' },
-  Kids: { label: 'Kids', days: [1, 2, 3, 4, 5], start: '18:00', end: '19:00', note: 'seg a sex · 18:00 às 19:00' }
+  Kids: { label: 'Kids', days: [1, 3, 5], start: '18:00', end: '19:00', note: 'seg, qua e sex · 18:00 às 19:00' }
 };
 const PLANS = ['Mensal', 'Trimestral', 'Semestral'];
 const METHODS = ['Pix', 'Dinheiro', 'Cartão de crédito', 'Cartão de débito', 'Transferência'];
@@ -5204,7 +5343,9 @@ const UI = {
     /* ordem dos cartões por página/aba: { 'frequencia': ['calendario-mes', ...] } */
     cardOrder: (() => { try { return JSON.parse(AranduStore.ler('arandu.cardOrder') || '{}') || {}; } catch (_) { return {}; } })(),
     freqDate: TODAY_ISO,
-    freqGroup: 'todas'
+    freqGroup: 'todas',
+    /* mapa de calor do calendário: ligado por padrão; a escolha fica no aparelho */
+    calHeat: AranduStore.ler('arandu.calHeat') !== 'off'
   }
 };
 
@@ -5485,12 +5626,25 @@ function montarShellCardapio() {
   if (typeof shellHTML !== 'function') return;
   if (!document.querySelector('.shell')) return;
   const host = document.querySelector('.shell');
+  if (!host) return;
   const rolou = window.scrollY;
-  host.outerHTML = shellHTML();
-  if (typeof navPopEl !== 'undefined') {
-    const novo = document.getElementById('navPopover');
-    if (typeof setNavPop === 'function') setNavPop(novo);
-  }
+  /* Trocar o outerHTML do .shell levava junto o #pageHost — o conteúdo da página
+     (o calendário, a lista de alunos) sumia até o próximo render. Agora a casca
+     é reconstruída à parte e só o cabeçalho/sidebar/menu entram no lugar. */
+  const novo = document.createElement('div');
+  novo.innerHTML = shellHTML();
+  const nova = novo.querySelector('.shell');
+  const antigoTopo = host.querySelector('.topbar');
+  const antigoLateral = host.querySelector('.sidebar');
+  if (!nova) return;
+  if (antigoTopo) antigoTopo.replaceWith(nova.querySelector('.topbar') || antigoTopo);
+  if (antigoLateral) antigoLateral.replaceWith(nova.querySelector('.sidebar') || antigoLateral);
+  /* o menu de páginas vive fora da barra (popover nativo) e também é trocado */
+  const antigoPop = document.getElementById('navPopover');
+  const novoPop = nova.querySelector('#navPopover');
+  if (antigoPop && novoPop) antigoPop.replaceWith(novoPop);
+  const pop = document.getElementById('navPopover');
+  if (typeof setNavPop === 'function') setNavPop(pop);
   if (typeof atualizarConexao === 'function') atualizarConexao();
   window.scrollTo({ top: rolou, behavior: 'instant' in window ? 'instant' : 'auto' });
 }
@@ -6008,34 +6162,32 @@ function shellHTML() {
             </button>
             <button class="icon-btn menu-btn mobile-only-flex" type="button" id="menuBtn"
               popovertarget="navPopover" aria-label="Menu de páginas" aria-expanded="false">${icon('menu', 20)}</button>
-            <div popover id="navPopover" class="nav-pop">
-              <span class="nav-pop-title">Ir para</span>
-              <div class="nav-pop-list">
-              ${NAV_MAIN.concat(NAV_MANAGE).map(n => `
-                <a href="#${n.page}" data-act="nav" data-page="${n.page}" ${UI.page === n.page ? 'aria-current="page"' : ''}>
-                  ${icon(n.icon, 17)}<span>${n.label}</span>
-                  ${n.page === 'financeiro' && badgeOpen ? `<span class="nav-pop-badge">${badgeOpen}</span>` : ''}
-                </a>`).join('')}
-              <button class="nav-pop-tema" type="button" data-act="toggle-theme"
-                      aria-label="Alternar tema (${UI.theme === 'dark' ? 'claro' : 'escuro'})">
-                ${icon(UI.theme === 'dark' ? 'sun' : 'moon', 17)}
-                <span>Tema ${UI.theme === 'dark' ? 'claro' : 'escuro'}</span>
-              </button>
-              <hr>
-              <button class="nav-pop-user" type="button" data-act="open-menu">
-                <span class="avatar">${esc(initials(usuarioAtual().nome))}</span>
-                <span class="who"><b>${esc(usuarioAtual().nome)}</b><small>${esc(usuarioAtual().papel)}</small></span>
-              </button>
-              </div>
-              <span class="nav-pop-sep"></span>
-              <span class="nav-pop-status"><i class="nav-pop-live" id="aoVivoTopo"></i>${db.students.length} alunos · ${db.payments.length} mensalidades</span>
-            </div>
           </div>
         </div>
       </header>
       <div class="main-inner" id="pageHost" tabindex="-1"></div>
     </main>
   </div>
+
+    <div popover id="navPopover" class="nav-pop">
+      <span class="nav-pop-title">Ir para</span>
+      <div class="nav-pop-list">
+      ${NAV_MAIN.concat(NAV_MANAGE).map(n => `
+        <a href="#${n.page}" data-act="nav" data-page="${n.page}" ${UI.page === n.page ? 'aria-current="page"' : ''}>
+          ${icon(n.icon, 17)}<span>${n.label}</span>
+          ${n.page === 'financeiro' && badgeOpen ? `<span class="nav-pop-badge">${badgeOpen}</span>` : ''}
+        </a>`).join('')}
+      </div>
+      <span class="nav-pop-sep"></span>
+      <div class="nav-pop-list">
+      <button class="nav-pop-user" type="button" data-act="open-menu">
+        <span class="avatar">${esc(initials(usuarioAtual().nome))}</span>
+        <span class="who"><b>${esc(usuarioAtual().nome)}</b><small>${esc(usuarioAtual().papel)}</small></span>
+      </button>
+      </div>
+      <span class="nav-pop-sep"></span>
+      <span class="nav-pop-status"><i class="nav-pop-live" id="aoVivoTopo"></i>${db.students.length} alunos · ${db.payments.length} mensalidades</span>
+    </div>
 
   <div class="toast-host" id="toastHost" aria-live="polite"></div>
 
@@ -6370,6 +6522,32 @@ function viewAlunos() {
   /* corte de risco usado pelos filtros e pela visibilidade do chip */
   const riskCut = riskCutAtual();
 
+  /* ---------- resumo geral da base: um cartão, só dado que existe ---------- */
+  const base = db.students;
+  const ativosBase = base.filter(s => s.status === 'Ativo');
+  const inativosBase = base.filter(s => s.status !== 'Ativo');
+  const bolsistas = base.filter(s => s.bolsa).length;
+  const azuis = ativosBase.filter(s => s.belt === 'Azul').length;
+  const brancas = ativosBase.filter(s => s.belt === 'Branca').length;
+  const idades = base.map(s => Number(s.age)).filter(n => n > 0);
+  const idadeMedia = idades.length ? idades.reduce((a, b) => a + b, 0) / idades.length : 0;
+  const item = (label, valor, nota = '') => `<div class="resumo-item">
+      <span class="resumo-lbl">${label}</span>
+      <b class="resumo-val">${valor}</b>
+      ${nota ? `<small>${nota}</small>` : ''}
+    </div>`;
+  const resumoBase = `
+  <section class="card resumo-alunos" data-card="resumo-alunos" aria-label="Resumo da base de alunos">
+    <div class="resumo-grid">
+      ${item('Cadastrados', base.length, `${ativosBase.length} ativos`)}
+      ${item('Inativos', inativosBase.length, base.length ? `${pct(inativosBase.length / base.length)} da base` : '—')}
+      ${item('Bolsistas', bolsistas, bolsistas === 1 ? 'isento' : 'isentos')}
+      ${item('Faixa azul', azuis, 'na base')}
+      ${item('Faixa branca', brancas, ativosBase.length ? `${pct(brancas / ativosBase.length)} dos ativos` : 'sem ativos')}
+      ${item('Idade média', idadeMedia ? idadeMedia.toFixed(1).replace('.', ',') : '—', 'anos')}
+    </div>
+  </section>`;
+
   return `
   <div class="page-head">
     <div class="ph-txt">
@@ -6379,12 +6557,26 @@ function viewAlunos() {
     </div>
     <div class="page-actions">
       <button class="btn btn--primary" type="button" data-act="new-student">${icon('userPlus', 15)} Nova matrícula</button>
-      <div class="filtros-card filtros-card--head">
-    <button class="filtros-toggle" type="button" data-act="toggle-filtros" aria-expanded="${!!UI.filters.alunosOpen}" aria-controls="filtrosHost">
-      ${icon('filter', 15)}<span>Filtros</span>${filterCount(flt) ? `<span class="filtros-count">${filterCount(flt)}</span>` : ''}
-      <span class="filtros-caret ${UI.filters.alunosOpen ? 'is-open' : ''}">${icon('chevronDown', 15)}</span>
-    </button>
-    <div class="filtros-host ${UI.filters.alunosOpen ? 'is-open' : ''}" id="filtrosHost">
+      <button class="btn btn--filtros filtros-toggle" type="button" data-act="toggle-filtros"
+        aria-expanded="${!!UI.filters.alunosOpen}" aria-controls="filtrosHost">
+        ${icon('filter', 15)}<span>Filtros</span>${filterCount(flt) ? `<span class="filtros-count">${filterCount(flt)}</span>` : ''}
+        <span class="filtros-caret ${UI.filters.alunosOpen ? 'is-open' : ''}">${icon('chevronDown', 15)}</span>
+      </button>
+    </div>
+    ${resumoBase}
+  </div>
+  ${UI.filters.alunosOpen ? '<div class="filtros-scrim" data-act="toggle-filtros" aria-hidden="true"></div>' : ''}
+
+  <div class="filtros-card filtros-card--head card--flush">
+    <div class="filtros-wrap ${UI.filters.alunosOpen ? 'is-open' : ''}">
+    <div class="filtros-host" id="filtrosHost" role="group" aria-label="Filtros e busca de alunos">
+      <div class="filtros-head">
+        <b>Filtros</b>
+        <span class="filtros-head-actions">
+          ${filterCount(flt) ? `<button class="btn btn--sm btn--ghost" type="button" data-act="clear-filters">Limpar</button>` : ''}
+          <button class="icon-btn" type="button" data-act="toggle-filtros" aria-label="Fechar filtros">${icon('close', 15)}</button>
+        </span>
+      </div>
     <div class="row row-wrap" style="gap:10px">
       <div class="search" style="flex:1;min-width:200px">
         ${icon('search', 15)}
@@ -6428,7 +6620,6 @@ function viewAlunos() {
       ${db.students.some(s => (Stats.riskOf(s)?.score || 0) >= riskCut) ? chip('risk', '1', 'Risco de saída') : ''}${chip('open', '1', 'Com pendência')}
       ${flt.belt ? `<button class="chip is-on" type="button" data-act="filter" data-key="belt" data-val="">${esc(flt.belt)} ${icon('close', 11)}</button>` : ''}
     </div>
-      </div>
     </div>
   </div>
 
@@ -6893,9 +7084,15 @@ function viewFrequencia() {
     const adulto = porTurma('Adulto'), kids = porTurma('Kids');
     const n = presentes.length;
     const rate = n / Math.max(1, Stats.activeStudents().length);
+    /* treino previsto por turma naquele dia da semana (Kids não treina toda semana) */
+    const turmasDoDia = ['Adulto', 'Kids'].filter(g => GROUPS[g].days.includes(wd));
+    /* mapa de calor ligado/desligado pelo chaveamento abaixo do calendário */
+    const calor = UI.filters.calHeat !== false;
     /* o calor virou BORDA: 4 níveis de intensidade */
-    const mark = !aula || future ? 'off' : n === 0 ? 'empty' : rate >= 0.6 ? (rate >= 0.8 ? 4 : 3) : rate >= 0.35 ? 2 : 1;
+    const mark = !calor || !aula || future ? 'off' : n === 0 ? 'empty' : rate >= 0.6 ? (rate >= 0.8 ? 4 : 3) : rate >= 0.35 ? 2 : 1;
     const cls = future ? 'is-agendado' : mark === 'off' ? 'is-off' : mark === 'empty' ? 'is-empty' : `lv${mark}`;
+    /* dia futuro com treino previsto: borda neutra (cinza claro), sem o âmbar de "pendente" */
+    const semCalor = future && aula;
     /* sábado e domingo são folga programada: recebem "off!" no centro do cartão. */
     const folga = wd === 0 || wd === 6;
     /* dia futuro: nada de "sem treino" — é treino agendado, e o dia abre para confirmar */
@@ -6913,18 +7110,27 @@ function viewFrequencia() {
         <i></i><b>${info.n || '·'}</b>
       </span>`;
     };
-    return `<button class="cal-day ${cls} ${iso === date ? 'is-on' : ''} ${future ? 'is-future' : ''} ${vazio ? 'is-vazio' : ''}"
+    /* os pontos de turma: vermelho = Adulto, azul = Kids, só nos dias em que aquela
+       turma treina. É a legenda viva do calendário — sem interrogação de "pendente". */
+    const pontos = turmasDoDia.map(g => `<i class="cal-dot cal-dot--${g.toLowerCase()}"></i>`).join('');
+    /* com o mapa de calor desligado o dia com aula fica com a mesma cara de um dia comum */
+    const leitura = calor
+      ? (agendado ? ': treino agendado — abrir para confirmar a chamada'
+        : aula ? (n ? `: ${n} presente${n === 1 ? '' : 's'} — Adulto ${adulto.n}, Kids ${kids.n}` : ': sem chamada registrada')
+        : ': sem aula')
+      : (aula ? `: turma ${turmasDoDia.join(' e ')} prevista` : ': sem aula');
+    return `<button class="cal-day ${cls} ${iso === date ? 'is-on' : ''} ${future ? 'is-future' : ''} ${vazio && calor ? 'is-vazio' : ''} ${semCalor ? 'is-neutro' : ''}"
         type="button" data-act="freq-goto" data-val="${iso}"
-        aria-label="${dateBRfull(iso)}${agendado ? ': treino agendado — abrir para confirmar a chamada' : aula ? (n ? `: ${n} presente${n === 1 ? '' : 's'} — Adulto ${adulto.n}, Kids ${kids.n}` : ': sem chamada registrada') : ': sem aula'}"
-        title="${dateBRfull(iso)} · ${agendado ? 'treino agendado — abrir para confirmar' : aula ? (n ? `Adulto ${adulto.n} · Kids ${kids.n}${visitors ? ` · ${visitors} visita${visitors > 1 ? 's' : ''}` : ''}` : 'sem chamada registrada') : 'dia sem aula'}">
+        aria-label="${dateBRfull(iso)}${leitura}"
+        title="${dateBRfull(iso)} · ${turmasDoDia.length ? turmasDoDia.join(' + ') : 'dia sem aula'}${calor && n ? ` · ${n} presente${n === 1 ? '' : 's'}` : ''}${visitors && calor ? ` · ${visitors} visita${visitors > 1 ? 's' : ''}` : ''}">
         <span class="cal-num">${i + 1}</span>
-        ${agendado
-          ? `<span class="cal-off-label cal-off-label--folga cal-off-label--agenda cal-off-label--interro" aria-hidden="true">?</span>`
-          : vazio
+        ${vazio && calor
           ? `<span class="cal-off-label cal-off-label--folga cal-off-label--sem"><b class="lbl-longo">sem treino</b><b class="lbl-curto">off!</b></span>`
-          : aula && !future ? `<span class="cal-bars ${unica ? 'is-single' : ''}">${unica
+          : aula && !future && calor ? `<span class="cal-bars ${unica ? 'is-single' : ''}">${unica
             ? bar(...turmasComAula[0])
             : `${bar('Adulto', adulto)}${bar('Kids', kids)}`}</span>`
+          : pontos
+          ? `<span class="cal-dots ${turmasDoDia.length === 1 ? 'is-single' : ''}" aria-hidden="true">${pontos}</span>`
           : `<span class="cal-off-label ${folga ? 'cal-off-label--folga' : ''}">${rotulo}</span>`}
       </button>`;
   }).join('');
@@ -6953,13 +7159,21 @@ function viewFrequencia() {
       ${monthCells}
     </div>
     <div class="cal-foot">
-      <span class="cal-chip"><i class="lv4"></i>borda cheia</span>
+      ${UI.filters.calHeat === false ? '' : `<span class="cal-chip"><i class="lv4"></i>borda cheia</span>
       <span class="cal-chip"><i class="lv3"></i>forte</span>
       <span class="cal-chip"><i class="lv2"></i>morna</span>
       <span class="cal-chip"><i class="lv1"></i>fraca</span>
-      <span class="cal-chip"><i class="is-empty"></i>sem chamada</span>
+      <span class="cal-chip"><i class="is-empty"></i>sem chamada</span>`}
       <span class="cal-chip"><i class="is-off"></i>sem treino</span>
-      <span class="cal-chip cal-chip--bars"><i class="cal-bar--adulto"></i>Adulto<i class="cal-bar--kids"></i>Kids</span>
+      <span class="cal-chip cal-chip--dots"><i class="cal-dot cal-dot--adulto"></i>Adulto<i class="cal-dot cal-dot--kids"></i>Kids</span>
+    </div>
+    <div class="cal-switch-row">
+      <button class="cal-switch ${UI.filters.calHeat === false ? '' : 'is-on'}" type="button"
+              role="switch" aria-checked="${UI.filters.calHeat === false ? 'false' : 'true'}"
+              data-act="toggle-calheat" aria-label="Mapa de calor do calendário">
+        <span class="cal-switch-track" aria-hidden="true"><i></i></span>
+        <span class="cal-switch-txt">Mapa de calor<small>${UI.filters.calHeat === false ? 'desligado · só os dias de treino' : 'ligado · borda mais forte = mais presença'}</small></span>
+      </button>
     </div>
   </section>`;
 
@@ -8301,6 +8515,23 @@ function renderPage(preserveFocus = true) {
   }
 }
 
+/* o painel de filtros de Alunos fecha ao tocar fora dele (na web também no Esc) */
+function ligarFecharFiltros() {
+  if (window.__filtrosFora) return;
+  window.__filtrosFora = true;
+  document.addEventListener('click', e => {
+    if (!UI.filters.alunosOpen) return;
+    if (e.target.closest('.filtros-card') || e.target.closest('.btn--filtros')) return;
+    UI.filters.alunosOpen = false;
+    renderPage();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !UI.filters.alunosOpen) return;
+    UI.filters.alunosOpen = false;
+    renderPage();
+  });
+}
+
 /* o popover de páginas (mobile) é montado no boot, então guardamos o nó */
 let navPopEl = null;
 function setNavPop(el) { navPopEl = el; }
@@ -8537,6 +8768,12 @@ const ACTIONS = {
     renderPage();
   },
   'toggle-filtros': () => { UI.filters.alunosOpen = !UI.filters.alunosOpen; renderPage(); },
+  /* mapa de calor do calendário: liga/desliga a borda de frequência e guarda no aparelho */
+  'toggle-calheat': () => {
+    UI.filters.calHeat = UI.filters.calHeat === false;
+    AranduStore.gravar('arandu.calHeat', UI.filters.calHeat ? 'on' : 'off');
+    renderPage();
+  },
   'freq-goto': (el) => { UI.filters.freqDate = el.dataset.val; renderPage(); },
 
   /* --- mês --- */
@@ -9378,6 +9615,7 @@ function bootApp() {
      clique e sem cache offline */
   registrarEventos();
   registrarServiceWorker();
+  ligarFecharFiltros();
 
   /* aparência antes de qualquer tela (a porta de entrada usa o mesmo tema) */
   applyTheme(UI.theme);
