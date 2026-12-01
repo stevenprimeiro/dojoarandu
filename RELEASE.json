@@ -1,0 +1,93 @@
+{
+  "app": "Arandu · Sistema do Dojo",
+  "version": "3.3.30",
+  "codename": "Ao Vivo",
+  "released_at": "2026-12-01T13:23:22Z",
+  "entrypoint": "index.html",
+  "single_file": true,
+  "external_dependencies": 0,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 238,
+      "sha256": "bed98ab3b56f6085766ab2379e11484aaaa2dbbce72b38b63f8737a34bb4e285"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 62740,
+      "sha256": "bbfecee3fd1ccfe607262bdae1ba7590dfa613390490c036d4f8a2e6b19395a4"
+    },
+    {
+      "path": "DEPLOY-GITHUB.md",
+      "bytes": 2516,
+      "sha256": "7d39ed79fe5851692f028b0192a454785a49e92f64d60ffb949147f304292bc8"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1281,
+      "sha256": "31208858976e320501aec9078a6f9deb6092127031b6793bb0fd219b8e34bafe"
+    },
+    {
+      "path": "README-VERSAO.md",
+      "bytes": 2510,
+      "sha256": "8f12a986d57f03ff46b362e6791d364fd06cee30cf57cedc9fa36328110e76af"
+    },
+    {
+      "path": "README.md",
+      "bytes": 15833,
+      "sha256": "3ad1378088519ad6df6b0a4769959c1087675343d8988886f0d752c36353d88a"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 6353,
+      "sha256": "39d332d47afdb268f2eeff7878bab2372fdc4b4249620e1ebc59e15dacaf82c5"
+    },
+    {
+      "path": "arandu-v3.3.30.html",
+      "bytes": 692543,
+      "sha256": "6e96eaefc675e5af5975de3a39a144cfe2685e1450a25fdfa91fbde8ff26fc66"
+    },
+    {
+      "path": "assets/apple-touch-icon.png",
+      "bytes": 4544,
+      "sha256": "b7083af22ce627b347de604e33ab605f7ed33aa9b8311d81f50badc7c913a2df"
+    },
+    {
+      "path": "assets/icon-180.png",
+      "bytes": 4544,
+      "sha256": "b7083af22ce627b347de604e33ab605f7ed33aa9b8311d81f50badc7c913a2df"
+    },
+    {
+      "path": "assets/icon-192.png",
+      "bytes": 4817,
+      "sha256": "c8c3a68b9c6473ea54c473ae203f5e6da63fdfb28c765e0fcb9ff8f867be95a6"
+    },
+    {
+      "path": "assets/icon-512.png",
+      "bytes": 13342,
+      "sha256": "1dc548f254d08a53c1636ce60f84c024c651de9a7dfb1383a0ca74886446699e"
+    },
+    {
+      "path": "assets/icon-maskable-512.png",
+      "bytes": 6723,
+      "sha256": "4ba452ede3be2de041ac1599799cf8613f9302c641cb2c79585bb1cd9bcf2434"
+    },
+    {
+      "path": "index.html",
+      "bytes": 692543,
+      "sha256": "6e96eaefc675e5af5975de3a39a144cfe2685e1450a25fdfa91fbde8ff26fc66"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 1342,
+      "sha256": "8a5e1a098e983ee44171940fe2ae393f69b7b51f94187d66f32c8cbcc56a8cbb"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 1168,
+      "sha256": "321f899cd7aa3dd818e3d708f4c91a49efcd387fcae8aae8a9d84a0d2b10dbed"
+    }
+  ],
+  "previous_version": "3.3.29",
+  "channel": "stable"
+}

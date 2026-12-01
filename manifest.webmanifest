@@ -1,15 +1,24 @@
 {
-  "name": "Arandu · Sistema do Dojo",
-  "short_name": "Arandu",
-  "description": "Sistema do Dojo Arandu — alunos, frequência e mensalidades.",
-  "start_url": "./",
+  "name": "Arandu v3.3.30 · Sistema do Dojo",
+  "short_name": "Arandu v3.3.30",
+  "description": "Arandu v3.3.30 — gestão de dojo de jiu-jitsu: chamada, frequência, caixa e relatórios com retenção, coortes e projeção.",
+  "start_url": "./index.html",
   "scope": "./",
   "id": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#efece4",
+  "theme_color": "#efece4",
   "lang": "pt-BR",
+  "categories": [
+    "productivity",
+    "business",
+    "sports"
+  ],
   "icons": [
     {
       "src": "assets/icon-192.png",
@@ -30,8 +39,24 @@
       "purpose": "maskable"
     }
   ],
-  "display_override": [
-    "fullscreen",
-    "standalone"
+  "shortcuts": [
+    {
+      "name": "Fazer a chamada",
+      "url": "./index.html#frequencia",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Alunos",
+      "url": "./index.html#alunos"
+    },
+    {
+      "name": "Relatórios",
+      "url": "./index.html#relatorios"
+    }
   ]
 }

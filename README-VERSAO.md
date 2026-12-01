@@ -1,24 +1,47 @@
-# Arandu — versão 2.90.19
+# Arandu — versão 3.0.1 "Tatame"
 
-**Tipo:** versão pública cloud-only  
-**App:** `dojo_arandu_v2-90-19.html`  
-**Pacote público:** `DojoArandu v2.90.19p.zip`
+**Data do release:** 28/11/2026
+**Anterior:** 3.0.0 (mesma base, primeiro pacote público do Tatame)
+**Pacote:** `release/v3.0.1/` + `arandu-v3.0.1-release.zip`
+
+**Tipo:** correção de acabamento (+0,01) sobre a 3.0.0 — sem mudança de arquitetura
+**Arquivo principal:** `index.html` (o `arandu-v3.0.1.html` é a cópia portátil)
+**Fonte:** `app/src/*.css` + `app/src/*.js` → gerado por `app/build.py`
 
 ## Resumo deste deploy
 
-- Textura de carbono suavizada para ficar quase invisível, mantendo o padrão SVG estático de baixo custo que evita blend mode e dois gradientes móveis.
-- A tag no título de cada turma da Frequência agora depende do horário e da confirmação: **Confirmado** antes do horário, **Ao vivo** durante a janela da aula, **Concluído** depois do fim. Sem treino confirmado, não há tag de estado.
-- Status Adulto e Kids usam os horários configurados independentemente.
-- Playwright, auditoria de contraste e auditoria HTML/UX passaram.
+- **Aparência com 4 paletas** (vermelho, azul, verde, roxo), persistidas em
+  `localStorage`. O acento deriva de uma semente RGB via `color-mix()`, então trocar
+  de paleta recolore o app inteiro de uma vez.
+- **Textura de fundo** sutil: tramado de kimono (fios horizontais, verticais e
+  diagonais) + halo de acento. Fica atrás do app, com `pointer-events: none`.
+- **Ícone de faixa refeito**: proporção de faixa dobrada, ponteira preta, costura,
+  sombra de virada e graus como fitas claras centradas, **sem contorno**.
+- **Frequência com seletor da semana** (seg→dom), indicador de presenças por dia,
+  dias sem aula e futuros desabilitados.
+- **Chamada com a faixa ao lado do nome**, centralizada na vertical.
+- **Treinos replanejado**: planejamento por posições do banco técnico (7 famílias,
+  68 posições), com sequência em chips, contador e uso por posição na aba técnica.
+- **Financeiro → Lucros**: balanço do mês, lucro final e divisão 50/50 entre os dois
+  professores-sócios (Anderson e Nicholas), com conferência do cálculo.
+- **Base demo nova**: mensalidade R$ 70; 20 adultos ativos + 7 kids + 5 inativos;
+  água ~20 garrafões × R$ 4; kimonos R$ 600 em 3× (2 pagas); R$ 50 de limpeza e
+  R$ 60 de material elétrico. Equipe: Anderson e Nicholas (professores) e
+  Steven Primeiro (desenvolvedor).
 
-## Documentação que acompanha cada deploy
+## Correções
 
-Em todo deploy, atualizar e verificar em conjunto:
+- `undefined` no cartão "Alunos por aula".
+- Espaçamento entre cards em Relatórios e Ajustes (`.stack-*` com `display:block`
+  anulava o `gap`).
+- Aba Lucros não renderizava (ramo de template sem condição quebrava o JS da página).
+- Mapa de coorte ilegível nos tons médios (texto branco sobre rosa) e com cantos
+  vazados no escuro.
+- Diagnóstico "receita subiu 0%" → agora "receita estável" abaixo de 0,5%.
+- "Apoio de limpeza" classificado como Salário → Estrutura.
+- Plural do KPI "Atenção" ("1 alunos").
 
-1. `README.md` — propósito, início de uso e funções atuais para quem abre o app pela primeira vez.
-2. `README-VERSAO.md` — versão, pacote e resumo das mudanças deste deploy.
-3. `VALIDACAO-v<versão>.md` — testes, limitações e estado das verificações remotas.
-4. `SUPABASE.md` e `ADDENDUM-SUPABASE-CLOUD-ONLY.md` — quando mudar setup, esquema ou operação do Supabase; explicitar o que foi ou não confirmado remotamente.
-5. Build pública e ZIP — regenerar para que os documentos dentro do pacote coincidam com a versão publicada.
+## Verificação
 
-Não declarar teste em produção que não tenha sido executado e observado. A build pública não inclui dados reais de alunos.
+Ver `VALIDACAO-v3.0.1.md` (comandos, resultados e o que **não** foi testado) e
+`ROADMAP.md` (integração Supabase e próximos passos).
