@@ -5,7 +5,52 @@ versionamento semântico adaptado (ver `release/README.md`).
 
 ---
 
-## [3.3.30] — 2026-12-01 · "Ao Vivo"
+## [3.3.31] — 2026-12-01
+
+### Corrigido · navegação travada depois do login (crítico)
+Sintoma: no site publicado, clicar em qualquer página **mudava a URL (`#alunos`) mas a tela não
+trocava**; só o F5 abria a página certa. No celular, igual.
+
+Causa: com o login obrigatório (3.3.29), o boot passou a ter duas saídas antecipadas
+(`return` no "sem sessão" e o painel montado depois, em `abrirPainelLogado`). O bloco que
+registra a **delegação global de cliques** ficou **depois** dessas saídas, dentro de `bootApp()`,
+ou seja: código morto. A casca renderizava, mas nenhum `[data-act]` era ligado — só funcionava
+depois do F5, quando o app reabria com sessão válida e caía na outra saída.
+
+Correção: o registro de eventos saiu de `bootApp()` e virou **`registrarEventos()`**, chamada na
+**primeira linha** do boot, antes de qualquer `return`. Comentário no código explica o motivo para
+não voltar a acontecer.
+
+Verificado com clique real (mouse e toque), nos dois temas de tela:
+- desktop: 7/7 páginas trocam (`Alunos`, `Frequência`, `Treinos`, `Financeiro`, `Relatórios`, `Ajustes`, `Hoje`);
+- celular: menu abre, 7/7 páginas trocam pelo menu;
+- abas de Relatórios, diálogo "Quem está usando", engrenagem e busca também voltaram a responder.
+
+### Novo · indicador de conexão (nuvem com ponto)
+Como era na 2.9: um **ícone de nuvem com um ponto** que diz o estado da base.
+- **Web:** no rodapé da barra lateral, **acima do login, no lugar onde estava a pill "base real"** —
+  nuvem + texto ("conectado · ao vivo · tudo salvo").
+- **Celular:** só o ícone, **à esquerda do botão de menu**, na barra do topo.
+- Cores do ponto: **verde** na base compartilhada e ao vivo · **âmbar** pulsando com alteração na fila
+  ou reconectando · **vermelho** sem sinal / base só deste aparelho.
+- Tocar no indicador explica o estado em uma frase e, se houver fila, tenta enviar.
+- Um lugar só decide o estado (`estadoConexao()`) e as duas cópias leem dele — não há mais
+  "base real" fixo prometendo algo que podia não ser verdade.
+
+### Mudado · fim dos codinomes de versão
+As versões não têm mais nome ("Entrar", "Ao Vivo"). O título agora é **só o número** — no README,
+no cabeçalho do pacote, no changelog e no `release-meta.json` (o campo `codename` saiu; o
+`build.py` e o `make_release.py` não dependem mais dele).
+
+### Documentação
+- O **README é atualizado a cada deploy**, com a versão corrente no cabeçalho e a entrada nova no
+  histórico. A tabela de versões perdeu a coluna "Nome".
+
+### Banco
+- Registro de teste da validação (`2026-12-08`) apagado; a base segue com 29 alunos, 28
+  mensalidades, 1 despesa, 85 presenças, 9 sessões e 1 visita.
+
+## [3.3.30] — 2026-12-01
 
 ### Novo · atualização ao vivo entre os aparelhos
 - O app assina o **realtime do Supabase** (WebSocket `phx_join` no canal `realtime:public` +
@@ -25,6 +70,15 @@ versionamento semântico adaptado (ver `release/README.md`).
 - `tools/testa_realtime.py`: script que assina as tabelas por linha de comando e mostra o que
   chega — foi com ele que descobri que o canal tem de ser `realtime:public`.
 
+### Documentação
+- **`README.md` virou a página do projeto no GitHub** — o antigo descrevia o workspace e
+  parou na 3.0.9. O novo conta o produto (o que é, as sete páginas, como os dados
+  viajam, como publicar na Pages, decisões de design e limites conhecidos) e é o
+  **mesmo arquivo** copiado para o pacote, com a versão aplicada pelo `make_release.py`.
+- `docs/README-VERSAO.md` e `docs/ROADMAP.md` reescritos para a 3.3.30 (estavam na 3.0.1);
+  `docs/README.md` marcado como guia técnico, apontando para o README do projeto;
+  `release/README.md` com o índice até a 3.3.30.
+
 ### Testes executados com dois aparelhos logados ao mesmo tempo
 - A (Nicholas, desktop) marcou presença de um aluno Kids em 04/12 → B (Anderson, celular)
   recebeu a presença **e** a confirmação do treino, com fila zerada nos dois.
@@ -33,7 +87,7 @@ versionamento semântico adaptado (ver `release/README.md`).
 - Registros de teste apagados do banco depois; a base ficou com 29 alunos, 28 mensalidades,
   85 presenças, 9 sessões e 1 visita.
 
-## [3.3.29] — 2026-12-01 · "Entrar"
+## [3.3.29] — 2026-12-01
 
 ### Novo · o painel só abre com login
 - **Porta de entrada** antes de qualquer tela: usuário (Nicholas, Anderson ou Steven) e senha,
@@ -75,7 +129,7 @@ versionamento semântico adaptado (ver `release/README.md`).
 - `docs/supabase-passo3.sql` — coluna `updated_by` e trigger `updated_at` (opcional: sem ela o
   app funciona, só não registra o autor).
 
-## [3.3.28] — 2026-12-01 · "Matrícula"
+## [3.3.28] — 2026-12-01
 
 ### Base de dados
 - **Base atualizada** com o backup do dojo de 01/12/2026 (traz o treino de 30/11): 22 alunos,
@@ -107,7 +161,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 - O WhatsApp informado é o da família, então foi gravado **também no telefone do aluno** — é o
   número que o dojo usa para falar com a casa.
 
-## [3.3.27] — 2026-11-28 · "No Lugar"
+## [3.3.27] — 2026-11-28
 
 ### Corrigido
 - **Cartão de aluno no celular, cada coisa no seu lugar.** O cartão virou uma linha de flex com
@@ -130,7 +184,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
   `#fff`) e sumia sobre o fundo de acento a 11%. No claro o dia escolhido usa `--ink` no número e na
   contagem, `--ink-3` no rótulo do dia, e perde o esmaecimento de 40% do `.is-future`.
 
-## [3.3.26] — 2026-11-28 · "Alinhado"
+## [3.3.26] — 2026-11-28
 
 ### Corrigido
 - **Tabela de Alunos quebrada em telas médias.** Entre 761px e 900px o cabeçalho das colunas
@@ -155,7 +209,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.25] — 2026-11-28 · "Um por um"
+## [3.3.25] — 2026-11-28
 
 ### Adicionado
 - **Cartões arrastáveis em Ajustes:** as duas colunas da página agora aceitam arraste, com a mesma
@@ -173,7 +227,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.24] — 2026-11-28 · "Cartão enxuto"
+## [3.3.24] — 2026-11-28
 
 ### Corrigido
 - **Layout de Alunos quebrado no celular.** A correção anterior valia só até 900px, mas a
@@ -184,7 +238,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.23] — 2026-11-28 · "Sombra"
+## [3.3.23] — 2026-11-28
 
 ### Corrigido
 - **Neon não mexe mais na borda.** A animação do brilho vencia a regra que mantinha a cor da
@@ -203,7 +257,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.22] — 2026-11-28 · "Centro"
+## [3.3.22] — 2026-11-28
 
 ### Adicionado
 - **Acesso ao login no celular:** o item de usuário entrou no menu de páginas (ocupando a linha
@@ -225,7 +279,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.21] — 2026-11-28 · "Quem está"
+## [3.3.21] — 2026-11-28
 
 ### Adicionado
 - **Menu de usuários na barra lateral.** O nome de quem usa o painel virou botão: os três pontos
@@ -248,7 +302,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.20] — 2026-11-28 · "Na borda"
+## [3.3.20] — 2026-11-28
 
 ### Corrigido
 - **Brilho neon vazava para dentro do cartão.** O cartão tem fundo translúcido sobre um halo
@@ -264,7 +318,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.19] — 2026-11-28 · "Abertura"
+## [3.3.19] — 2026-11-28
 
 ### Corrigido
 - **O painel não abria para quem já usava o app** e caía na tela "Não deu para abrir o painel —
@@ -293,7 +347,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.18] — 2026-11-28 · "Brilho"
+## [3.3.18] — 2026-11-28
 
 ### Adicionado
 - **Textura de fundo agora é um slider** (0 a 75, em Ajustes → Aparência): o meio é a Suave de
@@ -317,7 +371,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.17] — 2026-11-28 · "Lado a lado"
+## [3.3.17] — 2026-11-28
 
 ### Adicionado
 - **Cartões lado a lado:** arrastar um cartão até o **terço esquerdo ou direito** de outro coloca
@@ -344,7 +398,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.16] — 2026-11-28 · "Quadro"
+## [3.3.16] — 2026-11-28
 
 ### Corrigido
 - **Cartões não voltavam para a coluna esquerda:** quando uma coluna ficava vazia, ela deixava de
@@ -364,7 +418,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.15] — 2026-11-28 · "Quadro"
+## [3.3.15] — 2026-11-28
 
 ### Corrigido
 - **Néon no hover pegava o contêiner inteiro:** cartões que agrupam outros (as duas fileiras de
@@ -387,7 +441,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.14] — 2026-11-28 · "Quadro"
+## [3.3.14] — 2026-11-28
 
 ### Corrigido
 - **Arrastar um cartão para outra coluna não funcionava:** o destino só aceitava cartões da
@@ -402,7 +456,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.13] — 2026-11-28 · "Quadro"
+## [3.3.13] — 2026-11-28
 
 ### Adicionado
 - **Cartões arrastáveis na web:** clique e arraste qualquer cartão para reordenar a página.
@@ -415,7 +469,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.12] — 2026-11-28 · "Quadro"
+## [3.3.12] — 2026-11-28
 
 ### Corrigido
 - **Seletor da semana:** a bolinha e o número de cada turma agora só aparecem para turmas
@@ -429,7 +483,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.11] — 2026-11-28 · "Quadro"
+## [3.3.11] — 2026-11-28
 
 ### Adicionado
 - **Presenças por turma no seletor da semana:** bolinha **vermelha = Adulto**, **azul = Kids**,
@@ -446,7 +500,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.10] — 2026-11-28 · "Quadro"
+## [3.3.10] — 2026-11-28
 
 ### Alterado
 - **Calendário · dias futuros:** dia com aula prevista no futuro deixou de dizer "sem treino" e
@@ -463,7 +517,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.9] — 2026-11-28 · "Quadro"
+## [3.3.9] — 2026-11-28
 
 ### Corrigido
 - **Tela "Carregando o painel do dojo…" ficava presa** quando o navegador bloqueia o
@@ -480,7 +534,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.8] — 2026-11-28 · "Quadro"
+## [3.3.8] — 2026-11-28
 
 ### Adicionado
 - **Cartão da turma com a cor da turma:** borda vermelha em Adulto, azul em Kids — tracejada
@@ -498,7 +552,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.7] — 2026-11-28 · "Quadro"
+## [3.3.7] — 2026-11-28
 
 ### Alterado
 - **Calendário:** dias de semana sem treino perderam as barras vazias — mostram apenas
@@ -506,7 +560,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.6] — 2026-11-28 · "Quadro"
+## [3.3.6] — 2026-11-28
 
 ### Alterado
 - **Calendário · dias de semana sem presença:** os dias com aula prevista e **nenhuma presença**
@@ -520,7 +574,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.5] — 2026-11-28 · "Quadro"
+## [3.3.5] — 2026-11-28
 
 ### Alterado
 - **Calendário:** as duas colunas de barras ficaram mais próximas (15px cada, 6px entre
@@ -537,7 +591,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.4] — 2026-11-28 · "Quadro"
+## [3.3.4] — 2026-11-28
 
 ### Alterado
 - **Desconfirmar treino volta ao estado anterior à confirmação.** A turma recolhe para um
@@ -548,7 +602,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.3] — 2026-11-28 · "Quadro"
+## [3.3.3] — 2026-11-28
 
 ### Corrigido
 - **"Desconfirmar treino" aparecia só depois de marcar presenças.** O botão estava condicionado
@@ -558,7 +612,7 @@ dezembro em aberto** no dia escolhido pela família. A turma Kids passou de 1 pa
 
 ---
 
-## [3.3.2] — 2026-11-28 · "Quadro"
+## [3.3.2] — 2026-11-28
 
 Correções de cor, base de dados e legibilidade (build de trabalho, não publicada).
 
@@ -589,7 +643,7 @@ Correções de cor, base de dados e legibilidade (build de trabalho, não public
 
 ---
 
-## [3.3.1] — 2026-11-28 · "Quadro"
+## [3.3.1] — 2026-11-28
 
 Rodada de ajustes em Frequência, Alunos, Financeiro e Aparência (build de trabalho, não publicada).
 
@@ -623,7 +677,7 @@ Rodada de ajustes em Frequência, Alunos, Financeiro e Aparência (build de trab
 
 ---
 
-## [3.3.0] — 2026-11-28 · "Quadro"
+## [3.3.0] — 2026-11-28
 
 Tabela de Alunos configurável e calendário mais legível (build de trabalho, não publicada).
 
@@ -655,7 +709,7 @@ Tabela de Alunos configurável e calendário mais legível (build de trabalho, n
 
 ---
 
-## [3.2.0] — 2026-11-28 · "Calor"
+## [3.2.0] — 2026-11-28
 
 Calendário de frequência, navegação por semana e tabela de Alunos ordenável (build de trabalho, não publicada).
 
@@ -691,7 +745,7 @@ Calendário de frequência, navegação por semana e tabela de Alunos ordenável
 
 ---
 
-## [3.1.3] — 2026-11-28 · "Nó"
+## [3.1.3] — 2026-11-28
 
 Versionamento no nome do build (build de trabalho, não publicada).
 
@@ -708,7 +762,7 @@ Versionamento no nome do build (build de trabalho, não publicada).
 
 ---
 
-## [3.1.2] — 2026-11-28 · "Nó"
+## [3.1.2] — 2026-11-28
 
 Ajustes de marca, botões da tela inicial e famílias de cor (build de trabalho, não publicada).
 
@@ -733,7 +787,7 @@ Ajustes de marca, botões da tela inicial e famílias de cor (build de trabalho,
 
 ---
 
-## [3.1.1] — 2026-11-28 · "Nó"
+## [3.1.1] — 2026-11-28
 
 Correções rápidas sobre a 3.1.0 (build de trabalho, não publicada).
 
@@ -762,7 +816,7 @@ Correções rápidas sobre a 3.1.0 (build de trabalho, não publicada).
 
 ---
 
-## [3.1.0] — 2026-11-28 · "Nó"
+## [3.1.0] — 2026-11-28
 
 Rodada de identidade e de rotina de visitas (build de trabalho, não publicada).
 
@@ -794,7 +848,7 @@ Rodada de identidade e de rotina de visitas (build de trabalho, não publicada).
 
 ---
 
-## [3.0.9] — 2026-11-28 · "Eixos"
+## [3.0.9] — 2026-11-28
 
 Legibilidade dos gráficos e fluxo de registrar visita (build de trabalho, não publicada).
 
@@ -814,7 +868,7 @@ Legibilidade dos gráficos e fluxo de registrar visita (build de trabalho, não 
 
 ---
 
-## [3.0.8] — 2026-11-28 · "Ajustes"
+## [3.0.8] — 2026-11-28
 
 Rodada de acabamento: barra do topo, Alunos no celular, acentos e faixa
 (build de trabalho, não publicada).
@@ -853,7 +907,7 @@ Rodada de acabamento: barra do topo, Alunos no celular, acentos e faixa
 
 ---
 
-## [3.0.7] — 2026-11-28 · "Barra"
+## [3.0.7] — 2026-11-28
 
 Barra do topo, avisos, logo e textura das barras (build de trabalho, não publicada).
 
@@ -888,7 +942,7 @@ Barra do topo, avisos, logo e textura das barras (build de trabalho, não public
 
 ---
 
-## [3.0.6] — 2026-11-28 · "Onda"
+## [3.0.6] — 2026-11-28
 
 Textura de ondas nas barras e faixa corrigida (build de trabalho, não publicada).
 
@@ -915,7 +969,7 @@ Textura de ondas nas barras e faixa corrigida (build de trabalho, não publicada
 
 ---
 
-## [3.0.5] — 2026-11-28 · "Calendário"
+## [3.0.5] — 2026-11-28
 
 Calendário de frequência do mês, navegação mobile por botão de menu e faixa
 refeita no padrão exato da imagem de referência (build de trabalho, não publicada).
@@ -957,7 +1011,7 @@ refeita no padrão exato da imagem de referência (build de trabalho, não publi
 
 ---
 
-## [3.0.4] — 2026-11-28 · "Faixa plana"
+## [3.0.4] — 2026-11-28
 
 Ícone de faixa redesenhado a partir da tabela oficial de graus e textura na diagonal
 (build de trabalho, não publicada). *A faixa desta versão foi substituída em 3.0.5.*
@@ -979,7 +1033,7 @@ refeita no padrão exato da imagem de referência (build de trabalho, não publi
 
 ---
 
-## [3.0.3] — 2026-11-28 · "Kimono"
+## [3.0.3] — 2026-11-28
 
 Ajuste de textura e de leitura dos cartões (build de trabalho, não publicada).
 
@@ -1000,7 +1054,7 @@ Ajuste de textura e de leitura dos cartões (build de trabalho, não publicada).
 
 ---
 
-## [3.0.2] — 2026-11-28 · "Base real"
+## [3.0.2] — 2026-11-28
 
 Primeira versão que roda **com o banco real do dojo** (build de trabalho, não
 publicada): o backup de 28/11/2026 14:31 foi embutido como base inicial.
@@ -1036,7 +1090,7 @@ publicada): o backup de 28/11/2026 14:31 foi embutido como base inicial.
 
 ---
 
-## [3.0.1] — 2026-11-28 · "Tatame"
+## [3.0.1] — 2026-11-28
 
 Correção de acabamento sobre a 3.0.0: o app ganhou paletas, textura de tecido,
 faixa redesenhada, semana clicável na chamada, Treinos replanejado e a aba Lucros.
@@ -1098,7 +1152,7 @@ limpo. Para ver a base demo 3.0.1 num navegador já usado, apague a chave `arand
 
 ---
 
-## [3.0.0] — 2026-11-28 · "Tatame"
+## [3.0.0] — 2026-11-28
 
 ### Adicionado
 - Módulo **Relatórios** próprio, com 5 abas: Visão geral, Retenção, Frequência,

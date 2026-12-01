@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.30" data-codename="Ao Vivo">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.31" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.30 · Sistema do Dojo</title>
+<title>Arandu v3.3.31 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Arandu v3.3.30">
-<meta name="application-name" content="Arandu v3.3.30">
+<meta name="apple-mobile-web-app-title" content="Arandu v3.3.31">
+<meta name="application-name" content="Arandu v3.3.31">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI5IiBmaWxsPSIjMDAwMDAwIi8+CiAgPGcgZmlsbD0iI2NmNGEzMCI+CiAgICA8IS0tIGthc2FnaTogYSB2aWdhIGN1cnZhIGRvIHRvcG8sIGNvbSBhcyBwb250YXMgbGV2YW50YWRhcyAtLT4KICAgIDxwYXRoIGQ9Ik02LjQgNy42YzQuNiAyLjEgOS40IDMuMSAxMy42IDMuMXM5LS45OSAxMy42LTMuMWMuNiAxLjEuOSAyIC45IDIuOS00LjcgMi4xLTkuNSAzLjItMTQuNSAzLjJTMTEgMTIuNiA2LjMgMTAuNWMwLS45LjAtMS44LjEtMi45eiIvPgogICAgPHJlY3QgeD0iOC4yIiB5PSIxMi40IiB3aWR0aD0iMjMuNiIgaGVpZ2h0PSIyLjkiIHJ4PSIxLjIiLz4KICAgIDxyZWN0IHg9IjEyLjQiIHk9IjE1LjMiIHdpZHRoPSI0LjIiIGhlaWdodD0iNC42Ii8+CiAgICA8cmVjdCB4PSIyMy40IiB5PSIxNS4zIiB3aWR0aD0iNC4yIiBoZWlnaHQ9IjQuNiIvPgogICAgPHJlY3QgeD0iNS40IiB5PSIxOS45IiB3aWR0aD0iMjkuMiIgaGVpZ2h0PSIzLjEiIHJ4PSIxLjMiLz4KICAgIDxwYXRoIGQ9Ik0xMi45IDE1LjNoMy4yYzAgNi42LjUgMTIuNiAxLjUgMTguMWgtNC42YzEtNS42IDEuNS0xMS42LS4xLTE4LjF6Ii8+CiAgICA8cGF0aCBkPSJNMjMuOSAxNS4zaDMuMmMtMS42IDYuNS0xLjEgMTIuNS0uMSAxOC4xaC00LjZjMS01LjUgMS41LTExLjUgMS41LTE4LjF6Ii8+CiAgPC9nPgo8L3N2Zz4=">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -2980,11 +2980,48 @@ html[data-theme="light"] .porta-box{
 }
 .sync-selo.is-off{ color: var(--ink-3); background: color-mix(in srgb, var(--ink-3) 12%, transparent); }
 
+/* ---------- indicador de conexão (nuvem + ponto) ----------
+   Web: em cima do login, no lugar onde ficava a pill "base real".
+   Celular: à esquerda do ícone de menu. O ponto diz o estado:
+   verde = ao vivo · âmbar = enviando/enviado · vermelho = sem sinal. */
+.conexao{
+  display: flex; align-items: center; gap: 9px;
+  width: 100%; padding: 9px 11px; min-height: 44px;
+  border: 1px solid var(--line-soft); border-radius: var(--r-s);
+  background: var(--surface); color: var(--ink-2); text-align: left;
+  transition: border-color .16s var(--ease), background .16s var(--ease);
+}
+.conexao:hover{ border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.conexao-ico{ position: relative; display: grid; place-items: center; flex: none; color: var(--ink-2); padding-right: 3px; }
+.conexao:hover .conexao-ico{ color: var(--ink); }
+.conexao-dot{
+  position: absolute; right: 0; bottom: -1px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ink-3); box-shadow: 0 0 0 2px var(--surface);
+  transition: background .2s var(--ease), box-shadow .2s var(--ease);
+}
+.conexao[data-estado="vivo"] .conexao-dot{ background: var(--pos); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px color-mix(in srgb, var(--pos) 22%, transparent); }
+.conexao[data-estado="fila"] .conexao-dot{ background: var(--warn, #c9a227); animation: pulse-dot 1.6s ease-in-out infinite; }
+.conexao[data-estado="off"] .conexao-dot,
+.conexao[data-estado="local"] .conexao-dot{ background: var(--neg); }
+.conexao-txt{ display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.conexao-txt b{ font-size: 11.5px; font-weight: 650; color: var(--ink); letter-spacing: .01em; }
+.conexao-txt small{ font-size: 10.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* no celular vira só o ícone, colado ao botão de menu */
+.conexao--ico{
+  width: auto; min-width: 40px; min-height: 40px; padding: 0; gap: 0;
+  justify-content: center; border-color: transparent; background: transparent;
+}
+.conexao--ico:hover{ background: var(--surface-2, var(--surface)); border-color: var(--line-soft); }
+.conexao--ico .conexao-txt{ display: none; }
+@media(min-width: 901px){ .conexao--ico{ display: none; } }
+
 </style>
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.30 "Ao Vivo" · build 2026-12-01 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.31 "" · build 2026-12-01 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -3857,17 +3894,66 @@ async function processarFila() {
 
 function atualizarSeloFila() {
   const el = document.getElementById('syncSelo');
-  if (!el) return;
   const n = lerFila().length;
-  el.classList.toggle('is-off', n === 0);
-  el.textContent = n
-    ? `● ${n} alteraç${n > 1 ? 'ões' : 'ão'} esperando sinal`
-    : '● tudo salvo';
-  el.title = n ? 'Alterações feitas sem rede. Sobem sozinhas quando o sinal voltar.' : 'Tudo o que foi feito já está no servidor.';
+  if (el) {
+    el.classList.toggle('is-off', n === 0);
+    el.textContent = n
+      ? `● ${n} alteraç${n > 1 ? 'ões' : 'ão'} esperando sinal`
+      : '● tudo salvo';
+    el.title = n ? 'Alterações feitas sem rede. Sobem sozinhas quando o sinal voltar.' : 'Tudo o que foi feito já está no servidor.';
+  }
+  atualizarConexao();
 }
 
-window.addEventListener('online', () => { toast('Sinal de volta — enviando o que estava na fila.', { icon: 'refresh' }); processarFila(); });
-window.addEventListener('offline', () => toast('Sem sinal. As alterações ficam guardadas e sobem depois.', { icon: 'alert' }));
+/* ============================================================
+   INDICADOR DE CONEXÃO (nuvem + ponto)
+   Um lugar só decide o estado, e as duas cópias do indicador (sidebar
+   no desktop, topbar no celular) leem daqui:
+     vivo  → na base compartilhada, ao vivo (verde)
+     fila  → há alteração esperando sinal (âmbar, pulsando)
+     off   → sem sinal (vermelho)
+     local → sem sessão no servidor, base deste aparelho (vermelho)
+   ============================================================ */
+function estadoConexao() {
+  if (MODO_TESTE) return { estado: 'local', titulo: 'base local', sub: 'modo de verificação', detalhe: 'Aberto em modo de verificação: sem servidor, com a base de demonstração.' };
+  if (!sessaoValida()) return { estado: 'local', titulo: 'base local', sub: 'este aparelho', detalhe: 'Sem sessão no servidor: os dados ficam só neste aparelho.' };
+  const n = lerFila().length;
+  const semSinal = (typeof navigator !== 'undefined' && navigator.onLine === false);
+  if (semSinal) {
+    return { estado: 'off', titulo: 'sem sinal', sub: n ? `${n} esperando sinal` : 'trabalhando offline', detalhe: 'Sem internet. O app continua funcionando e envia quando o sinal voltar.' };
+  }
+  if (n) return { estado: 'fila', titulo: n === 1 ? '1 alteração' : `${n} alterações`, sub: 'esperando sinal', detalhe: 'Alterações feitas sem rede. Sobem sozinhas.' };
+  if (!rtAtivo) return { estado: 'fila', titulo: 'reconectando', sub: 'servidor em espera', detalhe: 'Sem conexão ao vivo com o servidor. O app tenta de novo sozinho; o que for feito fica salvo.' };
+  return { estado: 'vivo', titulo: 'conectado', sub: 'ao vivo · tudo salvo', detalhe: 'Na base compartilhada do dojo, ao vivo: o que outro professor fizer aparece aqui.' };
+}
+
+/* clique no indicador: conta em texto o que o ponto está dizendo */
+function explicarConexao() {
+  const info = estadoConexao();
+  const fila = lerFila().length;
+  toast(
+    `${info.titulo} · ${info.sub}. ${info.detalhe}${fila ? ' As alterações da fila vão sozinhas quando o sinal voltar.' : ''}`,
+    { icon: info.estado === 'vivo' ? 'cloud' : 'alert' }
+  );
+  if (info.estado !== 'vivo' && navigator.onLine !== false) processarFila();
+}
+
+function atualizarConexao() {
+  const info = estadoConexao();
+  document.querySelectorAll('.conexao').forEach(btn => {
+    btn.dataset.estado = info.estado;
+    btn.title = info.detalhe;
+    btn.setAttribute('aria-label', `Conexão: ${info.titulo} — ${info.sub}. Toque para detalhes.`);
+  });
+  const titulo = document.getElementById('conexaoTituloWeb');
+  const sub = document.getElementById('conexaoSubWeb');
+  if (titulo) titulo.textContent = info.titulo;
+  if (sub) sub.textContent = info.sub;
+  marcarAoVivo(info.estado === 'vivo');
+}
+
+window.addEventListener('online', () => { atualizarConexao(); toast('Sinal de volta — enviando o que estava na fila.', { icon: 'refresh' }); processarFila(); });
+window.addEventListener('offline', () => { atualizarConexao(); toast('Sem sinal. As alterações ficam guardadas e sobem depois.', { icon: 'alert' }); });
 setInterval(processarFila, 45_000);
 
 /* ---------- abertura logada ---------- */
@@ -3967,7 +4053,7 @@ function ligarRealtime() {
     try { msg = JSON.parse(ev.data); } catch (_) { return; }
     if (msg.event === 'system' && /Subscribed/.test(msg.payload?.message || '')) {
       rtAtivo = true;
-      marcarAoVivo(true);
+      atualizarConexao();
       return;
     }
     if (['INSERT', 'UPDATE', 'DELETE'].includes(msg.event)) {
@@ -3977,7 +4063,7 @@ function ligarRealtime() {
 
   ws.onclose = () => {
     rtAtivo = false;
-    marcarAoVivo(false);
+    atualizarConexao();
     clearInterval(rtHeartbeat);
     rtSocket = null;
     /* reconecta com espera crescente, sem martelar o servidor */
@@ -4004,11 +4090,7 @@ function marcarAoVivo(on) {
       : 'Conexão em espera. O app tenta de novo sozinho.';
   }
   const topo = document.getElementById('aoVivoTopo');
-  if (topo) {
-    topo.classList.toggle('is-off', !on);
-    topo.style.color = on ? 'var(--pos, #2e7d32)' : 'var(--warn, #c9a227)';
-    topo.title = el ? el.title : '';
-  }
+  if (topo) topo.title = on ? 'Na base compartilhada, ao vivo.' : 'Sem conexão ao vivo no momento.';
 }
 
 /* ---------- aplicar o que veio do servidor ---------- */
@@ -4069,7 +4151,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.30', build: 'no' };
+const APP = { version: '3.3.31', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -4981,6 +5063,7 @@ const ICONS = {
   target: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.2"/>',
   message: '<path d="M4 5.6h16v10.2H9.4L4 20z"/>',
   more: '<circle cx="5.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.4" cy="12" r="1.3"/>',
+  cloud: '<path d="M6.5 18a3.8 3.8 0 0 1-.3-7.6 5.2 5.2 0 0 1 10-1.3A3.9 3.9 0 0 1 17.8 18H6.5Z"/>', /*__CLOUD__*/
   database: '<ellipse cx="12" cy="6.2" rx="7.4" ry="2.8"/><path d="M4.6 6.2v11.6c0 1.5 3.3 2.8 7.4 2.8s7.4-1.3 7.4-2.8V6.2"/><path d="M4.6 12c0 1.5 3.3 2.8 7.4 2.8s7.4-1.3 7.4-2.8"/>'
 };
 
@@ -5792,12 +5875,14 @@ function shellHTML() {
         ${NAV_MANAGE.map(navItem).join('')}
       </nav>
       <div class="sidebar-foot">
-        <div class="card card--inset" style="padding:12px 13px">
-          <div class="row" style="gap:6px;margin-bottom:6px">
-            <span class="status-dot status-dot--done"><i></i>base real</span>
-          </div>
-          <div class="t-xs" style="line-height:1.4">${db.students.length} alunos · ${db.payments.length} mensalidades · ${Object.keys(db.attendance).length} dias de chamada</div>
-        </div>
+        <button class="conexao" type="button" data-act="status-nuvem" id="conexaoWeb"
+                aria-live="polite" title="Estado da conexão com o banco do dojo">
+          <span class="conexao-ico" aria-hidden="true">${icon('cloud', 18)}<i class="conexao-dot" id="conexaoDotWeb"></i></span>
+          <span class="conexao-txt">
+            <b id="conexaoTituloWeb">conectando</b>
+            <small id="conexaoSubWeb">${db.students.length} alunos · ${db.payments.length} mensalidades</small>
+          </span>
+        </button>
         <button class="user-card" type="button" data-act="open-menu"
                 aria-haspopup="dialog" title="Trocar de usuário">
           <span class="avatar">${esc(initials(usuarioAtual().nome))}</span>
@@ -5825,6 +5910,10 @@ function shellHTML() {
               <span class="who"><b>${esc(usuarioAtual().nome)}</b><small>${esc(usuarioAtual().papel)}</small></span>
               ${icon('more', 14)}
             </button>
+            <button class="conexao conexao--ico" type="button" data-act="status-nuvem" id="conexaoTopo"
+                    aria-live="polite" title="Estado da conexão com o banco do dojo">
+              <span class="conexao-ico" aria-hidden="true">${icon('cloud', 19)}<i class="conexao-dot" id="conexaoDotTopo"></i></span>
+            </button>
             <button class="icon-btn menu-btn mobile-only-flex" type="button" id="menuBtn"
               popovertarget="navPopover" aria-label="Menu de páginas" aria-expanded="false">${icon('menu', 20)}</button>
             <div popover id="navPopover" class="nav-pop">
@@ -5842,7 +5931,7 @@ function shellHTML() {
               </button>
               </div>
               <span class="nav-pop-sep"></span>
-              <span class="nav-pop-status"><i class="nav-pop-live" id="aoVivoTopo"></i>${db.students.length} alunos · banco do dojo</span>
+              <span class="nav-pop-status"><i class="nav-pop-live" id="aoVivoTopo"></i>${db.students.length} alunos · ${db.payments.length} mensalidades</span>
             </div>
           </div>
         </div>
@@ -8121,6 +8210,7 @@ function go(page, opts = {}) {
    ============================================================ */
 const ACTIONS = {
   nav: (el) => go(el.dataset.page, { tab: el.dataset.tab || undefined }),
+  'status-nuvem': () => explicarConexao(),
   tab: (el) => {
     UI.tab[el.dataset.page] = el.dataset.val;
     history.replaceState(null, '', `#${el.dataset.page}/${el.dataset.val}`);
@@ -8974,88 +9064,16 @@ function exportReportCSV() {
 window.POSITION_INDEX = Object.fromEntries(POSITION_DB.map(p => [p.category, [] ]));
 POSITION_DB.forEach(p => { if (!window.POSITION_INDEX[p.category].includes(p.name)) window.POSITION_INDEX[p.category].push(p.name); });
 
-function boot() {
-  try { bootApp(); } catch (err) {
-    /* nada de tela preta: mostra o motivo e um caminho de volta */
-    console.error('[arandu] falha ao iniciar', err);
-    const fail = document.getElementById('splashFail');
-    const note = document.getElementById('splashNote');
-    const bar = document.querySelector('.splash-bar');
-    if (note) note.hidden = true;
-    if (bar) bar.hidden = true;
-    if (fail) {
-      /* A frase fixa falava de armazenamento mesmo quando o problema era outro
-         (preferência antiga, dados corrompidos, cota cheia). Agora o texto diz
-         o que realmente aconteceu. */
-      const espaco = window.ARANDU_STORAGE === 'memoria';
-      const titulo = fail.querySelector('b');
-      const texto = fail.querySelector('span');
-      if (titulo) titulo.textContent = espaco ? 'O navegador bloqueou o armazenamento.' : 'Não deu para abrir o painel.';
-      if (texto) {
-        texto.textContent = espaco
-          ? 'Em aba anônima ou arquivo aberto sem permissão o painel não guarda dados. Libere o armazenamento do site e recarregue.'
-          : 'Um dado salvo neste navegador impediu a abertura (' + String(err && err.message || err).slice(0, 90) + '). Você pode tentar de novo ou limpar só a abertura.';
-      }
-      /* botão de saída: limpa a abertura e recarrega — os dados ficam */
-      const extra = document.createElement('button');
-      extra.type = 'button';
-      extra.textContent = 'Limpar abertura e recarregar';
-      extra.style.marginTop = '8px';
-      extra.addEventListener('click', () => {
-        ['arandu.cardOrder', 'arandu.texture', 'arandu.colOrder', 'arandu.colHidden'].forEach(k => AranduStore.remover(k));
-        location.reload();
-      });
-      fail.appendChild(extra);
-      fail.hidden = false;
-    }
-  }
-}
-
-/* a casca (sidebar, topo, páginas) mora aqui para poder ser montada depois do login */
-function montarShell() {
-  applyTheme(UI.theme);
-  applyFamily(UI.family);
-  applyPalette(UI.palette);
-  applyTexture(UI.texture);
-  if (typeof applyBarsTexture === 'function') applyBarsTexture();
-  document.getElementById('app').innerHTML = shellHTML();
-  navPopEl = document.getElementById('navPopover');
-  renderPage();
-  atualizarSeloFila();
-  const hash = location.hash.replace('#', '').split('/');
-  if (hash[0] && PAGE_FN[hash[0]]) { UI.page = hash[0]; if (hash[1]) UI.tab[hash[0]] = hash[1]; renderPage(); }
-}
-
-function bootApp() {
-  /* aparência antes de qualquer tela (a porta de entrada usa o mesmo tema) */
-  applyTheme(UI.theme);
-  applyFamily(UI.family);
-  applyPalette(UI.palette);
-  applyTexture(UI.texture);
-  if (typeof applyBarsTexture === 'function') applyBarsTexture();
-
-  const sessaoSalva = AranduStore.ler('arandu.usuario');
-  if (sessaoSalva && typeof USUARIOS !== 'undefined' && USUARIOS.some(u => u.id === sessaoSalva)) UI.usuario = sessaoSalva;
-
-  const splash = document.getElementById('splash');
-  if (splash) { splash.classList.add('is-done'); setTimeout(() => splash.remove(), 320); }
-  window.__aranduBootOk = true;
-
-  /* sem sessão válida não existe painel: a porta de entrada aparece primeiro */
-  if (!sessaoValida()) {
-    montarPorta();
-    return;
-  }
-  const sess = lerSessao();
-  if (sess?.nome) UI.usuario = sess.nome;
-  abrirPainelLogado().then(() => {
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-  });
-  return;
-
-  /* delegação global de ações */
+/* ============================================================
+   EVENTOS GLOBAIS
+   Registrados UMA vez, no início do boot — antes de qualquer
+   `return` da porta de entrada. Já quebrou duas versões (3.3.29 e
+   3.3.30) porque, com o login obrigatório, esta função ficou depois
+   do `return` do "sem sessão": a casca aparecia, mas nenhum clique
+   era ligado e só o F5 (que reabre com sessão válida) funcionava.
+   ============================================================ */
+function registrarEventos() {
+  /* delegação global de ações: um clique em qualquer [data-act] vira ação */
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act]');
     if (!el) return;
@@ -9183,7 +9201,90 @@ function bootApp() {
   if (window.ARANDU_STORAGE === 'memoria') {
     setTimeout(() => toast('Sem acesso ao armazenamento do navegador — as mudanças não serão salvas.', { icon: 'alert' }), 700);
   }
+}
 
+function boot() {
+  try { bootApp(); } catch (err) {
+    /* nada de tela preta: mostra o motivo e um caminho de volta */
+    console.error('[arandu] falha ao iniciar', err);
+    const fail = document.getElementById('splashFail');
+    const note = document.getElementById('splashNote');
+    const bar = document.querySelector('.splash-bar');
+    if (note) note.hidden = true;
+    if (bar) bar.hidden = true;
+    if (fail) {
+      /* A frase fixa falava de armazenamento mesmo quando o problema era outro
+         (preferência antiga, dados corrompidos, cota cheia). Agora o texto diz
+         o que realmente aconteceu. */
+      const espaco = window.ARANDU_STORAGE === 'memoria';
+      const titulo = fail.querySelector('b');
+      const texto = fail.querySelector('span');
+      if (titulo) titulo.textContent = espaco ? 'O navegador bloqueou o armazenamento.' : 'Não deu para abrir o painel.';
+      if (texto) {
+        texto.textContent = espaco
+          ? 'Em aba anônima ou arquivo aberto sem permissão o painel não guarda dados. Libere o armazenamento do site e recarregue.'
+          : 'Um dado salvo neste navegador impediu a abertura (' + String(err && err.message || err).slice(0, 90) + '). Você pode tentar de novo ou limpar só a abertura.';
+      }
+      /* botão de saída: limpa a abertura e recarrega — os dados ficam */
+      const extra = document.createElement('button');
+      extra.type = 'button';
+      extra.textContent = 'Limpar abertura e recarregar';
+      extra.style.marginTop = '8px';
+      extra.addEventListener('click', () => {
+        ['arandu.cardOrder', 'arandu.texture', 'arandu.colOrder', 'arandu.colHidden'].forEach(k => AranduStore.remover(k));
+        location.reload();
+      });
+      fail.appendChild(extra);
+      fail.hidden = false;
+    }
+  }
+}
+
+/* a casca (sidebar, topo, páginas) mora aqui para poder ser montada depois do login */
+function montarShell() {
+  applyTheme(UI.theme);
+  applyFamily(UI.family);
+  applyPalette(UI.palette);
+  applyTexture(UI.texture);
+  if (typeof applyBarsTexture === 'function') applyBarsTexture();
+  document.getElementById('app').innerHTML = shellHTML();
+  navPopEl = document.getElementById('navPopover');
+  renderPage();
+  atualizarSeloFila();
+  const hash = location.hash.replace('#', '').split('/');
+  if (hash[0] && PAGE_FN[hash[0]]) { UI.page = hash[0]; if (hash[1]) UI.tab[hash[0]] = hash[1]; renderPage(); }
+}
+
+function bootApp() {
+  /* eventos primeiro: nada de sair da função com a casca sem clique */
+  registrarEventos();
+
+  /* aparência antes de qualquer tela (a porta de entrada usa o mesmo tema) */
+  applyTheme(UI.theme);
+  applyFamily(UI.family);
+  applyPalette(UI.palette);
+  applyTexture(UI.texture);
+  if (typeof applyBarsTexture === 'function') applyBarsTexture();
+
+  const sessaoSalva = AranduStore.ler('arandu.usuario');
+  if (sessaoSalva && typeof USUARIOS !== 'undefined' && USUARIOS.some(u => u.id === sessaoSalva)) UI.usuario = sessaoSalva;
+
+  const splash = document.getElementById('splash');
+  if (splash) { splash.classList.add('is-done'); setTimeout(() => splash.remove(), 320); }
+  window.__aranduBootOk = true;
+
+  /* sem sessão válida não existe painel: a porta de entrada aparece primeiro */
+  if (!sessaoValida()) {
+    montarPorta();
+    return;
+  }
+  const sess = lerSessao();
+  if (sess?.nome) UI.usuario = sess.nome;
+  abrirPainelLogado().then(() => {
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  });
 }
 
 document.addEventListener('DOMContentLoaded', boot);
