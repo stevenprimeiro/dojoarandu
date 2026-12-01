@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.33" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.35" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.33 · Sistema do Dojo</title>
+<title>Arandu v3.3.35 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Arandu v3.3.33">
-<meta name="application-name" content="Arandu v3.3.33">
+<meta name="apple-mobile-web-app-title" content="Arandu v3.3.35">
+<meta name="application-name" content="Arandu v3.3.35">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI5IiBmaWxsPSIjMDAwMDAwIi8+CiAgPGcgZmlsbD0iI2NmNGEzMCI+CiAgICA8IS0tIGthc2FnaTogYSB2aWdhIGN1cnZhIGRvIHRvcG8sIGNvbSBhcyBwb250YXMgbGV2YW50YWRhcyAtLT4KICAgIDxwYXRoIGQ9Ik02LjQgNy42YzQuNiAyLjEgOS40IDMuMSAxMy42IDMuMXM5LS45OSAxMy42LTMuMWMuNiAxLjEuOSAyIC45IDIuOS00LjcgMi4xLTkuNSAzLjItMTQuNSAzLjJTMTEgMTIuNiA2LjMgMTAuNWMwLS45LjAtMS44LjEtMi45eiIvPgogICAgPHJlY3QgeD0iOC4yIiB5PSIxMi40IiB3aWR0aD0iMjMuNiIgaGVpZ2h0PSIyLjkiIHJ4PSIxLjIiLz4KICAgIDxyZWN0IHg9IjEyLjQiIHk9IjE1LjMiIHdpZHRoPSI0LjIiIGhlaWdodD0iNC42Ii8+CiAgICA8cmVjdCB4PSIyMy40IiB5PSIxNS4zIiB3aWR0aD0iNC4yIiBoZWlnaHQ9IjQuNiIvPgogICAgPHJlY3QgeD0iNS40IiB5PSIxOS45IiB3aWR0aD0iMjkuMiIgaGVpZ2h0PSIzLjEiIHJ4PSIxLjMiLz4KICAgIDxwYXRoIGQ9Ik0xMi45IDE1LjNoMy4yYzAgNi42LjUgMTIuNiAxLjUgMTguMWgtNC42YzEtNS42IDEuNS0xMS42LS4xLTE4LjF6Ii8+CiAgICA8cGF0aCBkPSJNMjMuOSAxNS4zaDMuMmMtMS42IDYuNS0xLjEgMTIuNS0uMSAxOC4xaC00LjZjMS01LjUgMS41LTExLjUgMS41LTE4LjF6Ii8+CiAgPC9nPgo8L3N2Zz4=">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -1889,6 +1889,13 @@ html[data-theme="dark"] .belt-svg{
    Calendário de frequência do mês (página Frequência)
    ------------------------------------------------------------ */
 .cal-card{ margin-bottom: 0; }
+/* dia futuro: uma interrogação no lugar de "confirmar treino" */
+.cal-off-label--interro{
+  font-family: var(--font-display); font-size: 15px; line-height: 1;
+  letter-spacing: 0; opacity: .5;
+}
+.cal-day.is-future .cal-off-label--interro{ opacity: .62; }
+.cal-day.is-future:hover .cal-off-label--interro{ opacity: 1; }
 .cal-card .card-head{ align-items: flex-start; }
 .cal-grid{
   display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -2055,7 +2062,12 @@ html[data-theme="dark"] .belt-svg{
 
 /* mobile: menu de páginas em duas colunas, cabe na tela sem rolar */
 @media (max-width: 480px){
-  .nav-pop{ width: min(300px, calc(100vw - 24px)); }
+  /* 30% mais estreito: eram 300px (quase a tela toda), agora 210px.
+     Continua centralizado na tela — só a largura mudou. */
+  .nav-pop{
+    width: min(210px, calc(100vw - 32px));
+    left: 0; right: 0; margin-inline: auto;   /* sempre no centro horizontal */
+  }
   /* uma coluna só: ler de cima para baixo é mais rápido que varrer duas */
   .nav-pop-list{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .nav-pop a{ font-size: 12px; gap: 7px; }
@@ -3005,7 +3017,7 @@ html[data-theme="light"] .porta-box{
   background: var(--ink-3); box-shadow: 0 0 0 2px var(--surface);
   transition: background .2s var(--ease), box-shadow .2s var(--ease);
 }
-.conexao[data-estado="vivo"] .conexao-dot{ background: var(--pos); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px color-mix(in srgb, var(--pos) 22%, transparent); }
+.conexao[data-estado="vivo"] .conexao-dot{ background: var(--pos); }
 .conexao[data-estado="fila"] .conexao-dot{ background: var(--warn, #c9a227); animation: pulse-dot 1.6s ease-in-out infinite; }
 .conexao[data-estado="off"] .conexao-dot,
 .conexao[data-estado="local"] .conexao-dot{ background: var(--neg); }
@@ -3022,11 +3034,66 @@ html[data-theme="light"] .porta-box{
 .conexao--ico .conexao-txt{ display: none; }
 @media(min-width: 901px){ .conexao--ico{ display: none; } }
 
+
+/* ------------------------------------------------------------
+   Celular · cabeçalho de Alunos: Nova matrícula com preenchimento
+   suave (o branco puro feria o olho no tema escuro) e o botão de
+   Filtros logo à direita dele.
+   ------------------------------------------------------------ */
+@media (max-width: 900px){
+  .page-head .page-actions{
+    display: flex; flex-direction: row; align-items: center;
+    justify-content: flex-start; gap: 8px;
+    width: 100%; flex-wrap: wrap;
+  }
+  /* a ordem visual: Nova matrícula · Filtros */
+  .page-head .page-actions .btn--primary{ order: 1; }
+  .page-head .page-actions .filtros-card{ order: 2; margin: 0; }
+  .page-head .page-actions .filtros-toggle{ min-height: 36px; }
+
+  /* Nova matrícula: fundo tingido com o acento, sem o bloco branco */
+  .page-head .page-actions .btn--primary{
+    background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+    color: var(--accent-ink);
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    box-shadow: none;
+    font-size: 12.5px;
+    min-height: 36px; padding: 0 14px;
+  }
+  .page-head .page-actions .btn--primary:hover{
+    background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  }
+  .page-head .page-actions .btn--primary svg{ color: var(--accent-ink); }
+}
+
+
+/* ------------------------------------------------------------
+   Celular · botão de tema saiu da barra do topo e vive no menu de
+   páginas, logo abaixo de Ajustes. Na web ele continua na sidebar.
+   ------------------------------------------------------------ */
+.desk-only-tema{ display: grid; }
+@media (max-width: 900px){ .desk-only-tema{ display: none; } }
+
+.nav-pop-tema{
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: 38px; padding: 8px 10px;
+  border-radius: var(--r-xs);
+  font-size: 12px; font-weight: 600; color: var(--ink-2); text-align: left;
+}
+.nav-pop-tema svg{ width: 15px; height: 15px; color: var(--ink-3); flex: none; }
+.nav-pop-tema span{ flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-pop-tema small{
+  font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-3); font-weight: 700;
+}
+.nav-pop-tema:hover{ background: var(--surface-2); color: var(--ink); }
+.nav-pop-tema:hover svg{ color: var(--accent); }
+
 </style>
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.33 "" · build 2026-12-01 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.35 "" · build 2026-12-01 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4156,7 +4223,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.33', build: 'no' };
+const APP = { version: '3.3.35', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -5407,6 +5474,25 @@ function applyTheme(t) {
   AranduStore.gravar('arandu.theme', t);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', t === 'dark' ? '#0b0c0e' : '#efece4');
+  /* o menu de páginas é montado no shell: sem piscar assim a casca, o item
+     "Tema claro/escuro" ficaria com o rótulo antigo depois da troca */
+  montarShellCardapio();
+}
+
+/* Remonta só a casca (sidebar, topo, menu de páginas) sem trocar a página.
+   Vive aqui para o tema e o selo poderem atualizar o que é estático. */
+function montarShellCardapio() {
+  if (typeof shellHTML !== 'function') return;
+  if (!document.querySelector('.shell')) return;
+  const host = document.querySelector('.shell');
+  const rolou = window.scrollY;
+  host.outerHTML = shellHTML();
+  if (typeof navPopEl !== 'undefined') {
+    const novo = document.getElementById('navPopover');
+    if (typeof setNavPop === 'function') setNavPop(novo);
+  }
+  if (typeof atualizarConexao === 'function') atualizarConexao();
+  window.scrollTo({ top: rolou, behavior: 'instant' in window ? 'instant' : 'auto' });
 }
 
 /* ---------- faixa (beltSVG) · BELT_COLOR vem de 10-data.js ---------- */
@@ -5434,6 +5520,8 @@ const beltSVG = (belt, degrees, height = 15) => {
   const slots = Math.max(baseDeg, deg);   /* preta 5 e 6 alargam a ponteira */
   const sleeveX = w * 0.167;              /* 15 unidades à direita da ponta */
   const sleeveW = lead + slots * fitW + (slots - 1) * gap + trail;
+  /* Sem contorno: a borda de 1,4 unidade escurecia a cor da faixa quando o
+     desenho era ampliado. O relevo que sobrou é o drop-shadow do CSS. */
   const sleeveColor = preta ? 'var(--belt-ponteira-vermelha)' : 'var(--belt-ponteira)';
   const stripes = deg
     ? Array.from({ length: deg }, (_, i) => {
@@ -5446,7 +5534,6 @@ const beltSVG = (belt, degrees, height = 15) => {
       <rect x="0" y="0" width="${w}" height="${h}" rx="2" fill="${color}"/>
       <rect x="${sleeveX.toFixed(2)}" y="0" width="${sleeveW.toFixed(2)}" height="${h}" fill="${sleeveColor}"/>
       ${stripes}
-      <rect x=".7" y=".7" width="${w - 1.4}" height="${h - 1.4}" rx="1.6" fill="none" stroke="var(--belt-outline)" stroke-width="1.4"/>
     </svg>`;
 };
 
@@ -5908,7 +5995,7 @@ function shellHTML() {
           </a>
           <div class="topbar-actions">
             <button class="icon-btn mobile-only-flex" type="button" data-act="open-palette" aria-label="Buscar ou comandar">${icon('search', 17)}</button>
-            <button class="icon-btn" type="button" data-act="toggle-theme" aria-label="Alternar tema (${UI.theme === 'dark' ? 'claro' : 'escuro'})">${icon(UI.theme === 'dark' ? 'sun' : 'moon', 17)}</button>
+            <button class="icon-btn desk-only-tema" type="button" data-act="toggle-theme" aria-label="Alternar tema (${UI.theme === 'dark' ? 'claro' : 'escuro'})" title="Alternar tema">${icon(UI.theme === 'dark' ? 'sun' : 'moon', 17)}</button>
             <button class="user-chip" type="button" data-act="open-menu"
                     aria-haspopup="dialog" title="Trocar de usuário">
               <span class="avatar">${esc(initials(usuarioAtual().nome))}</span>
@@ -5929,6 +6016,11 @@ function shellHTML() {
                   ${icon(n.icon, 17)}<span>${n.label}</span>
                   ${n.page === 'financeiro' && badgeOpen ? `<span class="nav-pop-badge">${badgeOpen}</span>` : ''}
                 </a>`).join('')}
+              <button class="nav-pop-tema" type="button" data-act="toggle-theme"
+                      aria-label="Alternar tema (${UI.theme === 'dark' ? 'claro' : 'escuro'})">
+                ${icon(UI.theme === 'dark' ? 'sun' : 'moon', 17)}
+                <span>Tema ${UI.theme === 'dark' ? 'claro' : 'escuro'}</span>
+              </button>
               <hr>
               <button class="nav-pop-user" type="button" data-act="open-menu">
                 <span class="avatar">${esc(initials(usuarioAtual().nome))}</span>
@@ -6237,8 +6329,20 @@ function viewAlunos() {
   const riskOf = s => Stats.riskOf(s)?.score || 0;
   list.sort((a, b) => {
     switch (sort) {
-      case 'belt': return (beltRank(a.belt) - beltRank(b.belt) || (a.degrees || 0) - (b.degrees || 0)
-        || Stats.displayName(a).localeCompare(Stats.displayName(b), 'pt-BR')) * dir;
+      case 'belt': {
+        /* Ordem pedida: SEMPRE Adulto antes de Kids (mesmo ordenando por faixa);
+           dentro da turma, cor da faixa → grau → idade (mais novo primeiro; sem
+           idade vai para o fim). O nome desempata. */
+        const turma = g => (g === 'Kids' ? 1 : 0);
+        const idade = s => (Number(s.age) || 999);
+        return (
+          (turma(a.classGroup) - turma(b.classGroup))
+          || (beltRank(a.belt) - beltRank(b.belt)) * dir
+          || ((a.degrees || 0) - (b.degrees || 0)) * dir
+          || (idade(a) - idade(b)) * dir
+          || Stats.displayName(a).localeCompare(Stats.displayName(b), 'pt-BR')
+        );
+      }
       case 'group': return String(a.classGroup || '').localeCompare(String(b.classGroup || ''), 'pt-BR') * dir;
       case 'city': return String(a.locality || '~').localeCompare(String(b.locality || '~'), 'pt-BR') * dir;
       case 'freqmes': return (freqMes(a).semana - freqMes(b).semana || freqMes(a).mes - freqMes(b).mes) * dir;
@@ -6275,10 +6379,7 @@ function viewAlunos() {
     </div>
     <div class="page-actions">
       <button class="btn btn--primary" type="button" data-act="new-student">${icon('userPlus', 15)} Nova matrícula</button>
-    </div>
-  </div>
-
-  <div class="filtros-card">
+      <div class="filtros-card filtros-card--head">
     <button class="filtros-toggle" type="button" data-act="toggle-filtros" aria-expanded="${!!UI.filters.alunosOpen}" aria-controls="filtrosHost">
       ${icon('filter', 15)}<span>Filtros</span>${filterCount(flt) ? `<span class="filtros-count">${filterCount(flt)}</span>` : ''}
       <span class="filtros-caret ${UI.filters.alunosOpen ? 'is-open' : ''}">${icon('chevronDown', 15)}</span>
@@ -6327,6 +6428,7 @@ function viewAlunos() {
       ${db.students.some(s => (Stats.riskOf(s)?.score || 0) >= riskCut) ? chip('risk', '1', 'Risco de saída') : ''}${chip('open', '1', 'Com pendência')}
       ${flt.belt ? `<button class="chip is-on" type="button" data-act="filter" data-key="belt" data-val="">${esc(flt.belt)} ${icon('close', 11)}</button>` : ''}
     </div>
+      </div>
     </div>
   </div>
 
@@ -6684,8 +6786,15 @@ function viewFrequencia() {
 
 
   const groupBlock = g => {
+    /* Ordem da chamada: mais graduado primeiro (cor → grau) e, na mesma
+       graduação, quem mais treina aparece antes. O nome fecha o empate. */
+    const freqDe = s => Stats.studentFreq(s, 3).rate;
     const roster = Stats.activeStudents().filter(s => s.classGroup === g)
-      .sort((a, b) => Stats.displayName(a).localeCompare(Stats.displayName(b), 'pt-BR'));
+      .sort((a, b) =>
+        (beltRank(b.belt) - beltRank(a.belt))
+        || ((b.degrees || 0) - (a.degrees || 0))
+        || (freqDe(b) - freqDe(a))
+        || Stats.displayName(a).localeCompare(Stats.displayName(b), 'pt-BR'));
     const marked = roster.filter(s => presentIds.includes(s.id)).length;
     const todosMarcados = roster.length > 0 && marked === roster.length;
     const visitors = Stats.dayVisitors(date).filter(v => v.group === g || !v.group);
@@ -6721,13 +6830,12 @@ function viewFrequencia() {
         ${roster.map(s => {
           const on = presentIds.includes(s.id);
           const f = Stats.studentFreq(s, 2);
-          const openP = db.payments.some(p => p.studentId === s.id && p.status === 'Pendente');
           return `<button class="roster-row" type="button" data-act="toggle-att" data-id="${s.id}" data-date="${date}" aria-pressed="${on}">
             <span class="check">${icon('check', 13)}</span>
             ${avatarHTML(s)}
             <span class="who">
               <b>${esc(Stats.displayName(s))}</b>
-              <small>${esc(s.belt)}${s.degrees ? ' ' + s.degrees + 'º' : ''} · ${pct(f.rate)}<span class="hide-sm"> nos últimos 60d</span>${openP ? ' · <span style="color:var(--neg)">mensalidade aberta</span>' : ''}</small>
+              <small>${pct(f.rate)}<span class="hide-sm"> de presença nos últimos 60d</span></small>
             </span>
             <span class="roster-belt">${beltHTML(s, { hideName: true, height: 17 })}</span>
           </button>`;
@@ -6807,11 +6915,11 @@ function viewFrequencia() {
     };
     return `<button class="cal-day ${cls} ${iso === date ? 'is-on' : ''} ${future ? 'is-future' : ''} ${vazio ? 'is-vazio' : ''}"
         type="button" data-act="freq-goto" data-val="${iso}"
-        aria-label="${dateBRfull(iso)}${agendado ? ': treino agendado — abrir para confirmar' : aula ? (n ? `: ${n} presente${n === 1 ? '' : 's'} — Adulto ${adulto.n}, Kids ${kids.n}` : ': sem chamada registrada') : ': sem aula'}"
+        aria-label="${dateBRfull(iso)}${agendado ? ': treino agendado — abrir para confirmar a chamada' : aula ? (n ? `: ${n} presente${n === 1 ? '' : 's'} — Adulto ${adulto.n}, Kids ${kids.n}` : ': sem chamada registrada') : ': sem aula'}"
         title="${dateBRfull(iso)} · ${agendado ? 'treino agendado — abrir para confirmar' : aula ? (n ? `Adulto ${adulto.n} · Kids ${kids.n}${visitors ? ` · ${visitors} visita${visitors > 1 ? 's' : ''}` : ''}` : 'sem chamada registrada') : 'dia sem aula'}">
         <span class="cal-num">${i + 1}</span>
         ${agendado
-          ? `<span class="cal-off-label cal-off-label--folga cal-off-label--agenda">${Object.keys(GROUPS).some(g => sessaoConf(g)) ? 'confirmado' : 'confirmar<br>treino'}</span>`
+          ? `<span class="cal-off-label cal-off-label--folga cal-off-label--agenda cal-off-label--interro" aria-hidden="true">?</span>`
           : vazio
           ? `<span class="cal-off-label cal-off-label--folga cal-off-label--sem"><b class="lbl-longo">sem treino</b><b class="lbl-curto">off!</b></span>`
           : aula && !future ? `<span class="cal-bars ${unica ? 'is-single' : ''}">${unica
@@ -8195,6 +8303,7 @@ function renderPage(preserveFocus = true) {
 
 /* o popover de páginas (mobile) é montado no boot, então guardamos o nó */
 let navPopEl = null;
+function setNavPop(el) { navPopEl = el; }
 function hideNavPop() {
   if (navPopEl && navPopEl.matches(':popover-open')) navPopEl.hidePopover();
 }
@@ -8221,7 +8330,11 @@ const ACTIONS = {
     history.replaceState(null, '', `#${el.dataset.page}/${el.dataset.val}`);
     renderPage();
   },
-  'toggle-theme': () => { applyTheme(UI.theme === 'dark' ? 'light' : 'dark'); renderPage(); },
+  'toggle-theme': () => {
+    applyTheme(UI.theme === 'dark' ? 'light' : 'dark');
+    hideNavPop();            /* no celular o tema vive dentro do menu: fecha ao escolher */
+    renderPage();
+  },
   'set-theme': (el) => { applyTheme(el.dataset.val); renderPage(); },
   'set-palette': (el) => {
     applyPalette(el.dataset.val); renderPage();

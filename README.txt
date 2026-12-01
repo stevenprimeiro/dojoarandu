@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.33
+versão 3.3.35
 
 ================================================================
 O QUE É
@@ -16,13 +16,15 @@ instala na tela inicial como app (PWA).
 O QUE SOBE PARA A PÁGINA (GitHub Pages) — só isto
 ================================================================
 
-  index.html                         682.7 KB
+  index.html                         687.4 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.1 KB
   assets/icon-192.png                  4.7 KB
   assets/icon-512.png                 13.0 KB
   assets/icon-maskable-512.png         6.6 KB
   assets/apple-touch-icon.png          4.4 KB
+  README.md                          (documentação)
+  README.txt                         (a mesma, em texto puro)
 
 Copie estes itens para a RAIZ do repositório. O manifest usa
 start_url "./index.html" e o sw.js usa caminhos relativos: em subpasta,
@@ -61,22 +63,21 @@ DADOS E SINCRONIA
 - RLS ligado nas seis tabelas; só usuário autenticado lê e escreve.
 
 ================================================================
-NESTA VERSÃO (3.3.33)
+NESTA VERSÃO (3.3.35)
 ================================================================
 
-- Corrigido · service worker que nunca registrava (offline/PWA): Segundo caso do mesmo padrão do 3.3.31: o navigator.serviceWorker.register('sw.js') vivia dentro do .then() de abrirPainelLogado(), que só existe quando o boot já começa com sessão válida.
-- Pacote de publicação enxuto: O ZIP carregava documentação e duplicata a cada versão.
-- Novo · README.txt em toda versão: make_release.py gera um README.txt em texto puro a cada deploy: o que é o app, a lista exata do que sobe com os tamanhos, como publicar na Pages, acesso, sincronia, as mudanças desta versão (lidas….
+- Indicador de conexão sem halo: O ponto verde do indicador de nuvem perdeu o anel de brilho (box-shadow de 4px).
+- Celular · tema saiu da barra e foi para o menu de páginas: O botão de tema não aparece mais na barra do topo no celular; na web ele continua na sidebar (a classe .desk-only-tema esconde só abaixo de 900px).
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.35 · 2026-12-01
+  3.3.34 · 2026-12-01
   3.3.33 · 2026-12-01
   3.3.32 · 2026-12-01
   3.3.31 · 2026-12-01
-  3.3.30 · 2026-12-01
-  3.3.29 · 2026-12-01
 
 Histórico completo: docs/CHANGELOG.md no repositório.
 
