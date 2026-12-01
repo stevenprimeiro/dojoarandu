@@ -1,7 +1,7 @@
 /* Arandu · service worker
    Estratégia: network-first para o app, com cache de fallback
    (o app precisa da versão mais nova; usar offline é um bônus). */
-const CACHE = 'arandu-v3.3.31';
+const CACHE = 'arandu-v3.3.33';
 const ASSETS = ['./index.html', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', e => {

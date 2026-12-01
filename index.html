@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.31" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.33" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.31 · Sistema do Dojo</title>
+<title>Arandu v3.3.33 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Arandu v3.3.31">
-<meta name="application-name" content="Arandu v3.3.31">
+<meta name="apple-mobile-web-app-title" content="Arandu v3.3.33">
+<meta name="application-name" content="Arandu v3.3.33">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI5IiBmaWxsPSIjMDAwMDAwIi8+CiAgPGcgZmlsbD0iI2NmNGEzMCI+CiAgICA8IS0tIGthc2FnaTogYSB2aWdhIGN1cnZhIGRvIHRvcG8sIGNvbSBhcyBwb250YXMgbGV2YW50YWRhcyAtLT4KICAgIDxwYXRoIGQ9Ik02LjQgNy42YzQuNiAyLjEgOS40IDMuMSAxMy42IDMuMXM5LS45OSAxMy42LTMuMWMuNiAxLjEuOSAyIC45IDIuOS00LjcgMi4xLTkuNSAzLjItMTQuNSAzLjJTMTEgMTIuNiA2LjMgMTAuNWMwLS45LjAtMS44LjEtMi45eiIvPgogICAgPHJlY3QgeD0iOC4yIiB5PSIxMi40IiB3aWR0aD0iMjMuNiIgaGVpZ2h0PSIyLjkiIHJ4PSIxLjIiLz4KICAgIDxyZWN0IHg9IjEyLjQiIHk9IjE1LjMiIHdpZHRoPSI0LjIiIGhlaWdodD0iNC42Ii8+CiAgICA8cmVjdCB4PSIyMy40IiB5PSIxNS4zIiB3aWR0aD0iNC4yIiBoZWlnaHQ9IjQuNiIvPgogICAgPHJlY3QgeD0iNS40IiB5PSIxOS45IiB3aWR0aD0iMjkuMiIgaGVpZ2h0PSIzLjEiIHJ4PSIxLjMiLz4KICAgIDxwYXRoIGQ9Ik0xMi45IDE1LjNoMy4yYzAgNi42LjUgMTIuNiAxLjUgMTguMWgtNC42YzEtNS42IDEuNS0xMS42LS4xLTE4LjF6Ii8+CiAgICA8cGF0aCBkPSJNMjMuOSAxNS4zaDMuMmMtMS42IDYuNS0xLjEgMTIuNS0uMSAxOC4xaC00LjZjMS01LjUgMS41LTExLjUgMS41LTE4LjF6Ii8+CiAgPC9nPgo8L3N2Zz4=">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -1517,9 +1517,10 @@ html[data-theme="dark"] .cell-coh[data-l="4"]{ color: #0b0c0e; }
   .table-cards tr{ grid-template-columns: auto auto; justify-content: space-between; }
   /* O cartão de Aluno tem diagramação própria e mora no fim deste arquivo
      (bloco "cartão de aluno"). */
-  /* a turma já aparece na cápsula: some o texto repetido da linha de apoio */
+  /* a turma já aparece na cápsula: some o texto repetido da linha de apoio.
+     !important porque .row-info b (mais abaixo) devolvia o display: block. */
   .alunos-table-card .ri-grupo,
-  .alunos-table-card .ri-grupo-sep{ display: none; }
+  .alunos-table-card .ri-grupo-sep{ display: none !important; }
   /* localidade vazia: nada de "·" sobrando na linha de apoio */
   .alunos-table-card .ri-loc:empty,
   .alunos-table-card .ri-loc:empty + .ri-sep,
@@ -1872,7 +1873,12 @@ html[data-theme="dark"] .belt-svg{
 /* seletor de largura total (textura em Ajustes) */
 .seg--full{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
 .seg--full button{ min-height: 34px; }
-@media(max-width: 420px){ .seg--full{ grid-template-columns: minmax(0, 1fr); } }
+/* no celular a Tonalidade continua em três colunas: empilhada, os três botões
+   viravam um bloco solto e o selecionado parecia um campo de texto */
+@media(max-width: 480px){
+  .seg--full{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+  .seg--full button{ min-height: 40px; padding: 0 4px; font-size: 11.5px; letter-spacing: 0; }
+}
 
 /* no celular, a descrição da chamada fica curta para a faixa respirar */
 @media(max-width: 560px){
@@ -2050,7 +2056,8 @@ html[data-theme="dark"] .belt-svg{
 /* mobile: menu de páginas em duas colunas, cabe na tela sem rolar */
 @media (max-width: 480px){
   .nav-pop{ width: min(300px, calc(100vw - 24px)); }
-  .nav-pop-list{ display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  /* uma coluna só: ler de cima para baixo é mais rápido que varrer duas */
+  .nav-pop-list{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .nav-pop a{ font-size: 12px; gap: 7px; }
   .nav-pop a .nav-pop-badge{ position: static; margin-left: auto; }
 }
@@ -2093,64 +2100,60 @@ html[data-theme="dark"] .belt-svg{
    Alunos no celular: filtros atrás de um botão e cartão enxuto
    ------------------------------------------------------------ */
 .filtros-toggle{ display: none; }
+.quebra-cartao{ display: none; }
 .row-info{ display: none; }
 @media (max-width: 900px){
+  /* Botão de Filtros compacto, do tamanho do texto: sem cartão em volta e
+     sem ocupar a largura toda (antes parecia um campo vazio gigante). */
+  .filtros-card{ margin-bottom: 12px; }
   .filtros-toggle{
-    display: flex; align-items: center; gap: 8px; width: 100%;
-    min-height: 44px; padding: 0 2px;
-    font-size: 13.5px; font-weight: 650; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 7px;
+    width: auto; min-height: 36px; padding: 0 12px 0 10px;
+    border: 1px solid var(--line); border-radius: var(--r-full);
+    background: var(--surface);
+    font-size: 12.5px; font-weight: 650; color: var(--ink-2);
   }
-  .filtros-toggle svg{ width: 15px; height: 15px; color: var(--ink-3); }
+  .filtros-toggle[aria-expanded="true"]{ border-color: var(--accent); color: var(--ink); background: var(--accent-soft); }
+  .filtros-toggle svg{ width: 14px; height: 14px; color: var(--ink-3); }
+  .filtros-toggle[aria-expanded="true"] svg{ color: var(--accent-ink); }
   .filtros-count{
     min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-full);
     display: inline-grid; place-items: center;
     background: var(--accent); color: var(--accent-contrast);
     font-family: var(--font-mono); font-size: 10px; font-weight: 700;
   }
-  .filtros-caret{ margin-left: auto; display: inline-flex; transition: transform .18s var(--ease); }
+  .filtros-caret{ display: inline-flex; margin-left: 1px; opacity: .7; transition: transform .18s var(--ease); }
   .filtros-caret.is-open{ transform: rotate(180deg); }
   .filtros-host{ display: none; }
-  .filtros-host.is-open{ display: block; }
-  .filtros-card:has(.filtros-host.is-open){ padding-bottom: 16px; }
+  /* ordem no painel: busca + inverter na 1ª linha, chips de ordenação na 2ª */
+  .filtros-host .search{ order: 1; flex: 1 1 0 !important; min-width: 0 !important; }
+  .filtros-host .filtros-dir{ order: 2; flex: none; }
+  .filtros-host .seg{ order: 3; flex: 0 0 100%; }
+  .filtros-host.is-open{
+    display: block; margin-top: 10px; padding: 13px 14px;
+    border: 1px solid var(--line-soft); border-radius: var(--r-s);
+    background: var(--surface);
+  }
   .row-info{
     display: block; font-size: 11.5px; color: var(--ink-3);
     margin-top: 3px; line-height: 1.35;
   }
-  /* no celular a tabela vira cartão: só nome, faixa, idade, localidade e turma.
-     A diagramação do cartão está no bloco "cartão de aluno", no fim do arquivo. */
-  .alunos-table-card td[data-label="Aluno"]{ grid-column: 1; }
-  /* no celular o avatar é menor: sobra espaço para nome e faixa */
-  .alunos-table-card .mini-avatar{ width: 30px; height: 30px; font-size: 10.5px; }
-  .alunos-table-card td[data-label="Aluno"] .row{ gap: 8px !important; }
-  .alunos-table-card td[data-label="Faixa"]{ grid-column: 2; grid-row: 1; display: block !important; }
-  /* a faixa ocupa o espaço que sobra da linha: 40% da largura, com teto no desktop */
-  .alunos-table-card td[data-label="Faixa"]{ min-width: 0; }
-  .alunos-table-card td[data-label="Faixa"] .belt{ display: inline-flex; width: auto; }
-  /* o nome e a linha de apoio têm teto de largura: sem teto, o texto longo
-     virava a base do flex e empurrava a faixa para a linha de baixo */
-  .alunos-table-card td[data-label="Aluno"] b{ max-width: 150px; }
-  .alunos-table-card .row-info{
-    display: flex; flex-wrap: nowrap; gap: 4px; align-items: center;
-    font-size: 10px; line-height: 1.3; white-space: nowrap; overflow: hidden;
-    max-width: 150px;
-  }
-  .alunos-table-card .row-info .ri-loc{ overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .alunos-table-card .row-info b{ flex: none; }
-  /* a coluna do nome pode encolher: quem manda no espaço é a faixa */
-  .alunos-table-card td[data-label="Aluno"]{ min-width: 0; }
-  .alunos-table-card td[data-label="Aluno"] .row{ min-width: 0; }
-  .alunos-table-card td[data-label="Aluno"] .row > span:last-child{ min-width: 0; flex: 1; }
-  .alunos-table-card .ri-sep{ opacity: .4; }
-  .alunos-table-card .row-info b{ font-weight: 650; color: var(--ink-2); }
+  /* no celular a tabela vira cartão. A diagramação inteira (faixa na linha do
+     nome, cápsulas na linha de baixo) mora no bloco "cartão de aluno", no fim
+     do arquivo — aqui fica só o que é comum a qualquer tabela em cartão. */
   .alunos-table-card .desk-only-inline{ display: none !important; }
   .alunos-table-card td.hide-sm-cell{ display: none !important; }
   .alunos-table-card td[data-label="Plano"],
   .alunos-table-card td[data-label="Último treino"],
   .alunos-table-card td[data-label="Aberto"]{ display: none !important; }
-  .alunos-table-card td[data-label="Aluno"]{ width: 100%; }
-  .alunos-table-card td[data-label="Faixa"]{ padding-top: 0 !important; }
-  .alunos-table-card td[data-label="Faixa"]::before{ display: none; }
-  .alunos-table-card tr::after{ display: none; }
+  .alunos-table-card .ri-sep{ opacity: .4; }
+  .alunos-table-card .row-info b{ font-weight: 650; color: var(--ink-2); }
+  .alunos-table-card .row-info{
+    display: flex; flex-wrap: nowrap; gap: 4px; align-items: center;
+    font-size: 10.5px; line-height: 1.3; white-space: nowrap; overflow: hidden;
+  }
+  .alunos-table-card .row-info .ri-loc{ overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .alunos-table-card .row-info b{ flex: none; }
 }
 
 /* ------------------------------------------------------------
@@ -2809,78 +2812,79 @@ html[data-theme="light"] [data-card].is-draggable:hover{ animation-name: card-sh
 
 /* ============================================================
    CARTÃO DE ALUNO NO CELULAR (até 900px, a faixa em que a tabela vira cartão)
-   Três linhas, cada coisa no seu lugar:
-     1ª · avatar + nome/idade/localidade e a faixa logo ao lado, centralizada
-     2ª · cápsula da turma + cápsula da mensalidade, uma encostada na outra
-   O flex substituiu o grid: as colunas do grid eram esticadas pela linha do
-   nome e empurravam a cápsula da mensalidade para longe da turma.
+   Diagramação de referência — duas linhas:
+     1ª · avatar + nome e idade (coluna da esquerda) ······· faixa à direita
+     2ª · cápsula da turma + cápsula da mensalidade, uma colada na outra
+   Grid com duas colunas: a da esquerda absorve o texto, a da direita é do
+   tamanho da faixa. Assim a faixa fica sempre na mesma linha do nome, à
+   direita, e some o risco dela descer quando o nome é longo.
    ============================================================ */
 @media (max-width: 900px){
   .alunos-table-card thead{ display: none !important; }
-  .alunos-table-card td[data-label="Faixa"]{ padding-top: 0 !important; }
+  .alunos-table-card td[data-label="Faixa"]{ padding: 0 !important; }
   .alunos-table-card td[data-label="Faixa"]::before{ display: none !important; }
   .alunos-table-card tr::after{ display: none; }
 
-  .alunos-table-card .table-cards tr{
+  /* flex com quebra explícita: linha 1 (nome + faixa), linha 2 (cápsulas).
+     O grid não servia porque as duas cápsulas caíam na mesma célula e se
+     sobrepunham; aqui cada uma é um item de flex na ordem certa. */
+  .alunos-table-card .table-cards tr,
+  .alunos-table-card tbody tr{
     display: flex !important; flex-wrap: wrap;
-    align-items: center;              /* a faixa centraliza na vertical com o nome */
-    justify-content: flex-start !important;  /* nada de esparramar as cápsulas */
-    gap: 7px 10px;
-    padding: 13px 14px;
+    align-items: center; justify-content: flex-start !important;
+    gap: 7px 10px; padding: 13px 14px;
   }
-  /* quebra de linha de verdade no flex: um respiro de largura total, altura zero */
-  .alunos-table-card .table-cards tr::before{
-    content: ""; order: 2; flex: 0 0 100%; height: 0;
+  /* quebra de linha de verdade: um td vazio de largura total, altura zero, em
+     todas as linhas. Com ::before só a primeira linha quebrava (nas outras ele
+     virava um item de grade e jogava a faixa para baixo). */
+  .alunos-table-card .quebra-cartao{
+    display: block !important;
+    order: 2; flex: 0 0 100% !important; width: 100% !important;
+    height: 0 !important; min-height: 0 !important; padding: 0 !important;
+    margin: 0 !important; border: 0 !important;
   }
-  /* nome e faixa na primeira linha: o nome ocupa o que precisa (e trunca se
-     faltar espaço), a faixa vem logo depois dele, centralizada na vertical */
+
+  /* --- linha 1: nome e idade --- */
   .alunos-table-card td[data-label="Aluno"]{
-    /* width:auto é essencial: uma regra antiga punha width:100% no td, e a
-       base do flex virava a linha inteira — o que jogava a faixa para baixo.
-       O max-width garante que sobra lugar para a faixa mesmo com nome longo:
-       a base do flex passa a ser esse teto, e a faixa nunca quebra de linha. */
-    order: 1; flex: 0 1 auto; min-width: 0;
-    width: auto !important; max-width: calc(100% - 92px);
+    /* base 0 (e não "auto"): com base no conteúdo, o nome comprido fazia o flex
+       jogar a faixa para a linha de baixo antes de encolher o texto */
+    order: 1; flex: 1 1 0; min-width: 0;
+    width: auto !important; max-width: none;
   }
+  .alunos-table-card td[data-label="Aluno"] .row{ gap: 10px !important; min-width: 0; align-items: center; }
+  .alunos-table-card td[data-label="Aluno"] .row > span:last-child{ min-width: 0; flex: 1; }
+  .alunos-table-card td[data-label="Aluno"] b{
+    display: block; max-width: none;
+    font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .alunos-table-card .mini-avatar{ width: 34px; height: 34px; font-size: 11px; }
+
+  /* --- linha 1, à direita: a faixa (o margin-left:auto a encosta na borda) --- */
   .alunos-table-card td[data-label="Faixa"]{
-    order: 1; display: block !important; flex: none;
-    align-self: center; width: auto !important;
-    margin: 0 0 0 4px !important;   /* um respiro do nome, sem soltar dele */
+    order: 1; flex: none; margin-left: auto;
+    display: flex !important; align-items: center;
+    width: auto !important;
   }
-  /* as cápsulas na segunda linha, coladas, começando na borda esquerda */
+  .alunos-table-card td[data-label="Faixa"] .belt{ display: block; width: auto; }
+  .alunos-table-card td[data-label="Faixa"] .belt-svg{
+    display: block; width: var(--belt-w, 104px); max-width: 106px;
+    height: auto; aspect-ratio: 112 / 15;
+  }
+  /* celular estreito: a faixa encurta um degrau para o nome não virar reticências */
+  @media (max-width: 360px){
+    .alunos-table-card td[data-label="Faixa"] .belt-svg{ width: 88px; }
+  }
+
+  /* --- linha 2: turma e mensalidade lado a lado --- */
   .alunos-table-card td[data-label="Turma"],
   .alunos-table-card td[data-label="Mensalidade"]{
-    order: 3; flex: none; align-self: center; width: auto !important;
-    text-align: left; padding: 0 !important; border: 0 !important;
+    order: 3; flex: none; display: inline-flex; align-items: center;
+    width: auto !important; padding: 0 !important; border: 0 !important;
   }
-  .alunos-table-card td[data-label="Mensalidade"]{
-    order: 4; display: inline-flex !important; align-items: center; gap: 6px;
-  }
+  .alunos-table-card td[data-label="Turma"]{ margin-right: 8px; }
   .alunos-table-card td[data-label="Mensalidade"]::before{ content: none !important; display: none !important; }
 
-  /* a faixa não estica: desenha no tamanho do desktop e encurta só se faltar espaço */
-  .alunos-table-card td[data-label="Faixa"] .belt{ display: inline-flex; width: auto; }
-  .alunos-table-card td[data-label="Faixa"] .belt-svg{
-    width: var(--belt-w, 112px) !important; height: 15px; max-height: none; flex: none;
-  }
-  /* telas estreitas: a faixa encurta em dois degraus para nunca empurrar o nome
-     para a linha de baixo (a proporção do desenho é mantida) */
-  @media (max-width: 400px){
-    .alunos-table-card td[data-label="Faixa"] .belt-svg{ width: 76px !important; height: 10px; }
-  }
-  /* telas muito estreitas: a faixa desce para a linha das cápsulas, à direita,
-     em vez de quebrar o nome */
-  @media (max-width: 344px){
-    .alunos-table-card td[data-label="Faixa"]{ order: 5; margin: 0 0 0 auto !important; }
-    .alunos-table-card td[data-label="Faixa"] .belt-svg{ width: 76px !important; height: 10px; }
-    .alunos-table-card td[data-label="Aluno"] b,
-    .alunos-table-card .row-info{ max-width: 132px; }
-  }
-
   /* avatar compacto: sobra largura para o nome */
-  .alunos-table-card .mini-avatar{ width: 30px; height: 30px; font-size: 10.5px; }
-  .alunos-table-card td[data-label="Aluno"] .row{ gap: 8px !important; min-width: 0; }
-  .alunos-table-card td[data-label="Aluno"] .row > span:last-child{ min-width: 0; flex: 1; }
   .alunos-table-card .row-info{
     display: flex; flex-wrap: nowrap; gap: 4px; align-items: center;
     font-size: 10px; line-height: 1.3; white-space: nowrap; overflow: hidden;
@@ -2888,9 +2892,10 @@ html[data-theme="light"] [data-card].is-draggable:hover{ animation-name: card-sh
   .alunos-table-card .row-info .ri-loc{ overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .alunos-table-card .row-info b{ flex: none; font-weight: 650; color: var(--ink-2); }
   .alunos-table-card .ri-sep{ opacity: .4; }
-  /* a turma já aparece na cápsula: some o texto repetido da linha de apoio */
+  /* a turma já aparece na cápsula: some o texto repetido da linha de apoio.
+     !important porque .row-info b (mais abaixo) devolvia o display: block. */
   .alunos-table-card .ri-grupo,
-  .alunos-table-card .ri-grupo-sep{ display: none; }
+  .alunos-table-card .ri-grupo-sep{ display: none !important; }
   .alunos-table-card .ri-loc:empty,
   .alunos-table-card .ri-loc:empty + .ri-sep{ display: none; }
   .alunos-table-card .desk-only-inline,
@@ -3021,7 +3026,7 @@ html[data-theme="light"] .porta-box{
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.31 "" · build 2026-12-01 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.33 "" · build 2026-12-01 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4151,7 +4156,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.31', build: 'no' };
+const APP = { version: '3.3.33', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -6269,12 +6274,11 @@ function viewAlunos() {
       <p class="ph-sub">${active} ativos de ${total} no cadastro · ${kids} no Kids · ${novos} matrícula${novos === 1 ? '' : 's'} nova${novos === 1 ? '' : 's'} em ${MONTHS_LONG[+CUR_MONTH.slice(5, 7) - 1]}</p>
     </div>
     <div class="page-actions">
-      <button class="btn btn--ghost" type="button" data-act="export-students">${icon('download', 15)} Exportar CSV</button>
       <button class="btn btn--primary" type="button" data-act="new-student">${icon('userPlus', 15)} Nova matrícula</button>
     </div>
   </div>
 
-  <div class="card filtros-card" style="padding:14px 16px;margin-bottom:14px">
+  <div class="filtros-card">
     <button class="filtros-toggle" type="button" data-act="toggle-filtros" aria-expanded="${!!UI.filters.alunosOpen}" aria-controls="filtrosHost">
       ${icon('filter', 15)}<span>Filtros</span>${filterCount(flt) ? `<span class="filtros-count">${filterCount(flt)}</span>` : ''}
       <span class="filtros-caret ${UI.filters.alunosOpen ? 'is-open' : ''}">${icon('chevronDown', 15)}</span>
@@ -6289,7 +6293,7 @@ function viewAlunos() {
         ${[['name', 'Nome'], ['belt', 'Faixa'], ['freq', 'Frequência'], ['join', 'Entrada']].map(([k, l]) => `
           <button type="button" data-act="sort" data-val="${k}" aria-pressed="${sort === k}">${l}</button>`).join('')}
       </div>
-      <button class="icon-btn" type="button" data-act="sort-dir" aria-label="Inverter ordem">${icon(dir > 0 ? 'arrowDown' : 'arrowUpRight', 16)}</button>
+      <button class="icon-btn filtros-dir" type="button" data-act="sort-dir" aria-label="Inverter ordem">${icon(dir > 0 ? 'arrowDown' : 'arrowUpRight', 16)}</button>
       ${isMobile ? '' : `
       <div class="colmenu-wrap">
         <button class="icon-btn colmenu-btn ${UI.filters.colMenuOpen ? 'is-on' : ''}" type="button" data-act="toggle-colmenu"
@@ -6389,7 +6393,7 @@ function alunoRow(s, colunas = null) {
         ${avatarHTML(s)}
         <span style="min-width:0">
           <b style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px">${esc(Stats.displayName(s))}</b>
-          <small class="row-info">${age ? `${age} anos` : 'idade —'}<span class="ri-sep">·</span><span class="ri-loc">${esc(s.locality || '')}</span><span class="ri-sep ri-grupo-sep">·</span><b class="ri-grupo">${esc(s.classGroup)}</b></small>
+          <small class="row-info">${age ? `${age} anos` : 'idade —'}<span class="ri-sep ri-loc-sep">·</span><span class="ri-loc">${esc(s.locality || '')}</span><span class="ri-sep ri-grupo-sep">·</span><b class="ri-grupo">${esc(s.classGroup)}</b></small>
         </span>
       </div>
     </td>`,
@@ -6417,6 +6421,7 @@ function alunoRow(s, colunas = null) {
   const ordem = colunas && colunas.length ? colunas : ALUNO_COLS.map(([k]) => k);
   return `<tr data-act="open-student" data-id="${s.id}" style="cursor:pointer" data-age="${age}">
     ${ordem.map(k => celulas[k] || '').join('')}
+    <td class="quebra-cartao" aria-hidden="true"></td>
   </tr>`;
 }
 
@@ -9256,8 +9261,10 @@ function montarShell() {
 }
 
 function bootApp() {
-  /* eventos primeiro: nada de sair da função com a casca sem clique */
+  /* eventos e service worker primeiro: nada de sair da função com a casca sem
+     clique e sem cache offline */
   registrarEventos();
+  registrarServiceWorker();
 
   /* aparência antes de qualquer tela (a porta de entrada usa o mesmo tema) */
   applyTheme(UI.theme);
@@ -9280,11 +9287,17 @@ function bootApp() {
   }
   const sess = lerSessao();
   if (sess?.nome) UI.usuario = sess.nome;
-  abrirPainelLogado().then(() => {
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-  });
+  abrirPainelLogado();
+}
+
+/* O service worker é registrado ANTES da porta de entrada: ele não depende de
+   sessão. Ficou dentro do `.then` do painel por duas versões e acabou não sendo
+   registrado nunca — o boot sai pela porta (sem sessão) e o login não recarrega
+   a página, então aquele `.then` do primeiro boot não existe. Sem o sw.js o app
+   não abre offline nem instala como PWA. */
+function registrarServiceWorker() {
+  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 document.addEventListener('DOMContentLoaded', boot);
