@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.42" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.45" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.42 · Sistema do Dojo</title>
+<title>Arandu v3.3.45 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Arandu v3.3.42">
-<meta name="application-name" content="Arandu v3.3.42">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arandu v3.3.45">
+<meta name="application-name" content="Arandu v3.3.45">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIwIiBmaWxsPSIjMDAwMDAwIi8+CiAgPGcgZmlsbD0iI2NmNGEzMCI+CiAgICA8IS0tIGthc2FnaTogYSB2aWdhIGN1cnZhIGRvIHRvcG8sIGNvbSBhcyBwb250YXMgbGV2YW50YWRhcyAtLT4KICAgIDxwYXRoIGQ9Ik02LjQgNy42YzQuNiAyLjEgOS40IDMuMSAxMy42IDMuMXM5LS45OSAxMy42LTMuMWMuNiAxLjEuOSAyIC45IDIuOS00LjcgMi4xLTkuNSAzLjItMTQuNSAzLjJTMTEgMTIuNiA2LjMgMTAuNWMwLS45LjAtMS44LjEtMi45eiIvPgogICAgPHJlY3QgeD0iOC4yIiB5PSIxMi40IiB3aWR0aD0iMjMuNiIgaGVpZ2h0PSIyLjkiIHJ4PSIxLjIiLz4KICAgIDxyZWN0IHg9IjEyLjQiIHk9IjE1LjMiIHdpZHRoPSI0LjIiIGhlaWdodD0iNC42Ii8+CiAgICA8cmVjdCB4PSIyMy40IiB5PSIxNS4zIiB3aWR0aD0iNC4yIiBoZWlnaHQ9IjQuNiIvPgogICAgPHJlY3QgeD0iNS40IiB5PSIxOS45IiB3aWR0aD0iMjkuMiIgaGVpZ2h0PSIzLjEiIHJ4PSIxLjMiLz4KICAgIDxwYXRoIGQ9Ik0xMi45IDE1LjNoMy4yYzAgNi42LjUgMTIuNiAxLjUgMTguMWgtNC42YzEtNS42IDEuNS0xMS42LS4xLTE4LjF6Ii8+CiAgICA8cGF0aCBkPSJNMjMuOSAxNS4zaDMuMmMtMS42IDYuNS0xLjEgMTIuNS0uMSAxOC4xaC00LjZjMS01LjUgMS41LTExLjUgMS41LTE4LjF6Ii8+CiAgPC9nPgo8L3N2Zz4=">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -1466,33 +1466,69 @@ html[data-theme="dark"] .cell-coh[data-l="4"]{ color: #0b0c0e; }
    troca a posição das métricas em relação à tabela e aos cartões */
 .alunos-pagina{ display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .alunos-tabela{ display: block; }
+/* ordem padrão (celular): cabeçalho, cartões de turmas/faixas, barra de filtros e
+   matrícula, tabela, e o cartão de origem ABAIXO da tabela */
 .alunos-pagina > .page-head{ order: 0; }
-.alunos-pagina > .filtros-card{ order: 1; }
-/* celular: métricas em cima, tabela no meio, cartões embaixo */
-.alunos-pagina > .alunos-cards{ order: 2; margin-top: 14px; }
-/* na web os três cartões dividem a linha; no celular empilham.
-   A coluna marcada como grade (`data-grade`) vira três pistas iguais, e o
-   arraste continua trocando os cartões de lugar dentro dela. */
+.alunos-pagina > .alunos-cards{ order: 1; margin-top: 14px; }
+.alunos-pagina > .alunos-acoes{ order: 2; }
+.alunos-pagina > .filtros-card{ order: 3; }
+.alunos-pagina > .alunos-tabela{ order: 4; margin-top: 14px; }
+.alunos-pagina > .alunos-origem-host{ order: 5; margin-top: 14px; }
+@media (min-width: 901px){
+  /* web: filtros, barra, tabela e só então as métricas (origem continua no fim) */
+  .alunos-pagina > .filtros-card{ order: 1; }
+  .alunos-pagina > .alunos-acoes{ order: 2; }
+  .alunos-pagina > .alunos-tabela{ order: 3; }
+  .alunos-pagina > .alunos-cards{ order: 4; }
+}
+/* na web os cartões ficam um por linha: Turmas (que por dentro são três) e
+   Distribuição por faixa */
 @media (min-width: 1041px){
   [data-drop="1"][data-grade="1"].is-grade{
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid; grid-template-columns: minmax(0, 1fr);
     gap: 16px; align-items: start;
   }
-  [data-drop="1"][data-grade="1"].is-grade > .resumo-alunos{ grid-column: 1 / -1; }
 }
-.alunos-pagina > .alunos-tabela{ order: 3; margin-top: 14px; }
-@media (min-width: 901px){
-  /* web: tabela primeiro, métricas e cartões depois */
-  .alunos-pagina > .alunos-tabela{ order: 2; }
-  .alunos-pagina > .alunos-cards{ order: 3; }
+/* Barra logo acima da tabela: Filtros à esquerda, Nova matrícula à direita.
+   O botão de matrícula é tingido com o acento (o branco puro feria o olho). */
+.alunos-acoes{
+  display: flex; align-items: center; justify-content: flex-start;
+  gap: 8px; margin-top: 14px; flex-wrap: nowrap;
+}
+.alunos-acoes .btn{ min-height: 38px; }
+.alunos-acoes .btn--filtros{ order: 1; flex: 0 0 auto; }
+.alunos-acoes .btn--nova-matricula{
+  order: 2; margin-left: auto;
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  color: var(--accent-ink);
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  box-shadow: none;
+}
+.alunos-acoes .btn--nova-matricula:hover{
+  background: color-mix(in srgb, var(--accent) 23%, var(--surface));
+}
+.alunos-acoes .btn--nova-matricula svg{ color: var(--accent-ink); }
+@media (max-width: 900px){
+  .alunos-acoes{ gap: 8px; }
+  .alunos-acoes .btn{ min-height: 40px; }
+  .alunos-acoes .btn--filtros{ flex: 0 0 auto; }
+  .alunos-acoes .btn--nova-matricula{ flex: 1 1 auto; justify-content: center; min-width: 0; }
 }
 .resumo-alunos{ padding: 14px 16px; }
 .resumo-grid{
   display: grid; gap: 14px 10px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-/* turmas: Adulto à esquerda, Kids à direita, cada um filtra a lista */
-.turma-split{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+/* turmas: Total, Adulto e Kids lado a lado; cada um filtra a lista */
+.turma-split{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.turma-ponto--total{ background: var(--ink-2); }
+.turma-faixa--total{ border-color: var(--line); }
+/* subcartão escolhido: a borda do acento diz quale turma está filtrando a lista */
+.turma-faixa.is-on{
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--accent-soft);
+}
 .turma-faixa{
   display: flex; flex-direction: column; gap: 2px; align-items: flex-start;
   padding: 12px 13px; border-radius: var(--r-s);
@@ -1603,6 +1639,12 @@ html[data-theme="dark"] .cell-coh[data-l="4"]{ color: #0b0c0e; }
      !important porque .row-info b (mais abaixo) devolvia o display: block. */
   .alunos-table-card .ri-grupo,
   .alunos-table-card .ri-grupo-sep{ display: none !important; }
+  /* equipe: a etiqueta (Mestre · Professor · Parceiro) desce para a linha de
+     apoio, exatamente onde o aluno comum mostra a turma */
+  /* a coluna Categoria (desktop) some: a etiqueta já vive abaixo do nome */
+  .alunos-table-card td[data-label="Categoria"]{ display: none !important; }
+  .alunos-table-card .ri-cat{ display: block; margin-top: 5px; }
+  .alunos-table-card .ri-cat .badge{ font-size: 9.5px; padding: 2px 7px; }
   /* localidade vazia: nada de "·" sobrando na linha de apoio */
   .alunos-table-card .ri-loc:empty,
   .alunos-table-card .ri-loc:empty + .ri-sep,
@@ -1782,6 +1824,10 @@ html[data-theme="dark"] .belt-svg{
 .wd-team--adulto i{ background: var(--adulto); }
 .wd-team--kids i{ background: var(--kids); }
 .wd-dots--vazio .wd-team--off{ color: var(--ink-3); opacity: .55; font-weight: 600; }
+/* dia futuro: só o ponto de cada turma, sem número e pela metade */
+.wd-dots--futuro{ gap: 5px; }
+.wd-dots--futuro .wd-team i{ width: 7px; height: 7px; opacity: .5; }
+.wd-dots--futuro .wd-team{ opacity: 1; }
 .week-day.is-on .wd-team{ color: var(--accent-ink); }
 .week-day.is-on{
   border-color: var(--accent);
@@ -2213,7 +2259,7 @@ html[data-theme="dark"] .belt-svg{
   .cal-bar b{ font-size: 8.5px; }
   .cal-wd{ font-size: 8px; letter-spacing: .06em; }
 }
-.cal-chip--bars{ gap: 4px; }
+.cal-chip--bars{ gap: 4px 10px; row-gap: 4px; }
 .cal-chip--bars i{ width: 7px; height: 10px; border-radius: 2px; }
 .cal-chip--bars i.cal-bar--adulto{ background: var(--adulto); }
 .cal-chip--bars i.cal-bar--kids{ background: var(--kids); }
@@ -2513,7 +2559,10 @@ html[data-theme="dark"] .btn--neon{
 }
 
 /* ---------- menu de colunas da tabela de Alunos (engrenagem) ---------- */
-.colmenu-wrap{ position: relative; display: inline-flex; flex: none; }
+/* o menu de colunas abre ACIMA da tabela: o cabeçalho fixo da tabela cria um
+   contexto próprio (sticky + z-index) e engolia o popover */
+.colmenu-wrap{ position: relative; display: inline-flex; flex: none; z-index: 70; }
+.filtros-card, .filtros-wrap, .filtros-host, .filtros-card .row{ overflow: visible; }
 .colmenu-btn{ position: relative; }
 .colmenu-btn.is-on{ color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .colmenu-count{
@@ -3192,6 +3241,38 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
   background: var(--accent); border-color: var(--accent);
   transform: scale(1.08);
 }
+/* cartões de usuário: três, lado a lado, o escolhido fica aceso */
+.porta-users{
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; margin-top: 8px;
+}
+.porta-user{
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 6px 9px;
+  border: 1px solid var(--line-soft); border-radius: var(--r-s);
+  background: var(--surface-2); color: var(--ink-2);
+  font: inherit; cursor: pointer; min-width: 0;
+  transition: border-color .14s var(--ease), background .14s var(--ease), color .14s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.porta-user:hover{ border-color: var(--line); background: var(--surface); }
+.porta-user-avatar{
+  display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--line-soft);
+  font-family: var(--font-display); font-size: 13px; color: var(--ink-2);
+}
+.porta-user b{
+  font-size: 12px; font-weight: 650; letter-spacing: -.01em;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.porta-user.is-on{
+  border-color: var(--accent); background: var(--accent-soft); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.porta-user.is-on .porta-user-avatar{ background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+.porta-user:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .pin-pad{
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px; margin-top: 6px;
@@ -3216,6 +3297,8 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
   letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3);
 }
 .pin-key--fn span{ display: inline; }
+/* teclado sem as teclas de função: o 0 fecha a última linha no meio */
+.pin-pad .pin-key[data-pin="0"]{ grid-column: 2; }
 .pin-pad.is-full .pin-key[data-pin]{ opacity: .55; }
 .pin-pad.is-enviando{ opacity: .6; pointer-events: none; }
 .porta-box .pin-bullets + .pin-pad{ margin-top: 8px; }
@@ -3404,12 +3487,165 @@ html[data-theme="light"] .porta-box{
   .sheet--hist .sheet-foot .btn{ flex: 1 1 auto; justify-content: center; }
   .sheet--hist .sheet-foot .btn--accent{ flex: 1 1 100%; }
 }
+/* ---------- nova despesa: escolha do tipo ----------
+   Dois cartões lado a lado; água tem o caminho curto. */
+.tipo-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tipo-card{
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 15px 14px; text-align: left;
+  border: 1px solid var(--line-soft); border-radius: var(--r-s);
+  background: var(--surface-2); color: var(--ink);
+  font: inherit; cursor: pointer; min-height: 108px;
+  transition: border-color .14s var(--ease), background .14s var(--ease), transform .1s var(--ease);
+}
+.tipo-card:hover{ border-color: var(--accent); background: var(--surface); }
+.tipo-card:active{ transform: translateY(1px); }
+.tipo-card b{ font-size: 14px; font-weight: 650; }
+.tipo-card small{ font-size: 11.5px; line-height: 1.35; color: var(--ink-3); }
+.tipo-ico{
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: var(--r-xs); background: var(--surface); border: 1px solid var(--line-soft);
+  color: var(--accent);
+}
+/* o formulário de água usa a .form-grid dentro do próprio form */
+.agua-form .form-grid{ padding: 0; }
+@media (max-width: 420px){
+  .tipo-grid{ grid-template-columns: minmax(0, 1fr); }
+  .tipo-card{ min-height: 0; }
+}
+/* ---------- tela cheia no celular ----------
+   Com a barra de status e a de gestos escondidas, o app usa a altura inteira:
+   --vh-full e --safe-* evitam que o conteúdo fique atrás do notch. */
+:root{ --vh-full: 1vh; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+@media (max-width: 900px){
+  html, body{ overscroll-behavior: none; }
+  .app-shell{ padding-top: var(--safe-top); padding-bottom: calc(var(--safe-bottom) + 4px); }
+  .tabbar{ padding-bottom: calc(var(--safe-bottom) + 6px); }
+  /* em tela cheia o topo do app encosta na borda: sem a faixa do relógio */
+  @supports (height: 100dvh){
+    .app-shell{ min-height: 100dvh; }
+  }
+}
+/* ---------- ficha do aluno: excluir cadastro (fim do corpo) ---------- */
+.ficha-excluir{
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
+  margin-top: 18px; padding-top: 14px;
+  border-top: 1px dashed color-mix(in srgb, var(--neg) 28%, var(--line-soft));
+}
+.ficha-excluir .t-xs{ max-width: 46ch; line-height: 1.45; }
+/* confirmação de exclusão: alvo + botão sólido de perigo */
+.excluir-alvo{
+  display: flex; align-items: center; gap: 11px;
+  padding: 11px 13px; border: 1px solid var(--line-soft); border-radius: var(--r-s);
+  background: var(--surface-2);
+}
+.excluir-alvo b{ display: block; font-size: 13.5px; color: var(--ink); }
+.btn--perigo-solido{
+  background: color-mix(in srgb, var(--neg) 16%, var(--surface));
+  color: var(--neg); border: 1px solid color-mix(in srgb, var(--neg) 40%, transparent);
+  box-shadow: none;
+}
+.btn--perigo-solido:disabled{ opacity: .45; cursor: not-allowed; }
+.btn--perigo-solido.is-on{
+  background: var(--neg); color: #fff; border-color: var(--neg);
+}
+/* ---------- Relatórios: CSV e PDF no fim da página no celular ----------
+   Na web os dois botões ficam no cabeçalho; no celular descem para o rodapé,
+   depois de todo o relatório, e somem do topo. */
+.acoes-relatorio{ display: flex; gap: 8px; flex-wrap: wrap; }
+.acoes-relatorio--fim{ display: none; }
+@media (max-width: 900px){
+  .acoes-relatorio--topo{ display: none; }
+  .acoes-relatorio--fim{
+    display: flex; gap: 10px; margin-top: 18px;
+    padding-top: 16px; border-top: 1px solid var(--line-soft);
+  }
+  .acoes-relatorio--fim .btn{ flex: 1; justify-content: center; min-height: 42px; }
+}
+
+/* ---------- só na web: cartões que não fazem sentido no celular ---------- */
+@media (max-width: 900px){
+  .so-web{ display: none !important; }
+}
+/* ---------- Hoje · cartão do último treino (ocupa o lugar dos KPIs) ---------- */
+.ultimo-grid{
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+}
+.ultimo-turma{
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 12px 13px; border-radius: var(--r-s);
+  border: 1px solid var(--line-soft); background: var(--surface-2);
+}
+.ut-top{
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ut-top i{ width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.ultimo-turma--adulto .ut-top i{ background: var(--adulto); }
+.ultimo-turma--kids .ut-top i{ background: var(--kids); }
+.ultimo-turma--geral .ut-top i{ background: var(--accent); }
+.ut-num{
+  font-family: var(--font-display); font-size: 24px; line-height: 1.1;
+  letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.ut-num small{ font-size: 12px; color: var(--ink-3); font-weight: 500; margin-left: 2px; }
+.ut-foot{ font-size: 11px; color: var(--ink-3); }
+/* ---------- Hoje · indicadores dentro do cartão do Perfil da semana ---------- */
+.kpi-dia .kpi-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px; margin: 0;
+}
+.kpi-dia .kpi{ padding: 12px 13px; }
+.kpi-dia .kpi-value{ font-size: 20px; }
+.kpi-dia .kpi-label{ font-size: 9.5px; }
+.kpi-dia .kpi-foot{ font-size: 10.5px; }
+.kpi-dia .kpi-spark{ display: none; }
+@media (max-width: 900px){
+  .kpi-dia .kpi-grid{ gap: 8px; }
+  .kpi-dia .kpi{ padding: 11px 12px; }
+}
+/* turma que não treinou no último dia aparece apagada, com o rótulo no lugar */
+.ultimo-turma.is-sem-treino{ opacity: .62; }
+.ultimo-turma.is-sem-treino .ut-num{ color: var(--ink-3); }
+/* ---------- menu · cartão de quem está usando ---------- */
+.quem-usa{ display: flex; flex-direction: column; gap: 12px; }
+.quem-card{
+  display: flex; align-items: center; gap: 11px;
+  padding: 12px 13px; border-radius: var(--r-s);
+  border: 1px solid var(--line-soft); background: var(--surface-2);
+}
+.quem-avatar{
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border-radius: 50%; background: var(--accent); color: var(--on-accent, #fff);
+  font-family: var(--font-display); font-size: 15px; letter-spacing: .02em;
+}
+.quem-txt{ flex: 1; min-width: 0; }
+.quem-txt b{ display: block; font-size: 15px; color: var(--ink); line-height: 1.2; }
+.quem-txt small{ display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
+/* lista de estado: rótulo à esquerda, valor à direita, sem quebrar feio */
+.quem-lista{
+  display: flex; flex-direction: column; gap: 1px;
+  border: 1px solid var(--line-soft); border-radius: var(--r-s); overflow: hidden;
+}
+.quem-linha{
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 8px 11px; background: var(--surface-2);
+}
+.quem-linha span{ font-size: 11.5px; color: var(--ink-3); flex: none; }
+.quem-linha b{
+  margin-left: auto; font-size: 11.5px; font-weight: 650; color: var(--ink-2);
+  text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.quem-linha b.quem-on{ display: inline-flex; align-items: center; gap: 5px; color: var(--pos); }
+.quem-linha b.quem-on i{ width: 6px; height: 6px; border-radius: 50%; background: var(--pos); flex: none; }
 
 </style>
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.42 "" · build 2026-12-01 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.45 "" · build 2026-12-02 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4035,19 +4271,18 @@ function montarPorta(motivo = '') {
         <span class="porta-mark">${brandMark(46)}</span>
         <h1 class="porta-titulo">Arandu</h1>
         <p class="porta-sub">Sistema do dojo · entre para abrir o painel</p>
-        <label class="t-micro" for="portaUser">Quem está entrando</label>
-        <div class="select-wrap">
-          <select class="input" id="portaUser" name="usuario">
-            ${USUARIOS.map(u => `<option value="${u.id}">${esc(u.nome)}</option>`).join('')}
-          </select>
+        <span class="t-micro">Quem está entrando</span>
+        <div class="porta-users" id="portaUsers" role="radiogroup" aria-label="Usuário do painel">
+          ${USUARIOS.map((u, i) => `<button class="porta-user ${i === 0 ? 'is-on' : ''}" type="button" role="radio"
+              aria-checked="${i === 0}" data-usuario="${u.id}">
+              <span class="porta-user-avatar">${esc(u.nome[0] || '?')}</span>
+              <b>${esc(u.nome)}</b>
+            </button>`).join('')}
         </div>
-        <span class="t-micro" id="portaPinLbl">PIN de ${PIN_TAMANHO} dígitos</span>
         <div class="pin-bullets" id="portaBullets" role="status" aria-live="polite" aria-label="PIN digitado"></div>
         <div class="pin-pad" id="portaPad" role="group" aria-label="Teclado numérico">
           ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="pin-key" type="button" data-pin="${n}">${n}</button>`).join('')}
-          <button class="pin-key pin-key--fn" type="button" data-pin-fn="limpar" aria-label="Limpar o PIN">Limpar</button>
           <button class="pin-key" type="button" data-pin="0">0</button>
-          <button class="pin-key pin-key--fn" type="button" data-pin-fn="apagar" aria-label="Apagar o último dígito">${icon('chevronLeft', 13)}<span>Apagar</span></button>
         </div>
         <p class="porta-erro" id="portaErro" role="alert" hidden></p>
         <p class="porta-nota" id="portaNota">${motivo ? esc(motivo) : ''}</p>
@@ -4055,7 +4290,9 @@ function montarPorta(motivo = '') {
     </div>`;
 
   const forma = document.getElementById('portaForm');
-  const selecao = document.getElementById('portaUser');
+  const cartoes = document.getElementById('portaUsers');
+  /* o usuário escolhido fica no próprio cartão: sem select, sem submenu */
+  const escolhido = () => cartoes.querySelector('.porta-user.is-on')?.dataset.usuario || USUARIOS[0].id;
   const bullets = document.getElementById('portaBullets');
   const erro = document.getElementById('portaErro');
   const nota = document.getElementById('portaNota');
@@ -4086,7 +4323,7 @@ function montarPorta(motivo = '') {
     erro.hidden = true;
     nota.textContent = '';
     pad.classList.add('is-enviando');
-    const usuario = selecao.value;
+    const usuario = escolhido();
     const r = await entrarNaNuvem(usuario, pin);
     if (!r.ok) {
       const frases = {
@@ -4112,12 +4349,8 @@ function montarPorta(motivo = '') {
   };
 
   pad.addEventListener('click', e => {
-    const tecla = e.target.closest('[data-pin], [data-pin-fn]');
-    if (!tecla) return;
-    const fn = tecla.dataset.pinFn;
-    if (fn === 'limpar') { if (!enviando) { erro.hidden = true; limpar(); } return; }
-    if (fn === 'apagar') { if (!enviando) { erro.hidden = true; pin = pin.slice(0, -1); pintar(); } return; }
-    digitar(tecla.dataset.pin);
+    const tecla = e.target.closest('[data-pin]');
+    if (tecla) digitar(tecla.dataset.pin);
   });
 
   /* teclado físico continua funcionando: números, Backspace e Enter */
@@ -4129,7 +4362,17 @@ function montarPorta(motivo = '') {
   document.addEventListener('keydown', soltar);
 
   /* trocar de usuário zera o PIN: cada um começa limpo */
-  selecao.addEventListener('change', () => { if (!enviando) { erro.hidden = true; limpar(); } });
+  cartoes.addEventListener('click', e => {
+    const cartao = e.target.closest('[data-usuario]');
+    if (!cartao || enviando) return;
+    cartoes.querySelectorAll('.porta-user').forEach(b => {
+      const on = b === cartao;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', String(on));
+    });
+    erro.hidden = true;
+    limpar();
+  });
 
   /* o formulário nunca recarrega a página: o envio é o sexto dígito */
   forma.addEventListener('submit', e => e.preventDefault());
@@ -4619,7 +4862,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.42', build: 'no' };
+const APP = { version: '3.3.45', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -5561,6 +5804,8 @@ const ICONS = {
   message: '<path d="M4 5.6h16v10.2H9.4L4 20z"/>',
   more: '<circle cx="5.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.4" cy="12" r="1.3"/>',
   cloud: '<path d="M6.5 18a3.8 3.8 0 0 1-.3-7.6 5.2 5.2 0 0 1 10-1.3A3.9 3.9 0 0 1 17.8 18H6.5Z"/>', /*__CLOUD__*/
+  calendar: '<rect x="3.8" y="5.4" width="16.4" height="14.8" rx="2.4"/><path d="M3.8 10h16.4M8.4 3.4v3.4M15.6 3.4v3.4"/>',
+  drop: '<path d="M12 3.4c3.3 3.6 5.6 6.6 5.6 9.4A5.6 5.6 0 0 1 12 18.4a5.6 5.6 0 0 1-5.6-5.6c0-2.8 2.3-5.8 5.6-9.4Z"/>',
   database: '<ellipse cx="12" cy="6.2" rx="7.4" ry="2.8"/><path d="M4.6 6.2v11.6c0 1.5 3.3 2.8 7.4 2.8s7.4-1.3 7.4-2.8V6.2"/><path d="M4.6 12c0 1.5 3.3 2.8 7.4 2.8s7.4-1.3 7.4-2.8"/>'
 };
 
@@ -5629,9 +5874,7 @@ const UI = {
     /* ordem dos cartões por página/aba: { 'frequencia': ['calendario-mes', ...] } */
     cardOrder: (() => { try { return JSON.parse(AranduStore.ler('arandu.cardOrder') || '{}') || {}; } catch (_) { return {}; } })(),
     freqDate: TODAY_ISO,
-    freqGroup: 'todas',
-    /* mapa de calor do calendário: ligado por padrão; a escolha fica no aparelho */
-    calHeat: AranduStore.ler('arandu.calHeat') !== 'off'
+    freqGroup: 'todas'
   }
 };
 
@@ -5703,63 +5946,40 @@ const USUARIOS = [
 ];
 const usuarioAtual = () => USUARIOS.find(u => u.id === UI.usuario) || USUARIOS[0];
 
+/* ---------- menu · quem está usando ----------
+   O menu não oferece login: mostra QUEM está no painel e deixa só duas portas —
+   voltar para o app ou trocar de login (que leva à tela de entrada). */
 function formLogin() {
   const atual = usuarioAtual();
+  const iniciais = String(atual.nome || '?').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
+  const sessao = (() => {
+    try { return typeof lerSessao === 'function' ? lerSessao() : null; } catch (_) { return null; }
+  })();
+  const marca = sessao && (sessao.quando || sessao.expira_em ? (sessao.quando || null) : null);
+  const desde = marca ? new Date(marca) : null;
+  const quando = desde && !isNaN(desde) ? desde.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
   openSheet({
     title: 'Quem está usando',
-    sub: '',
+    sub: 'Sessão aberta neste aparelho',
     size: 'sheet--sm login-sheet',
-    body: `
-      <div class="login-list" role="listbox" aria-label="Usuários do painel">
-        ${USUARIOS.map(u => `<button class="login-user ${u.id === atual.id ? 'is-on' : ''}" type="button"
-            data-user="${u.id}" role="option" aria-selected="${u.id === atual.id}">
-          <b>${esc(u.nome)}</b>
-        </button>`).join('')}
+    body: `<div class="quem-usa">
+      <div class="quem-card">
+        <span class="quem-avatar">${esc(iniciais)}</span>
+        <span class="quem-txt">
+          <b>${esc(atual.nome)}</b>
+          <small>${esc(atual.papel || 'Professor')}${atual.faixa ? ` · faixa ${esc(atual.faixa)}` : ''}${atual.graus ? ` ${atual.graus}º grau` : ''}</small>
+        </span>
       </div>
-      <div class="login-pass" id="loginPass" hidden>
-        <label class="t-micro" for="loginSenha">Senha</label>
-        <input class="input" id="loginSenha" type="password" autocomplete="current-password" placeholder="Digite a senha">
-        <div class="t-xs dim" id="loginDica">Senha local, guardada neste aparelho.</div>
-      </div>`,
-    footer: `<div class="login-foot">
-               <button class="btn btn--ghost btn--sm" type="button" data-sheet-close>Cancelar</button>
-               <button class="btn btn--primary btn--sm" type="button" id="loginConfirmar" disabled>Entrar</button>
-             </div>`,
-    onMount: (dlg) => {
-      let escolhido = null;
-      const pass = dlg.querySelector('#loginPass');
-      const input = dlg.querySelector('#loginSenha');
-      const ok = dlg.querySelector('#loginConfirmar');
-      dlg.querySelectorAll('[data-user]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const u = USUARIOS.find(x => x.id === btn.dataset.user);
-          escolhido = u;
-          dlg.querySelectorAll('[data-user]').forEach(b => {
-            const on = b === btn;
-            b.classList.toggle('is-on', on);
-            b.setAttribute('aria-selected', String(on));
-          });
-          pass.hidden = false;
-          ok.disabled = !input.value;
-          input.focus();
-        });
-      });
-      const tentar = () => {
-        if (!escolhido) return;
-        if (input.value.trim().toLowerCase() !== escolhido.senha) {
-          input.classList.add('is-error');
-          dlg.querySelector('#loginDica').textContent = `Senha errada. A senha de ${escolhido.nome} é o primeiro nome, em minúsculas.`;
-          input.select();
-          return;
-        }
-        entrarComo(escolhido.id);
-        dlg.close();
-        toast(`Agora é ${escolhido.nome} usando o painel.`, { icon: 'userPlus' });
-      };
-      input.addEventListener('input', () => { input.classList.remove('is-error'); ok.disabled = !input.value || !escolhido; });
-      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tentar(); } });
-      ok.addEventListener('click', tentar);
-    }
+      <div class="quem-lista">
+        <div class="quem-linha"><span>No painel</span><b class="quem-on"><i></i>conectado</b></div>
+        <div class="quem-linha"><span>Base</span><b>compartilhada · Supabase</b></div>
+        ${quando ? `<div class="quem-linha"><span>Entrou em</span><b>${quando}</b></div>` : ''}
+      </div>
+      <div class="t-xs dim">Trocar o login encerra esta sessão e volta para a tela de entrada. O PIN de quem entrar é pedido de novo.</div>
+    </div>`,
+    footer: `<span class="spacer"></span>
+      <button class="btn btn--ghost" type="button" data-sheet-close>${icon('chevronLeft', 14)} Voltar</button>
+      <button class="btn btn--primary" type="button" data-act="trocar-login">${icon('lock', 14)} Trocar login</button>`
   });
 }
 
@@ -5789,14 +6009,15 @@ function openPalette() {
     { label: 'Registrar pagamento', hint: 'Financeiro', icon: 'wallet', run: () => { go('financeiro', { tab: 'mensalidades' }); setTimeout(() => formPayment(), 120); } },
     { label: 'Lançar despesa', hint: 'Financeiro', icon: 'receipt', run: () => { go('financeiro', { tab: 'despesas' }); setTimeout(() => formExpense(), 120); } },
     { label: 'Registrar visita', hint: 'Frequência', icon: 'userPlus', run: () => { go('frequencia'); setTimeout(() => formVisitorPick(), 120); } },
-    { label: 'Planejar treino', hint: 'Treinos', icon: 'layers', run: () => { go('treinos'); setTimeout(() => formTraining(), 120); } },
     { label: 'Ver relatório de retenção', hint: 'Relatórios', icon: 'chart', run: () => { UI.tab.relatorios = 'retencao'; go('relatorios'); } },
     { label: 'Ver risco de evasão', hint: 'Relatórios', icon: 'alert', run: () => { UI.tab.relatorios = 'alunos'; go('relatorios'); } },
     { label: 'Exportar backup JSON', hint: 'Dados', icon: 'download', run: () => ACTIONS['export-backup']() },
     { label: 'Alternar tema claro/escuro', hint: 'Aparência', icon: 'moon', run: () => ACTIONS['toggle-theme']() },
     { label: 'Ir para Ajustes', hint: 'Configuração', icon: 'settings', run: () => go('ajustes') }
   ];
-  let filtered = COMMANDS.slice();
+  /* comando de página restrita (Treinos) só aparece para quem pode entrar */
+  const disponiveis = COMMANDS.filter(c => !/treino/i.test(c.hint) || podeVer('treinos'));
+  let filtered = disponiveis.slice();
   let idx = 0;
 
   const dlg = document.createElement('dialog');
@@ -6388,6 +6609,16 @@ const NAV_MANAGE = [
   { page: 'ajustes', label: 'Ajustes', icon: 'settings' }
 ];
 
+/* Treinos ainda está em testes: só o Steven (desenvolvedor) enxerga a página.
+   Para liberar aos professores, basta devolver 'treinos' a esta lista. */
+const PAGINAS_EXTRAS = { steven: ['treinos'] };
+const podeVer = (page, usuario = UI.usuario) => {
+  if (page !== 'treinos') return true;
+  return (PAGINAS_EXTRAS[usuario] || []).includes('treinos');
+};
+/* navegação já filtrada pelo usuário logado (menu lateral, tabbar e popover) */
+const navMainVisivel = () => NAV_MAIN.filter(n => podeVer(n.page));
+
 const PAGE_TITLES = {
   hoje: 'Hoje', alunos: 'Alunos', frequencia: 'Frequência', treinos: 'Treinos',
   financeiro: 'Financeiro', relatorios: 'Relatórios', ajustes: 'Ajustes'
@@ -6409,7 +6640,7 @@ function shellHTML() {
       </a>
       <nav class="nav-group" aria-label="Operação">
         <span class="nav-label">Operação</span>
-        ${NAV_MAIN.map(navItem).join('')}
+        ${navMainVisivel().map(navItem).join('')}
       </nav>
       <nav class="nav-group" aria-label="Gestão">
         <span class="nav-label">Gestão</span>
@@ -6467,7 +6698,7 @@ function shellHTML() {
     <div popover id="navPopover" class="nav-pop">
       <span class="nav-pop-title">Ir para</span>
       <div class="nav-pop-list">
-      ${NAV_MAIN.concat(NAV_MANAGE).map(n => `
+      ${navMainVisivel().concat(NAV_MANAGE).map(n => `
         <a href="#${n.page}" data-act="nav" data-page="${n.page}" ${UI.page === n.page ? 'aria-current="page"' : ''}>
           ${icon(n.icon, 17)}<span class="nav-pop-label">${n.label}</span>
           ${n.page === 'financeiro' && badgeOpen ? `<span class="nav-pop-badge">${badgeOpen}</span>` : ''}
@@ -6530,6 +6761,31 @@ function viewHoje() {
   const refGrupos = ultimoTreino ? ultimoTreino.grupos : todayGroups;
   const refPresent = ultimoTreino ? ultimoTreino.presentes.length : present;
 
+  /* ---------- o último treino de verdade (cartão do lugar dos KPIs) ----------
+     Sempre o dia confirmado mais recente antes de hoje, com o total por turma. */
+  const treinoAnterior = (() => {
+    const dias = Stats.attendanceDays().filter(d => d < TODAY_ISO).sort();
+    const iso = dias[dias.length - 1];
+    if (!iso) return null;
+    const presentes = Stats.attendanceOf(iso).filter(id => Stats.studentById(id));
+    /* Todas as turmas da grade aparecem — Adulto e Kids — mesmo quando uma delas
+       não teve ninguém no tatame: o cartão é o retrato do treino inteiro. */
+    const porTurma = Object.keys(GROUPS).map(g => {
+      const ativos = Stats.activeStudents().filter(s => s.classGroup === g);
+      const n = presentes.filter(id => ativos.some(s => s.id === id)).length;
+      const confirmado = Boolean((db.sessionLog || {})[`${iso}|${g}`]) || n > 0;
+      return { g, n, confirmado, total: ativos.length };
+    });
+    const visitas = Stats.dayVisitors(iso).length;
+    const ativosTotal = Stats.activeStudents().length;
+    return {
+      iso, presentes: presentes.length, porTurma, visitas, ativosTotal,
+      taxa: ativosTotal ? presentes.length / ativosTotal : 0
+    };
+  })();
+  /* perfil da semana: o mesmo cartão da Frequência (média por dia, por turma) */
+  const perfilTurmasHoje = Stats.weekdayByGroup(3).filter(w => w.wd !== 0 && w.wd !== 6 || w.days > 0);
+
   const agendaHTML = refGrupos.length ? refGrupos.map(g => {
     const [sh, sm] = GROUPS[g].start.split(':').map(Number);
     const [eh, em] = GROUPS[g].end.split(':').map(Number);
@@ -6566,27 +6822,39 @@ function viewHoje() {
   const visitToday = Stats.dayVisitors(TODAY_ISO);
   const ultimo = Stats.attendanceDays().slice(-1)[0];
 
-  return `
-  <div class="page-head">
-    <div class="ph-txt">
-      <div class="eyebrow"><span class="dot"></span>${esc(WEEKDAYS_LONG[wd][0].toUpperCase() + WEEKDAYS_LONG[wd].slice(1))}, ${dateBRfull(TODAY_ISO)}${ultimoTreino ? ` · último treino ${dateBRfull(ultimoTreino.iso)}` : ''}</div>
-      <h2 class="t-h1">Oss, <em>${esc((usuarioAtual().nome || '').split(' ')[0])}</em>.</h2>
-      <p class="ph-sub">${ultimoTreino
-        ? `Sem treino hoje (${WEEKDAYS_LONG[wd]}). Mostrando o último treino, ${WEEKDAYS_LONG[parseISO(ultimoTreino.iso).getDay()]} ${dateBR(ultimoTreino.iso)}: ${refGrupos.length} turma${refGrupos.length === 1 ? '' : 's'} · ${refPresent} presença${refPresent === 1 ? '' : 's'}${del.count ? ` · ${del.count} mensalidade${del.count > 1 ? 's' : ''} em aberto` : ' · financeiro em dia'}.`
-        : todayGroups.length
-        ? `${todayGroups.length} turma${todayGroups.length > 1 ? 's' : ''} hoje · ${present} presença${present === 1 ? '' : 's'} registrada${present === 1 ? '' : 's'} · ${del.count ? `${del.count} mensalidade${del.count > 1 ? 's' : ''} em aberto` : 'financeiro em dia'}`
-        : `Sem turma hoje. ${del.count ? `${del.count} mensalidade${del.count > 1 ? 's' : ''} em aberto` : 'Financeiro em dia'} e ${riskAttn.length} aluno${riskAttn.length === 1 ? '' : 's'} pedindo atenção.`}</p>
+  const cartaoUltimo = `
+  <section class="card card--ultimo-treino" data-card="ultimo-treino">
+    <div class="card-head">
+      <div class="ch-txt">
+        <h2 class="t-h3">Último treino</h2>
+        <div class="sub">${treinoAnterior
+          ? `${esc(WEEKDAYS_LONG[parseISO(treinoAnterior.iso).getDay()])}, ${dateBRfull(treinoAnterior.iso)} · ${treinoAnterior.presentes} presenças${treinoAnterior.visitas ? ` · ${treinoAnterior.visitas} visita${treinoAnterior.visitas > 1 ? 's' : ''}` : ''}`
+          : 'Ainda não há treino registrado antes de hoje'}</div>
+      </div>
+      ${treinoAnterior ? `<div class="tail"><button class="link" type="button" data-act="open-chamada-day" data-date="${treinoAnterior.iso}">Ver chamada ${icon('arrowRight', 12)}</button></div>` : ''}
     </div>
-    <div class="page-actions">
-      <button class="btn btn--ghost" type="button" data-act="new-student">${icon('userPlus', 15)} Nova matrícula</button>
-      <button class="btn btn--ghost btn--neon" type="button" data-act="${ultimoTreino ? 'open-chamada-day' : 'open-chamada'}"${ultimoTreino ? ` data-date="${ultimoTreino.iso}"` : ''}>${icon('check', 15)} ${ultimoTreino ? 'Ver último treino' : 'Fazer chamada'}</button>
-    </div>
-  </div>
+    ${treinoAnterior ? `<div class="ultimo-grid">
+      ${treinoAnterior.porTurma.map(t => `<div class="ultimo-turma ultimo-turma--${t.g.toLowerCase()} ${t.confirmado ? '' : 'is-sem-treino'}">
+        <span class="ut-top"><i></i>${esc(t.g)}</span>
+        <b class="ut-num">${t.n}<small>/${t.total}</small></b>
+        <span class="ut-foot">${t.confirmado ? `${pct(t.total ? t.n / t.total : 0)} da turma` : 'não treinou'}</span>
+      </div>`).join('')}
+      <div class="ultimo-turma ultimo-turma--geral">
+        <span class="ut-top"><i></i>No tatame</span>
+        <b class="ut-num">${treinoAnterior.presentes}<small>/${treinoAnterior.ativosTotal}</small></b>
+        <span class="ut-foot">${pct(treinoAnterior.taxa)} dos ativos</span>
+      </div>
+    </div>` : `<div class="empty" style="padding:20px"><b>Sem treino anterior</b><small>A chamada mais recente ainda não foi registrada.</small></div>`}
+  </section>`;
 
-  <section class="kpi-grid" style="margin-bottom:16px" aria-label="Indicadores do dia">
+  /* os quatro indicadores agora vivem DENTRO do cartão arrastável do Perfil da
+     semana, depois do gráfico: continuam sendo um bloco só na ordem da página */
+  const kpiDia = `
+  <div class="kpi-dia" aria-label="Indicadores do dia">
+    <div class="kpi-grid">
     ${kpiHTML({
       label: ultimoTreino ? 'No último treino' : 'No tatame', value: refPresent, unit: `/ ${active.length}`,
-      foot: ultimoTreino ? `${dateBR(ultimoTreino.iso)} · ${freq.days} dias com chamada em ${MONTHS_SHORT[+m.slice(5, 7) - 1]}` : `${freq.days} dias com chamada em ${MONTHS_SHORT[+m.slice(5, 7) - 1]}`,
+      foot: `${freq.days} dia${freq.days === 1 ? '' : 's'} com chamada em ${MONTHS_SHORT[+m.slice(5, 7) - 1]}${ultimoTreino ? ` · último em ${dateBR(ultimoTreino.iso)}` : ''}`,
       icon: 'users',
       spark: `<div class="kpi-spark">${Charts.spark(Stats.monthly(12, m).map(x => x.presence ?? x.freq), 'var(--accent)', { height: 26 })}</div>`
     })}
@@ -6606,8 +6874,27 @@ function viewHoje() {
       foot: riskHigh.length ? `${riskHigh.length} em risco alto · ${money(sum(riskAttn, r => r.s.fee))}/mês em jogo` : 'frequência e caixa saudáveis',
       icon: 'alert', accent: riskAttn.length ? 'var(--warn)' : ''
     })}
-  </section>
+    </div>
+  </div>`;
 
+  return `
+  <div class="page-head">
+    <div class="ph-txt">
+      <div class="eyebrow"><span class="dot"></span>${esc(WEEKDAYS_LONG[wd][0].toUpperCase() + WEEKDAYS_LONG[wd].slice(1))}, ${dateBRfull(TODAY_ISO)}${ultimoTreino ? ` · último treino ${dateBRfull(ultimoTreino.iso)}` : ''}</div>
+      <h2 class="t-h1">Oss, <em>${esc((usuarioAtual().nome || '').split(' ')[0])}</em>.</h2>
+      <p class="ph-sub">${ultimoTreino
+        ? `Sem treino hoje (${WEEKDAYS_LONG[wd]}). Mostrando o último treino, ${WEEKDAYS_LONG[parseISO(ultimoTreino.iso).getDay()]} ${dateBR(ultimoTreino.iso)}: ${refGrupos.length} turma${refGrupos.length === 1 ? '' : 's'} · ${refPresent} presença${refPresent === 1 ? '' : 's'}${del.count ? ` · ${del.count} mensalidade${del.count > 1 ? 's' : ''} em aberto` : ' · financeiro em dia'}.`
+        : todayGroups.length
+        ? `${todayGroups.length} turma${todayGroups.length > 1 ? 's' : ''} hoje · ${present} presença${present === 1 ? '' : 's'} registrada${present === 1 ? '' : 's'} · ${del.count ? `${del.count} mensalidade${del.count > 1 ? 's' : ''} em aberto` : 'financeiro em dia'}`
+        : `Sem turma hoje. ${del.count ? `${del.count} mensalidade${del.count > 1 ? 's' : ''} em aberto` : 'Financeiro em dia'} e ${riskAttn.length} aluno${riskAttn.length === 1 ? '' : 's'} pedindo atenção.`}</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn--ghost btn--neon" type="button" data-act="${ultimoTreino ? 'open-chamada-day' : 'open-chamada'}"${ultimoTreino ? ` data-date="${ultimoTreino.iso}"` : ''}>${icon('check', 15)} ${ultimoTreino ? 'Ver último treino' : 'Fazer chamada'}</button>
+    </div>
+  </div>
+
+
+  ${cartaoUltimo}
   <div class="grid grid-split">
     <div class="stack-4" data-drop="1">
       <section class="card" data-card="hoje-tatame">
@@ -6626,6 +6913,30 @@ function viewHoje() {
         ${visitToday.length ? `<div class="divider"></div>
           <div class="row" style="gap:8px"><span class="badge badge--info">${icon('users', 11)} ${visitToday.length} visita${visitToday.length > 1 ? 's' : ''}</span>
           <span class="t-small dim">${visitToday.map(v => esc(v.name)).join(', ')}</span></div>` : ''}
+      </section>
+
+      <section class="card" data-card="perfil-semana">
+        <div class="card-head">
+          <div class="ch-txt"><h2 class="t-h3">Perfil da semana</h2><div class="sub">Média de presenças por dia — últimos 90 dias</div></div>
+        </div>
+        ${Charts.bars({
+          labels: perfilTurmasHoje.map(w => w.label),
+          series: [
+            { name: 'Adulto', color: 'var(--adulto)', values: perfilTurmasHoje.map(w => Math.round(w.adulto)) },
+            { name: 'Kids', color: 'var(--kids)', values: perfilTurmasHoje.map(w => Math.round(w.kids)) }
+          ],
+          height: 158, highlight: perfilTurmasHoje.findIndex(w => w.wd === wd), yFormat: v => Math.round(v), aria: 'Média de presenças por dia da semana, por turma'
+        })}
+        <div class="cal-chip cal-chip--bars" style="margin-top:8px;justify-content:flex-start">
+          <i class="cal-bar--adulto"></i>Adulto<i class="cal-bar--kids"></i>Kids
+        </div>
+        <div class="t-xs dim" style="margin-top:6px">${(() => {
+          const prof = perfilTurmasHoje.filter(w => w.days > 0).sort((a, b) => (b.adulto + b.kids) - (a.adulto + a.kids));
+          const tot = w => (w.adulto + w.kids) / 2;
+          return prof.length ? `Melhor dia: ${WEEKDAYS_LONG[prof[0].wd]} (${ratio(tot(prof[0]))} alunos). Dia mais fraco: ${WEEKDAYS_LONG[prof[prof.length - 1].wd]} (${ratio(tot(prof[prof.length - 1]))}).` : '';
+        })()}</div>
+        <div class="divider"></div>
+        ${kpiDia}
       </section>
 
       <section class="card" data-card="leitura-mes">
@@ -6695,21 +7006,6 @@ function viewHoje() {
         </div>
       </section>
 
-      <section class="card card--inset" data-card="proximos-treinos">
-        <div class="card-head" style="margin-bottom:10px">
-          <div class="ch-txt"><h2 class="t-h3">Próximos treinos</h2></div>
-          <div class="tail"><button class="icon-btn" type="button" data-act="nav" data-page="treinos" aria-label="Ver treinos">${icon('arrowRight', 16)}</button></div>
-        </div>
-        <div class="stack-2">
-          ${db.trainings.slice().filter(t => t.date >= TODAY_ISO).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3).map(t => `<div class="row" style="gap:9px;align-items:flex-start">
-            <span class="t-num t-xs" style="width:42px;color:var(--ink-3);padding-top:2px">${dateBR(t.date)}</span>
-            <span style="flex:1;min-width:0">
-              <b class="t-small" style="display:block;color:var(--ink)">${esc(t.title)}</b>
-              <small class="t-xs">${esc(t.group)} · ${esc(t.focus)}</small>
-            </span>
-          </div>`).join('') || '<div class="t-small dim">Nada planejado.</div>'}
-        </div>
-      </section>
     </div>
   </div>`;
 }
@@ -6824,31 +7120,9 @@ function viewAlunos() {
   /* ---------- resumo da base: matriculados, idade média e presença no último treino ---------- */
   const base = alunosTodos;
   const ativosBase = base.filter(s => s.status === 'Ativo');
-  const idades = base.map(s => Number(s.age)).filter(n => n > 0);
-  const idadeMedia = idades.length ? idades.reduce((a, b) => a + b, 0) / idades.length : 0;
-  /* último dia com chamada registrada (e não vazio) */
-  const diasComChamada = Object.keys(db.attendance || {}).filter(d => (db.attendance[d] || []).length).sort().reverse();
-  const ultimoTreino = diasComChamada[0] || '';
-  const presentesUltimo = ultimoTreino ? (db.attendance[ultimoTreino] || []).filter(id => Stats.studentById(id)).length : 0;
-  const turmasUltimo = ultimoTreino ? [...new Set((db.attendance[ultimoTreino] || []).map(id => Stats.studentById(id)?.classGroup).filter(Boolean))] : [];
   const adultoAtivos = ativosBase.filter(s => s.classGroup === 'Adulto');
   const kidsAtivos = ativosBase.filter(s => s.classGroup === 'Kids');
   const beltsAlunos = Stats.beltsOf();
-  const item = (label, valor, nota = '') => `<div class="resumo-item">
-      <span class="resumo-lbl">${label}</span>
-      <b class="resumo-val">${valor}</b>
-      ${nota ? `<small>${nota}</small>` : ''}
-    </div>`;
-  const resumoBase = `
-  <section class="card resumo-alunos" data-card="resumo-alunos" aria-label="Resumo da base de alunos">
-    <div class="resumo-grid">
-      ${item('Alunos cadastrados', base.length, ativosBase.length === base.length ? 'todos ativos' : `${ativosBase.length} ativos`)}
-      ${item('Idade média', idadeMedia ? idadeMedia.toFixed(1).replace('.', ',') : '—', 'anos')}
-      ${item('No último treino', presentesUltimo, ultimoTreino
-        ? `${dateBR(ultimoTreino)}${turmasUltimo.length ? ` · ${turmasUltimo.join(' + ')}` : ''}`
-        : 'sem chamada registrada')}
-    </div>
-  </section>`;
 
   /* a coluna de Alunos é uma grade de um bloco por linha: o CSS usa `order`
      para pôr as métricas depois da tabela na web e antes dela no celular */
@@ -6858,15 +7132,7 @@ function viewAlunos() {
     <div class="ph-txt">
       <div class="eyebrow"><span class="dot"></span>Cadastro e acompanhamento</div>
       <h2 class="t-h1">Alunos</h2>
-      <p class="ph-sub">${active} ativos de ${total} no cadastro · ${kids} no Kids · ${novos} matrícula${novos === 1 ? '' : 's'} nova${novos === 1 ? '' : 's'} em ${MONTHS_LONG[+CUR_MONTH.slice(5, 7) - 1]}</p>
-    </div>
-    <div class="page-actions">
-      <button class="btn btn--primary" type="button" data-act="new-student">${icon('userPlus', 15)} Nova matrícula</button>
-      <button class="btn btn--filtros filtros-toggle" type="button" data-act="toggle-filtros"
-        aria-expanded="${!!UI.filters.alunosOpen}" aria-controls="filtrosHost">
-        ${icon('filter', 15)}<span>Filtros</span>${filterCount(flt) ? `<span class="filtros-count">${filterCount(flt)}</span>` : ''}
-        <span class="filtros-caret ${UI.filters.alunosOpen ? 'is-open' : ''}">${icon('chevronDown', 15)}</span>
-      </button>
+      <p class="ph-sub">A base do dojo em um só lugar: aluno, professor e parceiro, com faixa, turma, mensalidade, frequência e risco de saída — toque na linha para abrir a ficha.</p>
     </div>
   </div>
   ${UI.filters.alunosOpen ? '<div class="filtros-scrim" data-act="toggle-filtros" aria-hidden="true"></div>' : ''}
@@ -6975,19 +7241,32 @@ function viewAlunos() {
   </div>
   </div>
 
-  <div class="alunos-cards stack-4" data-drop="1" data-grade="1">
-    ${resumoBase}
-    <section class="card" data-card="alunos-turmas">
-      <div class="card-head"><div class="ch-txt"><h2 class="t-h3">Turmas</h2>
-        <div class="sub">${ativosBase.length} alunos ativos em ${kidsAtivos ? 2 : 1} turma${kidsAtivos && adultoAtivos.length ? 's' : ''}</div></div></div>
+  <div class="alunos-acoes">
+    <button class="btn btn--filtros filtros-toggle" type="button" data-act="toggle-filtros"
+      aria-expanded="${!!UI.filters.alunosOpen}" aria-controls="filtrosHost">
+      ${icon('filter', 15)}<span>Filtros</span>${filterCount(flt) ? `<span class="filtros-count">${filterCount(flt)}</span>` : ''}
+      <span class="filtros-caret ${UI.filters.alunosOpen ? 'is-open' : ''}">${icon('chevronDown', 15)}</span>
+    </button>
+    <button class="btn btn--nova-matricula" type="button" data-act="new-student">${icon('userPlus', 15)} Nova matrícula</button>
+  </div>
+
+  <div class="alunos-cards stack-4" data-drop="1" data-grade="1" data-grade-vazio="1">
+    <section class="card" data-card="alunos-turmas" style="grid-column:1/-1">
+      <div class="card-head"><div class="ch-txt"><h2 class="t-h3">Turmas</h2></div></div>
       <div class="turma-split">
-        <button class="turma-faixa" type="button" data-act="filter" data-key="group" data-val="Adulto">
+        <button class="turma-faixa turma-faixa--total" type="button" data-act="filter" data-key="turma" data-val="">
+          <span class="turma-ponto turma-ponto--total"></span>
+          <b class="turma-num">${ativosBase.length}</b>
+          <span class="turma-nome">Total</span>
+          <small>alunos ativos</small>
+        </button>
+        <button class="turma-faixa ${flt.group === 'Adulto' ? 'is-on' : ''}" type="button" data-act="filter" data-key="turma" data-val="Adulto" aria-pressed="${flt.group === 'Adulto'}">
           <span class="turma-ponto turma-ponto--adulto"></span>
           <b class="turma-num">${adultoAtivos.length}</b>
           <span class="turma-nome">Adulto</span>
           <small>${adultoAtivos.length ? `${pct(adultoAtivos.length / Math.max(1, ativosBase.length))} dos ativos` : 'sem ativos'}</small>
         </button>
-        <button class="turma-faixa" type="button" data-act="filter" data-key="group" data-val="Kids">
+        <button class="turma-faixa ${flt.group === 'Kids' ? 'is-on' : ''}" type="button" data-act="filter" data-key="turma" data-val="Kids" aria-pressed="${flt.group === 'Kids'}">
           <span class="turma-ponto turma-ponto--kids"></span>
           <b class="turma-num">${kidsAtivos.length}</b>
           <span class="turma-nome">Kids</span>
@@ -7008,7 +7287,9 @@ function viewAlunos() {
         </div>`).join('') || '<div class="empty" style="padding:14px"><b>Sem alunos ativos</b></div>'}
       </div>
     </section>
+  </div>
 
+  <div class="alunos-origem-host">
     <section class="card" data-card="alunos-origem">
       <div class="card-head"><div class="ch-txt"><h2 class="t-h3">Origem e localidade</h2>
         <div class="sub">Onde o dojo está puxando aluno</div></div></div>
@@ -7021,6 +7302,7 @@ function viewAlunos() {
       <div class="divider"></div>
       <div class="t-small">Visitas registradas: <b>${(db.visitors || []).length}</b> · sem localidade: <b>${ativosBase.filter(s => !s.locality).length}</b>.</div>
     </section>
+  </div>
   </div>
   </div>`;
 }
@@ -7043,6 +7325,7 @@ function alunoRow(s, colunas = null) {
         <span style="min-width:0">
           <b style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px">${esc(Stats.displayName(s))}</b>
           <small class="row-info">${age ? `${age} anos` : 'idade —'}<span class="ri-sep ri-loc-sep">·</span><span class="ri-loc">${esc(s.locality || '')}</span><span class="ri-sep ri-grupo-sep">·</span><b class="ri-grupo">${esc(s.classGroup)}</b></small>
+          ${ehEquipe(s) ? `<span class="ri-cat">${etiquetaCategoria(s)}</span>` : ''}
         </span>
       </div>
     </td>`,
@@ -7060,7 +7343,7 @@ function alunoRow(s, colunas = null) {
     idade: `<td class="num" data-label="Idade"><span class="t-small">${Number(s.age) || '—'}</span></td>`,
     mensalidade: (() => {
       /* equipe e bolsista: nada de valor, vencimento ou situação de cobrança */
-      if (ehEquipe(s)) return `<td data-label="Mensalidade"><span class="t-xs dim">sem cobrança</span></td>`;
+      if (ehEquipe(s)) return `<td data-label="Mensalidade"></td>`;
       if (s.bolsa) return `<td data-label="Mensalidade"><span class="badge badge--tag">isento</span></td>`;
       const st = Stats.situacaoMensalidade(s);
       const cls = st.nivel === 2 ? 'badge--neg' : st.nivel === 1 ? 'badge--warn' : 'badge--pos';
@@ -7194,6 +7477,11 @@ function openStudent(id) {
           : `<div class="t-small">${esc(s.plan)} · ${s.bolsa ? 'bolsista' : money2(s.fee)}${s.bolsa ? '' : '/mês'}</div>
         <div class="t-xs dim" style="margin-top:4px">vence dia ${s.dueDay} · matrícula ${dateBRfull(s.joinDate)}</div>`}
       </div>
+    </div>
+
+    <div class="ficha-excluir">
+      <div class="t-xs dim">Excluir ${ehEquipe(s) ? 'este cadastro da equipe' : 'o aluno'} apaga a ficha, as presenças e as mensalidades dele. Não dá para desfazer.</div>
+      <button class="btn btn--sm btn--ghost btn--perigo" type="button" data-act="del-student" data-id="${s.id}">${icon('trash', 13)} Excluir aluno</button>
     </div>`;
 
   openSheet({
@@ -7265,11 +7553,8 @@ function viewFrequencia() {
   const dayVis = Stats.dayVisitors(date);
 
   /* segunda → domingo; sábado e domingo só entram se houve treino confirmado neles */
-  const perfilSemana = Stats.weekdayProfile(3).filter(w => w.wd !== 0 && w.wd !== 6 || w.days > 0);
   const perfilTurmas = Stats.weekdayByGroup(3).filter(w => w.wd !== 0 && w.wd !== 6 || w.days > 0);
   const monthData = Stats.monthly(1, monthOf(date))[0];
-  const fstat = Stats.freqOf(monthOf(date));
-  const avgSession = fstat.perSession;
 
   const dateNav = `
     <div class="row" style="gap:6px">
@@ -7321,13 +7606,18 @@ function viewFrequencia() {
         const kidsDia = turmasConf.includes('Kids') ? porTurmaDia('Kids') : null;
         const future = iso > TODAY_ISO;
         const sel = iso === date;
-        /* as bolinhas (vermelho = Adulto, azul = Kids) só aparecem com o treino confirmado */
+        /* dia futuro com treino previsto: um ponto por turma, sem números, a 50%
+           de opacidade — o treino ainda não foi confirmado. Confirmado, as
+           bolinhas voltam com a contagem. */
+        const turmasGrade = Object.keys(GROUPS).filter(g => GROUPS[g].days.includes(wd));
         const dots = confirmado
           ? `<span class="wd-dots" aria-hidden="true">
               ${adultoDia !== null ? `<span class="wd-team wd-team--adulto"><i></i>${adultoDia}</span>` : ''}
               ${kidsDia !== null ? `<span class="wd-team wd-team--kids"><i></i>${kidsDia}</span>` : ''}
             </span>`
-          : `<span class="wd-dots wd-dots--vazio" aria-hidden="true"><span class="wd-team wd-team--off">—</span></span>`;
+          : future && hasClass
+          ? `<span class="wd-dots wd-dots--futuro" aria-hidden="true">${turmasGrade.map(g => `<span class="wd-team wd-team--${g.toLowerCase()}"><i></i></span>`).join('')}</span>`
+          : '';
         return `<button class="week-day ${sel ? 'is-on' : ''} ${!hasClass ? 'is-off' : ''} ${future ? 'is-future' : ''}"
             type="button" role="tab" aria-selected="${sel}"
             data-act="freq-goto" data-val="${iso}"
@@ -7336,8 +7626,7 @@ function viewFrequencia() {
               : ': treino não confirmado'}">
           <span class="wd-name">${WEED_LABEL[i].slice(0, 3)}</span>
           <span class="wd-num">${iso.slice(8, 10)}</span>
-          ${confirmado ? dots
-            : hasClass ? `<span class="wd-count">sem confirmação</span>`
+          ${confirmado || (future && hasClass) ? dots
             : `<span class="wd-count">sem aula</span>`}
         </button>`;
       }).join('')}
@@ -7454,31 +7743,12 @@ function viewFrequencia() {
     };
     const adulto = porTurma('Adulto'), kids = porTurma('Kids');
     const n = presentes.length;
-    const rate = n / Math.max(1, Stats.activeStudents().length);
     /* treino previsto por turma naquele dia da semana (Kids não treina toda semana) */
     const turmasDoDia = ['Adulto', 'Kids'].filter(g => GROUPS[g].days.includes(wd));
-    /* mapa de calor ligado/desligado pelo chaveamento abaixo do calendário */
-    const calor = UI.filters.calHeat !== false;
-    /* o calor virou BORDA: 4 níveis de intensidade */
-    const mark = !aula || future ? 'off' : n === 0 ? 'empty' : rate >= 0.6 ? (rate >= 0.8 ? 4 : 3) : rate >= 0.35 ? 2 : 1;
-    /* Três estados independentes: dia de aula (com ou sem calor), dia futuro com
-       treino previsto e dia sem treino (fim de semana e folgas). Antes, com o mapa
-       de calor desligado todo dia de aula caía no "sem treino" e o mês inteiro
-       parecia hachurado; e o fim de semana futuro perdia a hachura. */
-    const cls = future
-      ? (aula ? 'is-agendado' : 'is-off')
-      : !aula ? 'is-off'
-      : !calor ? 'is-simples'
-      : mark === 'empty' ? 'is-empty' : `lv${mark}`;
-    /* dia futuro com treino previsto: borda neutra (cinza claro), sem o âmbar de "pendente" */
-    const semCalor = future && aula;
-    /* sábado e domingo são folga programada: recebem "off!" no centro do cartão. */
+    /* sábado e domingo são folga programada */
     const folga = wd === 0 || wd === 6;
-    /* dia futuro: nada de "sem treino" — é treino agendado, e o dia abre para confirmar */
+    /* dia futuro com treino previsto: borda neutra (cinza claro), sem o âmbar de "pendente" */
     const agendado = future && aula;
-    const rotulo = folga ? 'off!' : 'sem treino';
-    /* dia de semana com aula prevista e nenhuma presença (ex.: antes do início da base) */
-    const vazio = aula && !future && n === 0;
     /* dia em que só uma turma treinou: mostra apenas a coluna dela */
     const turmasComAula = [['Adulto', adulto], ['Kids', kids]].filter(([, info]) => info.n > 0);
     const unica = turmasComAula.length === 1;
@@ -7492,25 +7762,22 @@ function viewFrequencia() {
     /* os pontos de turma: vermelho = Adulto, azul = Kids, só nos dias em que aquela
        turma treina. É a legenda viva do calendário — sem interrogação de "pendente". */
     const pontos = turmasDoDia.map(g => `<i class="cal-dot cal-dot--${g.toLowerCase()}"></i>`).join('');
-    /* com o mapa de calor desligado o dia com aula fica com a mesma cara de um dia comum */
-    const leitura = calor
-      ? (agendado ? ': treino agendado — abrir para confirmar a chamada'
-        : aula ? (n ? `: ${n} presente${n === 1 ? '' : 's'} — Adulto ${adulto.n}, Kids ${kids.n}` : ': sem chamada registrada')
-        : ': sem aula')
-      : (aula ? `: turma ${turmasDoDia.join(' e ')} prevista` : ': sem aula');
-    return `<button class="cal-day ${cls} ${iso === date ? 'is-on' : ''} ${future ? 'is-future' : ''} ${vazio && calor ? 'is-vazio' : ''} ${semCalor ? 'is-neutro' : ''}"
+    const leitura = agendado ? ': treino agendado — abrir para confirmar a chamada'
+      : aula ? (n ? `: ${n} presente${n === 1 ? '' : 's'} — Adulto ${adulto.n}, Kids ${kids.n}` : ': sem chamada registrada')
+      : ': sem aula';
+    const cls = future ? (aula ? 'is-agendado' : 'is-off') : !aula ? 'is-off' : 'is-simples';
+    return `<button class="cal-day ${cls} ${iso === date ? 'is-on' : ''} ${future ? 'is-future' : ''}"
         type="button" data-act="freq-goto" data-val="${iso}"
         aria-label="${dateBRfull(iso)}${leitura}"
-        title="${dateBRfull(iso)} · ${turmasDoDia.length ? turmasDoDia.join(' + ') : 'dia sem aula'}${calor && n ? ` · ${n} presente${n === 1 ? '' : 's'}` : ''}${visitors && calor ? ` · ${visitors} visita${visitors > 1 ? 's' : ''}` : ''}">
+        title="${dateBRfull(iso)} · ${turmasDoDia.length ? turmasDoDia.join(' + ') : 'dia sem aula'}${n ? ` · ${n} presente${n === 1 ? '' : 's'}` : ''}${visitors ? ` · ${visitors} visita${visitors > 1 ? 's' : ''}` : ''}">
         <span class="cal-num">${i + 1}</span>
-        ${vazio && calor
-          ? `<span class="cal-off-label cal-off-label--folga cal-off-label--sem"><b class="lbl-longo">sem treino</b><b class="lbl-curto">off!</b></span>`
-          : aula && !future && calor ? `<span class="cal-bars ${unica ? 'is-single' : ''}">${unica
+        ${aula && !future
+          ? `<span class="cal-bars ${unica ? 'is-single' : ''}">${unica
             ? bar(...turmasComAula[0])
             : `${bar('Adulto', adulto)}${bar('Kids', kids)}`}</span>`
           : pontos
           ? `<span class="cal-dots ${turmasDoDia.length === 1 ? 'is-single' : ''} ${future ? 'is-futuro' : ''}" aria-hidden="true">${pontos}</span>`
-          : `<span class="cal-off-label ${folga ? 'cal-off-label--folga' : ''}">${rotulo}</span>`}
+          : `<span class="cal-off-label ${folga ? 'cal-off-label--folga' : ''}">${folga ? 'off!' : 'sem treino'}</span>`}
       </button>`;
   }).join('');
 
@@ -7538,21 +7805,9 @@ function viewFrequencia() {
       ${monthCells}
     </div>
     <div class="cal-foot">
-      ${UI.filters.calHeat === false ? '' : `<span class="cal-chip"><i class="lv4"></i>borda cheia</span>
-      <span class="cal-chip"><i class="lv3"></i>forte</span>
-      <span class="cal-chip"><i class="lv2"></i>morna</span>
-      <span class="cal-chip"><i class="lv1"></i>fraca</span>
-      <span class="cal-chip"><i class="is-empty"></i>sem chamada</span>`}
+      <span class="cal-chip"><i class="is-on-dot"></i>dia com aula</span>
       <span class="cal-chip"><i class="is-off"></i>sem treino</span>
       <span class="cal-chip cal-chip--dots"><i class="cal-dot cal-dot--adulto"></i>Adulto<i class="cal-dot cal-dot--kids"></i>Kids</span>
-    </div>
-    <div class="cal-switch-row">
-      <button class="cal-switch ${UI.filters.calHeat === false ? '' : 'is-on'}" type="button"
-              role="switch" aria-checked="${UI.filters.calHeat === false ? 'false' : 'true'}"
-              data-act="toggle-calheat" aria-label="Mapa de calor do calendário">
-        <span class="cal-switch-track" aria-hidden="true"><i></i></span>
-        <span class="cal-switch-txt">Mapa de calor<small>${UI.filters.calHeat === false ? 'desligado · só os dias de treino' : 'ligado · borda mais forte = mais presença'}</small></span>
-      </button>
     </div>
   </section>`;
 
@@ -7811,27 +8066,73 @@ function viewFinanceiro() {
 
   const tabs = [['mensalidades', 'Mensalidades'], ['despesas', 'Despesas'], ['parcelas', 'Parcelamentos'], ['lucros', 'Lucros']];
 
-  const payRows = db.payments.filter(p => p.month === m)
-    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
-    .map(p => {
-      const s = Stats.studentById(p.studentId);
-      if (!s) return '';
-      const late = p.status === 'Pendente' && p.dueDate < TODAY_ISO;
-      const atraso = late ? daysBetween(p.dueDate, TODAY_ISO) : 0;
-      return `<tr>
-        <td><button class="pay-who" type="button" data-act="open-payment" data-id="${s.id}"
-              title="Abrir o histórico financeiro de ${esc(Stats.displayName(s))}">
-              ${avatarHTML(s)}
-              <span class="pay-who-txt"><b>${esc(Stats.displayName(s))}</b><small class="t-xs">${esc(s.plan)}${s.bolsa ? ' · bolsa' : ''}</small></span>
-            </button></td>
-        <td class="num">${p.status === 'Isento' ? '<span class="badge">isento</span>' : money(p.amount)}</td>
-        <td class="num t-small dim">${dateBR(p.dueDate)}</td>
-        <td>${p.status === 'Pago' ? `<span class="badge badge--pos">${icon('check', 10)} pago</span>` : p.status === 'Isento' ? '<span class="badge">—</span>' : late ? `<span class="badge badge--neg">${atraso}d em atraso</span>` : '<span class="badge badge--warn">a vencer</span>'}</td>
-        <td class="num t-xs dim">${p.paidAt ? dateBR(p.paidAt) + (p.method ? ' · ' + esc(p.method) : '') : '—'}</td>
-        <td class="num">${p.status === 'Pago' ? `<button class="icon-btn" type="button" data-act="unpay" data-id="${p.id}" aria-label="Desfazer pagamento" title="Desfazer">${icon('refresh', 15)}</button>`
-          : p.status === 'Pendente' ? `<button class="btn btn--sm btn--accent" type="button" data-act="pay" data-id="${p.id}">Receber</button>` : ''}</td>
-      </tr>`;
-    }).join('');
+  /* A aba Mensalidades lista TODO aluno ativo da turma, mesmo quem ainda não
+     tem cobrança gerada no mês — nesse caso a linha oferece "Gerar". */
+  const ativosDoMes = Stats.activeStudents().slice().sort((a, b) =>
+    Stats.displayName(a).localeCompare(Stats.displayName(b), 'pt-BR'));
+  const pagamentosDoMes = {};
+  db.payments.filter(p => p.month === m).forEach(p => {
+    /* se houver mais de uma cobrança do mesmo aluno no mês, vale a mais recente */
+    if (!pagamentosDoMes[p.studentId] || String(p.dueDate) > String(pagamentosDoMes[p.studentId].dueDate)) pagamentosDoMes[p.studentId] = p;
+  });
+  const alunoDaLinha = s => `<td>
+      <button class="pay-who" type="button" data-act="open-payment" data-id="${s.id}"
+        title="Abrir o histórico financeiro de ${esc(Stats.displayName(s))}">
+        ${avatarHTML(s)}
+        <span class="pay-who-txt"><b>${esc(Stats.displayName(s))}</b><small class="t-xs">${esc(s.classGroup)} · ${s.bolsa ? 'bolsa' : esc(s.plan)}</small></span>
+      </button></td>`;
+  /* Uma linha por aluno ativo, já com a data de vencimento normalizada — a
+     ordenação da tabela (vencimento, aluno, valor, status) usa este campo. */
+  const linhasMes = ativosDoMes.map(s => {
+    const p = pagamentosDoMes[s.id];
+    if (!p) {
+      /* sem cobrança no mês: bolsista aparece isento, aluno comum pode gerar */
+      return { id: s.id, vence: s.bolsa ? '9999-99-99' : `${m}-${String(s.dueDay || 10).padStart(2, '0')}`,
+        nome: normalizaBusca(Stats.displayName(s)), valor: s.bolsa ? 0 : Number(s.fee) || 0, pago: s.bolsa,
+        html: `<tr data-act="open-payment" data-id="${s.id}" style="cursor:pointer" title="Abrir o histórico financeiro">
+        ${alunoDaLinha(s)}
+        <td class="num">${s.bolsa ? '<span class="badge">isento</span>' : `<span class="t-small dim">${money(s.fee)}</span>`}</td>
+        <td class="num t-small dim">${s.bolsa ? '—' : dateBR(`${m}-${String(s.dueDay || 10).padStart(2, '0')}`)}</td>
+        <td>${s.bolsa ? '<span class="badge badge--info">bolsista</span>' : '<span class="badge">sem cobrança</span>'}</td>
+        <td class="num t-xs dim">—</td>
+        <td class="num">${s.bolsa ? '' : `<button class="btn btn--sm" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${m}">Gerar</button>`}</td>
+      </tr>` };
+    }
+    const late = p.status === 'Pendente' && p.dueDate < TODAY_ISO;
+    const atraso = late ? daysBetween(p.dueDate, TODAY_ISO) : 0;
+    return { id: s.id, vence: p.dueDate || `${m}-${String(s.dueDay || 10).padStart(2, '0')}`,
+      nome: normalizaBusca(Stats.displayName(s)), valor: Number(p.amount) || 0, pago: p.status === 'Pago',
+      html: `<tr data-act="open-payment" data-id="${s.id}" style="cursor:pointer" title="Abrir o histórico financeiro">
+      ${alunoDaLinha(s)}
+      <td class="num">${p.status === 'Isento' ? '<span class="badge">isento</span>' : money(p.amount)}</td>
+      <td class="num t-small dim">${dateBR(p.dueDate)}</td>
+      <td>${p.status === 'Pago' ? `<span class="badge badge--pos">${icon('check', 10)} pago</span>` : p.status === 'Isento' ? '<span class="badge">—</span>' : late ? `<span class="badge badge--neg">${atraso}d em atraso</span>` : '<span class="badge badge--warn">a vencer</span>'}</td>
+      <td class="num t-xs dim">${p.paidAt ? dateBR(p.paidAt) + (p.method ? ' · ' + esc(p.method) : '') : '—'}</td>
+      <td class="num">${p.status === 'Pago' ? `<button class="icon-btn" type="button" data-act="unpay" data-id="${p.id}" aria-label="Desfazer pagamento" title="Desfazer">${icon('refresh', 15)}</button>`
+        : p.status === 'Pendente' ? `<button class="btn btn--sm btn--accent" type="button" data-act="pay" data-id="${p.id}">Receber</button>` : ''}</td>
+    </tr>` };
+  });
+
+  /* Ordem da aba Mensalidades: vencimento mais próximo primeiro, o mais
+     distante no fim. Clicar no título de uma coluna inverte ou troca o critério. */
+  const ordemMes = UI.filters.paySort || { key: 'vence', dir: 'asc' };
+  const cmpMes = {
+    vence: (a, b) => String(a.vence).localeCompare(String(b.vence)),
+    aluno: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR'),
+    valor: (a, b) => a.valor - b.valor,
+    status: (a, b) => Number(a.pago) - Number(b.pago)
+  }[ordemMes.key] || ((a, b) => String(a.vence).localeCompare(String(b.vence)));
+  linhasMes.sort((a, b) => (ordemMes.dir === 'desc' ? -1 : 1) * cmpMes(a, b));
+  const payRows = linhasMes.map(l => l.html).join('');
+  /* cabeçalho clicável: alterna crescente/decrescente na mesma coluna */
+  const thOrd = (key, rotulo, num = false) => {
+    const ativo = ordemMes.key === key;
+    const seta = ativo ? (ordemMes.dir === 'asc' ? '\u2191' : '\u2193') : '\u2195';
+    return `<th class="th-sort ${ativo ? 'is-sorted' : ''} ${num ? 'num' : ''}" role="button" tabindex="0"
+      aria-sort="${ativo ? (ordemMes.dir === 'asc' ? 'ascending' : 'descending') : 'none'}"
+      title="Clique para ordenar" data-act="pay-sort" data-val="${key}">
+      <span class="th-label">${rotulo}</span><span class="th-arrow" aria-hidden="true">${seta}</span></th>`;
+  };
 
   /* cada linha abre a ficha da despesa (ver openExpense) */
   const expRows = Stats.expensesOf(m).slice().sort((a, b) => b.date.localeCompare(a.date)).map(e => `<tr data-act="open-expense" data-id="${e.id}" style="cursor:pointer" title="Abrir a despesa">
@@ -7988,12 +8289,12 @@ function viewFinanceiro() {
     <div class="grid grid-split--aside">
       <section class="card card--flush">
         <div class="card-head" style="padding:16px 18px 0;margin-bottom:12px">
-          <div class="ch-txt"><h2 class="t-h3">Mensalidades de ${monthBR(m)}</h2><div class="sub">${db.payments.filter(p => p.month === m).length} cobranças · ${money(billed)} previstos</div></div>
+          <div class="ch-txt"><h2 class="t-h3">Mensalidades de ${monthBR(m)}</h2><div class="sub">${ativosDoMes.length} alunos ativos · ${money(billed)} previstos</div></div>
           <div class="tail"><button class="btn btn--sm" type="button" data-act="new-payment">${icon('plus', 13)} Registrar</button></div>
         </div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>Aluno</th><th class="num">Valor</th><th class="num">Vence</th><th>Status</th><th class="num">Pago em</th><th></th></tr></thead>
+            <thead><tr>${thOrd('aluno', 'Aluno')}${thOrd('valor', 'Valor', true)}${thOrd('vence', 'Vence', true)}${thOrd('status', 'Status')}<th class="num">Pago em</th><th></th></tr></thead>
             <tbody>${payRows || '<tr><td colspan="6"><div class="empty" style="padding:26px"><b>Nenhuma cobrança neste mês</b></div></td></tr>'}</tbody>
           </table>
         </div>
@@ -8002,7 +8303,7 @@ function viewFinanceiro() {
       <div class="stack-4">
         <section class="card">
           <div class="card-head"><div class="ch-txt"><h2 class="t-h3">Régua de cobrança</h2><div class="sub">${del.list.length} em aberto</div></div></div>
-          ${del.list.length ? `<div class="stack-1">${del.list.sort((a, b) => b.atraso - a.atraso).map(d => `<div class="data-row" style="min-height:44px">
+          ${del.list.length ? `<div class="stack-1">${del.list.sort((a, b) => b.atraso - a.atraso).map(d => `<div class="data-row pay-linha" data-act="open-payment" data-id="${d.s.id}" style="min-height:44px;cursor:pointer" title="Abrir o histórico financeiro de ${esc(Stats.displayName(d.s))}">
             ${avatarHTML(d.s)}
             <span class="dr-main"><b>${esc(Stats.displayName(d.s))}</b><small>${d.atraso > 0 ? `${d.atraso} dia${d.atraso === 1 ? '' : 's'} em atraso` : 'vence em breve'}</small></span>
             <span class="dr-val neg">${money(d.p.amount)}</span>
@@ -8466,8 +8767,10 @@ function viewRelatorios() {
     <div class="page-actions">
       <button class="btn btn--ghost" type="button" data-act="cards-reset" title="Devolver os cartões à ordem original">${icon('refresh', 15)} Ordem dos cartões</button>
       ${monthNav}
-      <button class="btn btn--ghost" type="button" data-act="export-report">${icon('download', 15)} Exportar CSV</button>
-      <button class="btn btn--primary" type="button" data-act="print-report">${icon('receipt', 15)} Imprimir / PDF</button>
+      <span class="acoes-relatorio acoes-relatorio--topo">
+        <button class="btn btn--ghost" type="button" data-act="export-report">${icon('download', 15)} Exportar CSV</button>
+        <button class="btn btn--primary" type="button" data-act="print-report">${icon('receipt', 15)} Imprimir / PDF</button>
+      </span>
     </div>
   </div>
 
@@ -8477,6 +8780,11 @@ function viewRelatorios() {
 
   <div data-bloco="aba-${tab}" class="stack-4">
     ${tab === 'geral' ? geral : tab === 'retencao' ? retencao : tab === 'frequencia' ? frequencia : tab === 'financeiro' ? financeiro : alunosTab}
+  </div>
+
+  <div class="acoes-relatorio acoes-relatorio--fim">
+    <button class="btn btn--ghost" type="button" data-act="export-report">${icon('download', 15)} Exportar CSV</button>
+    <button class="btn btn--primary" type="button" data-act="print-report">${icon('receipt', 15)} Imprimir / PDF</button>
   </div>`;
 }
 
@@ -8565,7 +8873,7 @@ function viewAjustes() {
         <div class="t-xs dim" style="margin-top:10px">Base de teste — nada aqui é publicado até você rodar o release.</div>
       </section>
 
-      <section class="card" data-card="ajustes-cartoes">
+      <section class="card so-web" data-card="ajustes-cartoes">
         <div class="card-head"><div class="ch-txt"><h2 class="t-h3">Posição dos cartões</h2>
           <div class="sub">Como as páginas estão organizadas neste navegador</div></div></div>
         <div class="t-small" style="margin-bottom:10px">Arraste os cartões em <b>Hoje</b>, <b>Frequência</b>, <b>Relatórios</b> e aqui nos <b>Ajustes</b> para montar a tela do seu jeito. Se quiser voltar ao padrão, reinicie aqui.</div>
@@ -8858,6 +9166,8 @@ function renderPage(preserveFocus = true) {
   const focusId = preserveFocus && active?.id ? active.id : null;
   const caret = focusId && active.selectionStart != null ? active.selectionStart : null;
 
+  /* página restrita (Treinos é só do Steven): quem não pode cai em Hoje */
+  if (typeof podeVer === 'function' && !podeVer(UI.page)) UI.page = 'hoje';
   const fn = PAGE_FN[UI.page] || viewHoje;
   host.innerHTML = fn();
   Charts.bindHover(host);
@@ -8882,7 +9192,9 @@ function renderPage(preserveFocus = true) {
     }[UI.page];
     crumb.textContent = extra ? `· ${extra}` : '';
   }
-  document.querySelectorAll('.nav-item, .tabbar a').forEach(a => {
+  /* a marcação de página atual vale para a barra lateral, a tabbar e o menu
+     de páginas do celular — o popover nasce no boot e precisa ser reacendido */
+  document.querySelectorAll('.nav-item, .tabbar a, #navPopover a[data-act="nav"]').forEach(a => {
     a.toggleAttribute('aria-current', false);
     if (a.dataset.page === UI.page) a.setAttribute('aria-current', 'page');
   });
@@ -8928,6 +9240,10 @@ function hideNavPop() {
 }
 function go(page, opts = {}) {
   hideNavPop();
+  if (typeof podeVer === 'function' && !podeVer(page)) {
+    page = 'hoje';
+    toast('Treinos ainda está em testes — liberado só para o Steven.', { icon: 'lock' });
+  }
   UI.page = page;
   if (opts.tab) UI.tab[page] = opts.tab;
   if (opts.date) UI.filters.freqDate = opts.date;
@@ -9051,6 +9367,15 @@ const ACTIONS = {
   filter: (el) => {
     const f = (UI.filters.alunos ||= {});
     const k = el.dataset.key, v = el.dataset.val;
+    /* Turma escolhida nos subcartões (Adulto/Kids) já traz só os ativos: é a
+       lista de quem treina hoje. "Total" limpa turma e situação. */
+    if (k === 'turma') {
+      const mesma = f.group === v;
+      f.group = mesma ? '' : v;
+      f.status = mesma ? '' : 'Ativo';
+      renderPage();
+      return;
+    }
     if (k === 'risk' || k === 'open') f[k] = f[k] ? '' : '1';
     else f[k] = f[k] === v ? '' : v;
     renderPage();
@@ -9157,11 +9482,6 @@ const ACTIONS = {
   },
   'toggle-filtros': () => { UI.filters.alunosOpen = !UI.filters.alunosOpen; renderPage(); },
   /* mapa de calor do calendário: liga/desliga a borda de frequência e guarda no aparelho */
-  'toggle-calheat': () => {
-    UI.filters.calHeat = UI.filters.calHeat === false;
-    AranduStore.gravar('arandu.calHeat', UI.filters.calHeat ? 'on' : 'off');
-    renderPage();
-  },
   'freq-goto': (el) => { UI.filters.freqDate = el.dataset.val; renderPage(); },
 
   /* --- mês --- */
@@ -9185,6 +9505,52 @@ const ACTIONS = {
   'open-cobranca': (el) => { UI.tab.financeiro = 'mensalidades'; go('financeiro'); },
   'pay-student': (el) => payAllOpen(el.dataset.id),
   'open-payment': (el) => openPaymentHistory(el.dataset.id),
+  /* excluir aluno: segunda confirmação, com o que será apagado na tela */
+  'del-student': (el) => {
+    const s = Stats.studentById(el.dataset.id);
+    if (!s) return;
+    const presencas = Stats.attendanceDays().filter(d => Stats.attendanceOf(d).includes(s.id)).length;
+    const mensalidades = db.payments.filter(p => p.studentId === s.id).length;
+    confirmarExclusao(s, presencas, mensalidades);
+  },
+  /* gerar a cobrança do mês para quem ainda não tem nenhuma */
+  'del-student-final': (el) => {
+    const s = Stats.studentById(el.dataset.id);
+    if (!s) return;
+    const nome = Stats.displayName(s);
+    db.students = db.students.filter(x => x.id !== s.id);
+    db.payments = db.payments.filter(p => p.studentId !== s.id);
+    /* presenças e visitas do aluno também saem */
+    Object.keys(db.attendance || {}).forEach(d => {
+      if (Array.isArray(db.attendance[d])) db.attendance[d] = db.attendance[d].filter(id => id !== s.id);
+    });
+    db.visitors = (db.visitors || []).filter(v => v.studentId !== s.id);
+    saveDB(); closeSheet(); renderPage();
+    toast(`${nome} excluído da base.`, { icon: 'trash' });
+  },
+  /* tabela de Mensalidades: clique no título alterna crescente/decrescente */
+  'pay-sort': (el) => {
+    const key = el.dataset.val;
+    const atual = UI.filters.paySort || { key: 'vence', dir: 'asc' };
+    UI.filters.paySort = atual.key === key
+      ? { key, dir: atual.dir === 'asc' ? 'desc' : 'asc' }
+      : { key, dir: key === 'vence' || key === 'aluno' ? 'asc' : 'desc' };
+    renderPage();
+  },
+  'gerar-mensalidade': (el) => {
+    const s = Stats.studentById(el.dataset.id);
+    const mes = el.dataset.mes || CUR_MONTH;
+    if (!s) return;
+    const existe = db.payments.some(p => p.studentId === s.id && p.month === mes);
+    if (existe) { openPaymentHistory(s.id); return; }
+    db.payments.push({
+      id: uid('p'), studentId: s.id, month: mes,
+      dueDate: `${mes}-${String(s.dueDay || 10).padStart(2, '0')}`,
+      amount: Number(s.fee) || 0, status: 'Pendente', paidAt: '', method: ''
+    });
+    saveDB(); renderPage();
+    toast(`Mensalidade de ${Stats.displayName(s)} em ${monthBR(mes)} gerada.`);
+  },
   /* dentro do histórico financeiro a tela se redesenha sozinha: o professor vê
      o status mudar sem sair da lista */
   'pay-hist': (el) => {
@@ -9217,7 +9583,9 @@ const ACTIONS = {
     saveDB(); renderPage(); toast('Pagamento revertido para pendente.', { icon: 'refresh' });
   },
   'new-payment': () => formPayment(),
-  'new-expense': () => formExpense(),
+  'new-expense': () => formTipoDespesa(),
+  'nova-despesa-agua': () => formAgua(),
+  'nova-despesa-outra': () => formExpense(),
   'del-expense': (el) => {
     const i = db.expenses.findIndex(x => x.id === el.dataset.id);
     if (i < 0) return;
@@ -9274,6 +9642,12 @@ const ACTIONS = {
   },
   'logout': () => { UI.usuario = null; AranduStore.remover('arandu.usuario'); renderPage(); formLogin(); },
   'open-menu': () => formLogin(),
+  /* trocar de login: encerra a sessão e volta para a porta de entrada */
+  'trocar-login': () => {
+    closeSheet();
+    if (typeof sairDoPainel === 'function') sairDoPainel('Entre com o seu usuário.');
+    else { AranduStore.remover('arandu.usuario'); location.reload(); }
+  },
   'open-palette': () => openPalette()
 };
 
@@ -9538,6 +9912,133 @@ function openExpense(id) {
       <span class="spacer"></span>
       <button class="btn btn--sm btn--ghost btn--perigo" type="button" data-act="del-expense-ficha" data-id="${e.id}">${icon('trash', 13)} Excluir</button>
       <button class="btn btn--sm btn--ghost" type="button" data-sheet-close>Fechar</button>`
+  });
+}
+
+/* ---------- exclusão de aluno: confirma duas vezes ----------
+   A primeira tela mostra o que vai embora; a segunda exige digitar o nome.
+   Só então a ficha, as presenças e as mensalidades saem da base. */
+function confirmarExclusao(s, presencas, mensalidades) {
+  openSheet({
+    title: 'Excluir aluno',
+    sub: 'Esta ação não pode ser desfeita',
+    size: 'sheet--sm',
+    body: `<div class="stack-3">
+      <div class="excluir-alvo">
+        ${avatarHTML(s)}
+        <span><b>${esc(Stats.displayName(s))}</b><small class="t-xs dim">${esc(s.classGroup)} · ${esc(s.belt)}</small></span>
+      </div>
+      <div class="insight insight--warn">
+        <span class="insight-ico">${icon('alert', 13)}</span>
+        <div class="insight-body">Vão junto: a ficha completa, <b>${presencas} dia${presencas === 1 ? '' : 's'} de presença</b> e <b>${mensalidades} mensalidade${mensalidades === 1 ? '' : 's'}</b>.</div>
+      </div>
+      <div class="field">
+        <label for="excluirNome">Digite <b>${esc(Stats.displayName(s))}</b> para confirmar</label>
+        <input class="input" id="excluirNome" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(Stats.displayName(s))}">
+      </div>
+    </div>`,
+    footer: `<span class="spacer"></span>
+      <button class="btn btn--ghost" type="button" data-sheet-close>Cancelar</button>
+      <button class="btn btn--perigo-solido" type="button" data-act="del-student-final" data-id="${s.id}" disabled>${icon('trash', 14)} Excluir de vez</button>`,
+    onMount: dlg => {
+      const campo = dlg.querySelector('#excluirNome');
+      const botao = dlg.querySelector('[data-act="del-student-final"]');
+      const alvo = normalizaBusca(Stats.displayName(s));
+      campo.addEventListener('input', () => {
+        const ok = normalizaBusca(campo.value) === alvo;
+        botao.disabled = !ok;
+        botao.classList.toggle('is-on', ok);
+      });
+      setTimeout(() => campo.focus(), 120);
+    }
+  });
+}
+
+/* ---------- nova despesa: primeiro o tipo, depois a ficha ----------
+   Água 20L ganha um caminho curto (garrafões + valor, data de hoje com opção
+   de trocar); qualquer outra despesa cai na ficha normal. */
+function formTipoDespesa() {
+  openSheet({
+    title: 'Nova despesa',
+    sub: 'Primeiro o tipo: água tem conta rápida, o resto vai para a ficha completa',
+    size: 'sheet--tipo',
+    body: `
+      <div class="tipo-grid">
+        <button class="tipo-card" type="button" data-act="nova-despesa-agua">
+          <span class="tipo-ico">${icon('drop', 20)}</span>
+          <b>Água 20L</b>
+          <small>Garrafões e valor, data de hoje</small>
+        </button>
+        <button class="tipo-card" type="button" data-act="nova-despesa-outra">
+          <span class="tipo-ico">${icon('receipt', 20)}</span>
+          <b>Outra despesa</b>
+          <small>Ficha completa, com parcelas</small>
+        </button>
+      </div>`,
+    footer: `<span class="spacer"></span><button class="btn btn--ghost btn--sm" type="button" data-sheet-close>Cancelar</button>`
+  });
+}
+
+/* água 20L: garrafões × valor, sempre com data de hoje (trocável) */
+function formAgua() {
+  const precoGalao = (() => {
+    const agua = db.expenses.filter(e => /água|agua/i.test(e.description || '') || e.category === 'Água 20L')
+      .filter(e => Number(e.amount) > 0 && Number(e.quantity) > 1);
+    if (!agua.length) return 0;
+    const ult = agua.sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+    return Math.round((ult.amount / ult.quantity) * 100) / 100;
+  })();
+  const body = `<div class="form-grid">
+    ${fieldOf({ label: 'Quantos garrafões', name: 'garrafoes', type: 'number', min: 1, max: 999, value: 1, inputmode: 'numeric', required: true })}
+    ${fieldOf({ label: 'Valor por garrafão (R$)', name: 'preco', type: 'number', min: 0, step: '0.01', value: precoGalao || '', inputmode: 'decimal', required: true })}
+    ${fieldOf({ label: 'Data', name: 'date', type: 'date', value: TODAY_ISO })}
+    <div class="field full">
+      <span class="hint" id="aguaTotal">Total: —</span>
+      <button class="btn btn--sm btn--ghost" type="button" id="aguaOutraData" style="align-self:flex-start;margin-top:6px">${icon('calendar', 13)} Usar outra data</button>
+    </div>
+    <div class="field full" id="aguaOutraWrap" hidden>
+      ${fieldOf({ label: 'Outra data', name: 'outraData', type: 'date', value: TODAY_ISO })}
+    </div>
+  </div>`;
+  openSheet({
+    title: 'Água 20L',
+    sub: 'Conta rápida do galão: quantidade, valor e pronto',
+    body,
+    footer: `<span class="spacer"></span><button class="btn btn--ghost" type="button" data-sheet-close>Cancelar</button>
+      <button class="btn btn--primary" type="submit" form="formAgua">Lançar água</button>`,
+    onMount: dlg => {
+      const form = document.createElement('form');
+      form.id = 'formAgua';
+      form.className = 'agua-form';
+      const qtd = () => Number(dlg.querySelector('#f_garrafoes')?.value) || 0;
+      const preco = () => Number(dlg.querySelector('#f_preco')?.value) || 0;
+      const totalTxt = dlg.querySelector('#aguaTotal');
+      const atualizar = () => {
+        const t = qtd() * preco();
+        totalTxt.textContent = t ? `Total: ${money(t)}` : 'Total: —';
+      };
+      ['f_garrafoes', 'f_preco'].forEach(id => dlg.querySelector('#' + id)?.addEventListener('input', atualizar));
+      atualizar();
+      dlg.querySelector('#aguaOutraData').addEventListener('click', () => {
+        const wrap = dlg.querySelector('#aguaOutraWrap');
+        wrap.toggleAttribute('hidden', !wrap.hasAttribute('hidden'));
+        dlg.querySelector('#f_outraData')?.focus();
+      });
+      form.addEventListener('submit', ev => {
+        ev.preventDefault();
+        const n = Math.max(1, Math.round(qtd()));
+        const unit = Math.max(0.01, preco());
+        const outra = dlg.querySelector('#aguaOutraWrap')?.hasAttribute('hidden') ? '' : dlg.querySelector('#f_outraData')?.value;
+        db.expenses.push({
+          id: uid('e'), description: 'Água 20L', category: 'Água 20L',
+          date: outra || TODAY_ISO, amount: unit, quantity: n, method: 'Dinheiro', fixed: false
+        });
+        saveDB(); closeSheet(); renderPage();
+        toast(`Água lançada: ${n} garrafão${n === 1 ? '' : 'es'} · ${money(n * unit)}.`);
+      });
+      dlg.querySelector('.sheet-body').appendChild(form);
+      dlg.querySelector('#f_garrafoes')?.focus();
+    }
   });
 }
 
@@ -10296,11 +10797,45 @@ function montarShell() {
   if (hash[0] && PAGE_FN[hash[0]]) { UI.page = hash[0]; if (hash[1]) UI.tab[hash[0]] = hash[1]; renderPage(); }
 }
 
+/* ---------- tela cheia no celular ----------
+   A barra de status e a de gestos some sozinhas quando o app roda em tela
+   cheia. O navegador só permite pedir isso depois de um toque, então o pedido
+   sai no primeiro toque na tela (e é repetido quando o app volta a ficar
+   visível, caso o sistema tenha restaurado as barras). */
+const AranduTela = {
+  ligado: false,
+  tentar() {
+    if (AranduTela.ligado) return;
+    const noCelular = window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(pointer: coarse)').matches || innerWidth < 900;
+    if (!noCelular || document.fullscreenElement) { AranduTela.ligado = Boolean(document.fullscreenElement); return; }
+    const raiz = document.documentElement;
+    const pedido = raiz.requestFullscreen?.({ navigationUI: 'hide' });
+    if (!pedido || !pedido.then) return;
+    pedido.then(() => {
+      AranduTela.ligado = true;
+      raiz.style.setProperty('--vh-full', '1vh');
+    }).catch(() => { AranduTela.ligado = true; /* navegador recusou: não insistir a cada toque */ });
+  },
+  /* um toque basta: o primeiro gesto destrava a tela cheia */
+  armar() {
+    const disparar = () => {
+      AranduTela.tentar();
+      window.removeEventListener('pointerdown', disparar, true);
+    };
+    window.addEventListener('pointerdown', disparar, true);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && !document.fullscreenElement) AranduTela.ligado = false;
+    });
+  }
+};
+
 function bootApp() {
   /* eventos e service worker primeiro: nada de sair da função com a casca sem
      clique e sem cache offline */
   registrarEventos();
   registrarServiceWorker();
+  AranduTela.armar();
   ligarFecharFiltros();
 
   /* aparência antes de qualquer tela (a porta de entrada usa o mesmo tema) */

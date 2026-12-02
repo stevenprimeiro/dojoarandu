@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.42` · zero dependências · funciona offline
+`v3.3.45` · zero dependências · funciona offline
 
 </div>
 
@@ -25,8 +25,8 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.42 |
-| **App** | `index.html` — 737 KB, tudo embutido (CSS, JS, SVG, ícones) |
+| **Versão** | 3.3.45 |
+| **App** | `index.html` — 763,4 KB, tudo embutido (CSS, JS, SVG, ícones) |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
 | **Base** | Supabase · projeto `dojoarandu` · Postgres + RLS fechado |
@@ -48,23 +48,24 @@ funcionamento offline.
 | Página | Para quê |
 | :--- | :--- |
 | **Hoje** | o dia em uma tela: turmas do dia, quem confirmou, pendências, o que fazer agora |
-| **Alunos** | a base inteira — aluno, professor e parceiro, com faixa, idade, turma, mensalidade, frequência e risco de evasão explicado |
-| **Frequência** | a chamada em um toque (salva na hora, com Desfazer), calendário do mês com os dias de cada turma, calor em borda (liga e desliga no próprio cartão) |
-| **Treinos** | planejamento da aula por posições do banco técnico (7 famílias, 68 posições) |
+| **Alunos** | a base inteira — aluno, professor e parceiro, com faixa, idade, turma, mensalidade, frequência e risco de evasão explicado; o cartão de turmas (Total, Adulto, Kids) filtra a lista ao toque |
+| **Frequência** | a chamada em um toque (salva na hora, com Desfazer) e o calendário do mês com as barras de cada turma |
+| **Treinos** | planejamento da aula por posições do banco técnico (7 famílias, 68 posições) — em testes, visível só para o Steven |
 | **Financeiro** | mensalidades, despesas, inadimplência e a divisão do resultado entre os professores-sócios |
 | **Relatórios** | coortes de retenção, churn, LTV, ponto de equilíbrio, projeção e diagnóstico em texto |
 | **Ajustes** | tema, acento, textura, ordem dos cartões e **Fonte de dados** (sincronia, backup) |
 
 No celular a navegação é um menu flutuante no canto superior direito, em uma coluna,
-com o login e o estado da base no fim da lista.
+com a página aberta destacada, o login e o estado da base no fim da lista.
 
 ---
 
 ## Acesso
 
-O app abre na **porta de entrada**: três nomes, um campo de senha, nada mais.
+O app abre na **porta de entrada**: três cartões — Nicholas, Anderson, Steven — e um
+teclado de **PIN de 6 dígitos** na estética da página, que envia sozinho no sexto toque.
 Não existe cadastro público, não existe "entrar como visitante" e **`admin` não existe**.
-As senhas vivem no Supabase Auth (e-mail interno `nome@dojoarandu.local`), nunca no
+As contas vivem no Supabase Auth (e-mail interno `nome@dojoarandu.local`), nunca no
 código nem neste repositório.
 
 O nome de quem entrou aparece na saudação, no cartão *Fonte de dados* e no rodapé
@@ -180,7 +181,10 @@ semântica, viewport e acessibilidade do HTML.
 
 | Versão | O que trouxe |
 | :--- | :--- |
-| **3.3.42** | login por PIN de 6 dígitos com envio automático, botão de despesa parcelada e ficha da despesa com edição |
+| **3.3.45** | indicadores do Hoje dentro do Perfil da semana, último treino com Adulto e Kids, cartões de Alunos acima da barra no celular, subtítulo descritivo e menu com a tela de quem está usando (Voltar / Trocar login) |
+| 3.3.44 | Nova matrícula e filtros juntos acima da tabela, Turmas filtrando ativos, etiqueta de equipe abaixo do nome, exclusão de aluno com dupla confirmação, semana sem "sem confirmação", Mensalidades por vencimento com colunas clicáveis, CSV/PDF no fim no celular, cartões de Ajustes só na web, Hoje com o último treino no lugar dos indicadores e Treinos restrita ao Steven |
+| 3.3.43 | login por cartões de usuário e teclado só de números, Alunos com Nova matrícula sobre a tabela e Turmas em três subcartões, Mensalidades com todos os alunos e histórico por clique na linha, despesa de água em conta rápida, calendário sem mapa de calor e tela cheia no celular |
+| 3.3.42 | login por PIN de 6 dígitos com envio automático, botão de despesa parcelada e ficha da despesa com edição |
 | 3.3.41 | "Lançar despesa" no cabeçalho do Financeiro, histórico financeiro do aluno com recebimento na hora e ícone de instalação igual à logo do splash |
 | 3.3.40 | calendário de frequência: pontos das turmas empilhados e translúcidos no futuro, hachura no fim de semana futuro, semana sem estouro e mapa de calor desligado sem quebrar os meses anteriores |
 | 3.3.39 | categoria de cadastro (aluno, professor, parceiro) com etiqueta no lugar da turma, plano mensal × bolsista e parceiro na visita ocasional |

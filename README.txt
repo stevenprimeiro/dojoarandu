@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.42
+versão 3.3.45
 
 ================================================================
 O QUE É
@@ -16,7 +16,7 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         737.1 KB
+  index.html                         763.4 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.1 KB
   assets/icon-192.png                  4.6 KB
@@ -63,22 +63,23 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.42)
+NESTA VERSÃO (3.3.45)
 ================================================================
 
-- Login · PIN de 6 dígitos no lugar da senha: A porta de entrada não tem mais campo de senha à vista: é um teclado de PIN 1–9 com a estética do painel (tecla 0 e as funções Limpar e Apagar na última linha), seis bolinhas que acendem a cada….
-- Financeiro · botão de despesa parcelada: A aba Parcelamentos ganhou o botão Nova despesa parcelada, que abre o mesmo formulário de despesa já com o campo de parcelas à mão.
-- Financeiro · ficha da despesa: Clicar na linha de uma despesa (aba Despesas) abre a ficha da despesa, no desenho da ficha do aluno: resumo do valor, situação e tipo, o bloco de informações completo e, quando for parcelada, a….
+- Hoje · indicadores abaixo do Perfil da semana: Os quatro indicadores (No tatame, Receita, Em aberto, Atenção) desceram para dentro do cartão do Perfil da semana, abaixo do gráfico — na web e no celular.
+- Hoje · último treino com as duas turmas: O cartão Último treino mostra Adulto e Kids lado a lado (e o total no tatame).
+- Alunos · celular: Turmas e Distribuição por faixa subiram para acima da barra de Filtros e Nova matrícula.
+- Menu · tela de quem está usando: Clicar no usuário do menu não abre mais as três opções de login: aparece a tela de quem está usando, com o nome, o papel, o estado da sessão e a base.
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.45 · 2026-12-02
+  3.3.44 · 2026-12-02
+  3.3.43 · 2026-12-02
   3.3.42 · 2026-12-01
   3.3.41 · 2026-12-01
-  3.3.40 · 2026-12-01
-  3.3.39 · 2026-12-01
-  3.3.38 · 2026-12-01
 
 Histórico completo: CHANGELOG.md no repositório.
 
