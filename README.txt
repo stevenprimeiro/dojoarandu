@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.45
+versão 3.3.46
 
 ================================================================
 O QUE É
@@ -16,7 +16,7 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         763.4 KB
+  index.html                         769.9 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.1 KB
   assets/icon-192.png                  4.6 KB
@@ -63,23 +63,24 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.45)
+NESTA VERSÃO (3.3.46)
 ================================================================
 
-- Hoje · indicadores abaixo do Perfil da semana: Os quatro indicadores (No tatame, Receita, Em aberto, Atenção) desceram para dentro do cartão do Perfil da semana, abaixo do gráfico — na web e no celular.
-- Hoje · último treino com as duas turmas: O cartão Último treino mostra Adulto e Kids lado a lado (e o total no tatame).
-- Alunos · celular: Turmas e Distribuição por faixa subiram para acima da barra de Filtros e Nova matrícula.
-- Menu · tela de quem está usando: Clicar no usuário do menu não abre mais as três opções de login: aparece a tela de quem está usando, com o nome, o papel, o estado da sessão e a base.
+- Último treino · variação de presença: O cartão Último treino ganhou o subcartão Vs.
+- Financeiro · água no slider: Em Lançar despesa → Água 20L, a quantidade de garrafões virou um slider de 0 a 20, pensado para o dedo: a trilha se pinta até o ponto escolhido, o número gigante fica ao lado e a escala 0 · 5 · 10….
+- Menu · só o nome: A tela Quem está usando mostra apenas o nome de quem está logado; papel, faixa e grau saíram do cartão.
+- App instalado · nome e tela cheia: O nome do app instalado agora é Dojo Arandu (era "Arandu v3.3.x") no ícone, no manifest e no apple-mobile-web-app-title.
+- Splash · preto e animado: O splash deixou de ter moldura branca (fundo preto de ponta a ponta, inclusive atrás da marca) e ganhou entrada animada: o torii surge crescendo, de baixo para cima, com leve desfoque e um halo do….
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.46 · 2026-12-02
   3.3.45 · 2026-12-02
   3.3.44 · 2026-12-02
   3.3.43 · 2026-12-02
   3.3.42 · 2026-12-01
-  3.3.41 · 2026-12-01
 
 Histórico completo: CHANGELOG.md no repositório.
 

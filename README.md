@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.45` · zero dependências · funciona offline
+`v3.3.46` · zero dependências · funciona offline
 
 </div>
 
@@ -25,8 +25,8 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.45 |
-| **App** | `index.html` — 763,4 KB, tudo embutido (CSS, JS, SVG, ícones) |
+| **Versão** | 3.3.46 |
+| **App** | `index.html` — 769,9 KB, tudo embutido (CSS, JS, SVG, ícones) |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
 | **Base** | Supabase · projeto `dojoarandu` · Postgres + RLS fechado |
@@ -181,7 +181,8 @@ semântica, viewport e acessibilidade do HTML.
 
 | Versão | O que trouxe |
 | :--- | :--- |
-| **3.3.45** | indicadores do Hoje dentro do Perfil da semana, último treino com Adulto e Kids, cartões de Alunos acima da barra no celular, subtítulo descritivo e menu com a tela de quem está usando (Voltar / Trocar login) |
+| **3.3.46** | variação de presença no último treino, garrafões no slider, tela de sessão só com o nome, app instalado como Dojo Arandu em tela cheia e splash preto animado |
+| 3.3.45 | indicadores do Hoje dentro do Perfil da semana, último treino com Adulto e Kids, cartões de Alunos acima da barra no celular, subtítulo descritivo e menu com a tela de quem está usando (Voltar / Trocar login) |
 | 3.3.44 | Nova matrícula e filtros juntos acima da tabela, Turmas filtrando ativos, etiqueta de equipe abaixo do nome, exclusão de aluno com dupla confirmação, semana sem "sem confirmação", Mensalidades por vencimento com colunas clicáveis, CSV/PDF no fim no celular, cartões de Ajustes só na web, Hoje com o último treino no lugar dos indicadores e Treinos restrita ao Steven |
 | 3.3.43 | login por cartões de usuário e teclado só de números, Alunos com Nova matrícula sobre a tabela e Turmas em três subcartões, Mensalidades com todos os alunos e histórico por clique na linha, despesa de água em conta rápida, calendário sem mapa de calor e tela cheia no celular |
 | 3.3.42 | login por PIN de 6 dígitos com envio automático, botão de despesa parcelada e ficha da despesa com edição |

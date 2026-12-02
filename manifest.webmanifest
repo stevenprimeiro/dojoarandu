@@ -1,7 +1,7 @@
 {
-  "name": "Arandu v3.3.45 · Sistema do Dojo",
-  "short_name": "Arandu v3.3.45",
-  "description": "Arandu v3.3.45 — gestão de dojo de jiu-jitsu: chamada, frequência, caixa e relatórios com retenção, coortes e projeção.",
+  "name": "Dojo Arandu",
+  "short_name": "Dojo Arandu",
+  "description": "Dojo Arandu — gestão de dojo de jiu-jitsu: chamada, frequência, caixa e relatórios com retenção, coortes e projeção.",
   "start_url": "./index.html",
   "scope": "./",
   "id": "./",

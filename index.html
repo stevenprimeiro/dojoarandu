@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.45" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.46" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.45 · Sistema do Dojo</title>
+<title>Arandu v3.3.46 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Arandu v3.3.45">
-<meta name="application-name" content="Arandu v3.3.45">
+<meta name="apple-mobile-web-app-title" content="Dojo Arandu">
+<meta name="application-name" content="Dojo Arandu">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIwIiBmaWxsPSIjMDAwMDAwIi8+CiAgPGcgZmlsbD0iI2NmNGEzMCI+CiAgICA8IS0tIGthc2FnaTogYSB2aWdhIGN1cnZhIGRvIHRvcG8sIGNvbSBhcyBwb250YXMgbGV2YW50YWRhcyAtLT4KICAgIDxwYXRoIGQ9Ik02LjQgNy42YzQuNiAyLjEgOS40IDMuMSAxMy42IDMuMXM5LS45OSAxMy42LTMuMWMuNiAxLjEuOSAyIC45IDIuOS00LjcgMi4xLTkuNSAzLjItMTQuNSAzLjJTMTEgMTIuNiA2LjMgMTAuNWMwLS45LjAtMS44LjEtMi45eiIvPgogICAgPHJlY3QgeD0iOC4yIiB5PSIxMi40IiB3aWR0aD0iMjMuNiIgaGVpZ2h0PSIyLjkiIHJ4PSIxLjIiLz4KICAgIDxyZWN0IHg9IjEyLjQiIHk9IjE1LjMiIHdpZHRoPSI0LjIiIGhlaWdodD0iNC42Ii8+CiAgICA8cmVjdCB4PSIyMy40IiB5PSIxNS4zIiB3aWR0aD0iNC4yIiBoZWlnaHQ9IjQuNiIvPgogICAgPHJlY3QgeD0iNS40IiB5PSIxOS45IiB3aWR0aD0iMjkuMiIgaGVpZ2h0PSIzLjEiIHJ4PSIxLjMiLz4KICAgIDxwYXRoIGQ9Ik0xMi45IDE1LjNoMy4yYzAgNi42LjUgMTIuNiAxLjUgMTguMWgtNC42YzEtNS42IDEuNS0xMS42LS4xLTE4LjF6Ii8+CiAgICA8cGF0aCBkPSJNMjMuOSAxNS4zaDMuMmMtMS42IDYuNS0xLjEgMTIuNS0uMSAxOC4xaC00LjZjMS01LjUgMS41LTExLjUgMS41LTE4LjF6Ii8+CiAgPC9nPgo8L3N2Zz4=">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -2672,17 +2672,43 @@ td[data-label="Freq sem/mês"] .freq-sem-mes{ display: inline-block; }
 .card--aberto{ border-style: dashed; border-color: color-mix(in srgb, var(--line-strong) 80%, transparent); }
 
 /* ---------- tela de abertura (antes do JS montar o painel) ---------- */
+/* Fundo preto de ponta a ponta (inclusive atrás da área segura) e a marca
+   surgindo: o torii cresce com um leve desfoque, as letras sobem depois.
+   Enquanto o splash existe, o documento também é preto — nada de faixa branca
+   aparecendo no topo quando o app abre instalado. */
+html:has(.splash), body:has(.splash){ background: #000; }
 .splash{
   position: fixed; inset: 0; z-index: 9999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px; padding: 24px; text-align: center;
+  gap: 14px; padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  text-align: center;
   background: #000; color: #f2efe7;
-  animation: splash-in .18s ease-out both;
+  animation: splash-in .2s ease-out both;
 }
-.splash.is-done{ animation: splash-out .3s ease-in both; pointer-events: none; }
+.splash.is-done{ animation: splash-out .34s ease-in both; pointer-events: none; }
 @keyframes splash-in{ from{ opacity: 0; } to{ opacity: 1; } }
 @keyframes splash-out{ to{ opacity: 0; visibility: hidden; } }
-.splash-mark svg{ width: 76px; height: 76px; display: block; border-radius: 17px; }
+.splash-mark svg{
+  width: 76px; height: 76px; display: block; border-radius: 17px;
+  background: #000;      /* nada de branco no quadro do ícone */
+  /* a marca entra crescendo, de baixo para cima, com o brilho do acento */
+  animation: splash-mark-in .62s cubic-bezier(.2,.8,.25,1) both, splash-glow 2.4s ease-in-out .62s infinite;
+}
+@keyframes splash-mark-in{
+  0%{ opacity: 0; transform: translateY(10px) scale(.86); filter: blur(6px); }
+  60%{ opacity: 1; filter: blur(0); }
+  100%{ opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes splash-glow{
+  0%, 100%{ box-shadow: 0 0 0 rgba(207,74,48,0); }
+  50%{ box-shadow: 0 10px 34px -12px rgba(207,74,48,.55); }
+}
+.splash-txt{ animation: splash-txt-in .5s cubic-bezier(.2,.8,.25,1) .22s both; }
+@keyframes splash-txt-in{
+  from{ opacity: 0; transform: translateY(8px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+.splash-bar{ animation: splash-txt-in .4s ease-out .34s both; }
 .splash-txt{ display: flex; flex-direction: column; gap: 3px; }
 .splash-name{
   font-family: var(--font-display, inherit); font-size: 27px; font-weight: 700;
@@ -3586,6 +3612,17 @@ html[data-theme="light"] .porta-box{
 .ultimo-turma--adulto .ut-top i{ background: var(--adulto); }
 .ultimo-turma--kids .ut-top i{ background: var(--kids); }
 .ultimo-turma--geral .ut-top i{ background: var(--accent); }
+/* "No tatame" é o resumo do dia: fica menor, sem competir com as turmas */
+.ultimo-turma--geral{ background: transparent; border-style: dashed; }
+.ultimo-turma--geral .ut-num{ font-size: 17px; color: var(--ink-2); }
+/* variação de presença: a porcentagem é a informação principal, a diferença vem no pé */
+.ultimo-turma--variacao{ border-color: var(--line); }
+.ultimo-turma--variacao .ut-top i{ background: var(--ink-3); }
+.ultimo-turma--variacao.is-up .ut-num{ color: var(--pos); }
+.ultimo-turma--variacao.is-down .ut-num{ color: var(--neg); }
+.ultimo-turma--variacao.is-up .ut-top i{ background: var(--pos); }
+.ultimo-turma--variacao.is-down .ut-top i{ background: var(--neg); }
+.ultimo-turma--variacao.is-flat .ut-num{ color: var(--ink-2); }
 .ut-num{
   font-family: var(--font-display); font-size: 24px; line-height: 1.1;
   letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums;
@@ -3640,12 +3677,60 @@ html[data-theme="light"] .porta-box{
 }
 .quem-linha b.quem-on{ display: inline-flex; align-items: center; gap: 5px; color: var(--pos); }
 .quem-linha b.quem-on i{ width: 6px; height: 6px; border-radius: 50%; background: var(--pos); flex: none; }
+/* ---------- despesa de água: quantidade no slider (0 a 20) ---------- */
+.agua-quant{
+  padding: 14px 15px 12px; border-radius: var(--r-s);
+  border: 1px solid var(--line-soft); background: var(--surface-2);
+}
+.agua-quant-top{ display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.agua-quant-num{
+  font-family: var(--font-display); font-size: 30px; line-height: 1;
+  letter-spacing: -.02em; color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.agua-quant-num.is-zero{ color: var(--ink-3); }
+/* trilha grossa, sem borda: o dedo acerta de primeira */
+.agua-slider{
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 34px; margin: 6px 0 0; background: transparent;
+  cursor: pointer; touch-action: pan-y;
+}
+.agua-slider::-webkit-slider-runnable-track{
+  height: 12px; border-radius: 99px;
+  background: linear-gradient(to right,
+    var(--accent) 0, var(--accent) var(--pct, 0%),
+    color-mix(in srgb, var(--ink-3) 26%, transparent) var(--pct, 0%),
+    color-mix(in srgb, var(--ink-3) 26%, transparent) 100%);
+}
+.agua-slider::-moz-range-track{
+  height: 12px; border-radius: 99px;
+  background: color-mix(in srgb, var(--ink-3) 26%, transparent);
+}
+.agua-slider::-moz-range-progress{ height: 12px; border-radius: 99px; background: var(--accent); }
+.agua-slider::-webkit-slider-thumb{
+  -webkit-appearance: none; appearance: none;
+  width: 26px; height: 26px; margin-top: -7px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--accent);
+  box-shadow: 0 2px 6px rgba(0,0,0,.32);
+}
+.agua-slider::-moz-range-thumb{
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--accent);
+  box-shadow: 0 2px 6px rgba(0,0,0,.32);
+}
+.agua-slider:focus-visible{ outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 99px; }
+.agua-scale{
+  display: flex; justify-content: space-between; margin-top: 2px;
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .06em;
+  color: var(--ink-3);
+}
+.agua-form .form-grid{ padding: 0; }
 
 </style>
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.45 "" · build 2026-12-02 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.46 "" · build 2026-12-02 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4862,7 +4947,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.45', build: 'no' };
+const APP = { version: '3.3.46', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -5967,7 +6052,6 @@ function formLogin() {
         <span class="quem-avatar">${esc(iniciais)}</span>
         <span class="quem-txt">
           <b>${esc(atual.nome)}</b>
-          <small>${esc(atual.papel || 'Professor')}${atual.faixa ? ` · faixa ${esc(atual.faixa)}` : ''}${atual.graus ? ` ${atual.graus}º grau` : ''}</small>
         </span>
       </div>
       <div class="quem-lista">
@@ -6767,6 +6851,11 @@ function viewHoje() {
     const dias = Stats.attendanceDays().filter(d => d < TODAY_ISO).sort();
     const iso = dias[dias.length - 1];
     if (!iso) return null;
+    /* penúltimo treino: serve só para a variação de presença do cartão */
+    const isoAnterior = dias[dias.length - 2] || '';
+    const presentesAnterior = isoAnterior
+      ? Stats.attendanceOf(isoAnterior).filter(id => Stats.studentById(id)).length
+      : null;
     const presentes = Stats.attendanceOf(iso).filter(id => Stats.studentById(id));
     /* Todas as turmas da grade aparecem — Adulto e Kids — mesmo quando uma delas
        não teve ninguém no tatame: o cartão é o retrato do treino inteiro. */
@@ -6778,8 +6867,17 @@ function viewHoje() {
     });
     const visitas = Stats.dayVisitors(iso).length;
     const ativosTotal = Stats.activeStudents().length;
+    /* variação entre o penúltimo e o último treino: % em cima, diferença embaixo */
+    const variacao = (() => {
+      if (presentesAnterior === null) return null;
+      const dif = presentes.length - presentesAnterior;
+      return {
+        base: presentesAnterior, dif,
+        pct: presentesAnterior ? dif / presentesAnterior : null
+      };
+    })();
     return {
-      iso, presentes: presentes.length, porTurma, visitas, ativosTotal,
+      iso, isoAnterior, presentes: presentes.length, porTurma, visitas, ativosTotal, variacao,
       taxa: ativosTotal ? presentes.length / ativosTotal : 0
     };
   })();
@@ -6839,10 +6937,21 @@ function viewHoje() {
         <b class="ut-num">${t.n}<small>/${t.total}</small></b>
         <span class="ut-foot">${t.confirmado ? `${pct(t.total ? t.n / t.total : 0)} da turma` : 'não treinou'}</span>
       </div>`).join('')}
+      ${treinoAnterior.variacao ? (() => {
+        const v = treinoAnterior.variacao;
+        const subiu = v.dif > 0;
+        const parado = v.dif === 0;
+        const cls = parado ? 'is-flat' : subiu ? 'is-up' : 'is-down';
+        return `<div class="ultimo-turma ultimo-turma--variacao ${cls}">
+          <span class="ut-top"><i></i>Vs. treino anterior</span>
+          <b class="ut-num">${v.pct === null ? (parado ? '0%' : '—') : `${subiu ? '+' : ''}${pct(Math.abs(v.pct))}${subiu ? '' : ''}`}</b>
+          <span class="ut-foot">${parado ? 'mesmo número de alunos' : `${Math.abs(v.dif)} aluno${Math.abs(v.dif) === 1 ? '' : 's'} ${subiu ? 'a mais' : 'a menos'}`} · antes ${v.base}</span>
+        </div>`;
+      })() : ''}
       <div class="ultimo-turma ultimo-turma--geral">
         <span class="ut-top"><i></i>No tatame</span>
-        <b class="ut-num">${treinoAnterior.presentes}<small>/${treinoAnterior.ativosTotal}</small></b>
-        <span class="ut-foot">${pct(treinoAnterior.taxa)} dos ativos</span>
+        <b class="ut-num">${pct(treinoAnterior.taxa)}</b>
+        <span class="ut-foot">${treinoAnterior.presentes} de ${treinoAnterior.ativosTotal} ativos</span>
       </div>
     </div>` : `<div class="empty" style="padding:20px"><b>Sem treino anterior</b><small>A chamada mais recente ainda não foi registrada.</small></div>`}
   </section>`;
@@ -9988,21 +10097,28 @@ function formAgua() {
     const ult = agua.sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
     return Math.round((ult.amount / ult.quantity) * 100) / 100;
   })();
-  const body = `<div class="form-grid">
-    ${fieldOf({ label: 'Quantos garrafões', name: 'garrafoes', type: 'number', min: 1, max: 999, value: 1, inputmode: 'numeric', required: true })}
-    ${fieldOf({ label: 'Valor por garrafão (R$)', name: 'preco', type: 'number', min: 0, step: '0.01', value: precoGalao || '', inputmode: 'decimal', required: true })}
-    ${fieldOf({ label: 'Data', name: 'date', type: 'date', value: TODAY_ISO })}
-    <div class="field full">
-      <span class="hint" id="aguaTotal">Total: —</span>
-      <button class="btn btn--sm btn--ghost" type="button" id="aguaOutraData" style="align-self:flex-start;margin-top:6px">${icon('calendar', 13)} Usar outra data</button>
+  const MAX_GARRAFOES = 20;
+  /* O campo "quantos garrafões" é um slider de 0 a 20, pensado para o dedo:
+     arrasta, marca as dezenas e o número aparece grande do lado. */
+  const body = `<div class="agua-quant">
+      <div class="agua-quant-top">
+        <span class="t-micro">Garrafões</span>
+        <b class="agua-quant-num" id="aguaQtdNum">0</b>
+      </div>
+      <input class="agua-slider" id="f_garrafoes" name="garrafoes" type="range"
+        min="0" max="${MAX_GARRAFOES}" step="1" value="0" aria-label="Quantidade de garrafões, de 0 a ${MAX_GARRAFOES}">
+      <div class="agua-scale" aria-hidden="true">${[0, 5, 10, 15, 20].map(n => `<span>${n}</span>`).join('')}</div>
     </div>
-    <div class="field full" id="aguaOutraWrap" hidden>
-      ${fieldOf({ label: 'Outra data', name: 'outraData', type: 'date', value: TODAY_ISO })}
-    </div>
-  </div>`;
+    <div class="form-grid" style="margin-top:14px">
+      ${fieldOf({ label: 'Valor por garrafão (R$)', name: 'preco', type: 'number', min: 0, step: '0.01', value: precoGalao || '', inputmode: 'decimal', required: true })}
+      ${fieldOf({ label: 'Data', name: 'date', type: 'date', value: TODAY_ISO })}
+      <div class="field full">
+        <span class="hint" id="aguaTotal">Total: —</span>
+      </div>
+    </div>`;
   openSheet({
     title: 'Água 20L',
-    sub: 'Conta rápida do galão: quantidade, valor e pronto',
+    sub: 'Conta rápida do galão: arraste a quantidade e o valor',
     body,
     footer: `<span class="spacer"></span><button class="btn btn--ghost" type="button" data-sheet-close>Cancelar</button>
       <button class="btn btn--primary" type="submit" form="formAgua">Lançar água</button>`,
@@ -10010,34 +10126,37 @@ function formAgua() {
       const form = document.createElement('form');
       form.id = 'formAgua';
       form.className = 'agua-form';
-      const qtd = () => Number(dlg.querySelector('#f_garrafoes')?.value) || 0;
+      const slider = dlg.querySelector('#f_garrafoes');
+      const num = dlg.querySelector('#aguaQtdNum');
       const preco = () => Number(dlg.querySelector('#f_preco')?.value) || 0;
       const totalTxt = dlg.querySelector('#aguaTotal');
       const atualizar = () => {
-        const t = qtd() * preco();
-        totalTxt.textContent = t ? `Total: ${money(t)}` : 'Total: —';
+        const q = Number(slider.value) || 0;
+        num.textContent = q;
+        num.classList.toggle('is-zero', q === 0);
+        /* a trilha se pinta até o dedo: --pct é a fração andada */
+        slider.style.setProperty('--pct', `${(q / MAX_GARRAFOES) * 100}%`);
+        const t = q * preco();
+        totalTxt.textContent = q ? `Total: ${money(t)}` : 'Total: —';
       };
-      ['f_garrafoes', 'f_preco'].forEach(id => dlg.querySelector('#' + id)?.addEventListener('input', atualizar));
+      slider.addEventListener('input', atualizar);
+      dlg.querySelector('#f_preco')?.addEventListener('input', atualizar);
       atualizar();
-      dlg.querySelector('#aguaOutraData').addEventListener('click', () => {
-        const wrap = dlg.querySelector('#aguaOutraWrap');
-        wrap.toggleAttribute('hidden', !wrap.hasAttribute('hidden'));
-        dlg.querySelector('#f_outraData')?.focus();
-      });
       form.addEventListener('submit', ev => {
         ev.preventDefault();
-        const n = Math.max(1, Math.round(qtd()));
-        const unit = Math.max(0.01, preco());
-        const outra = dlg.querySelector('#aguaOutraWrap')?.hasAttribute('hidden') ? '' : dlg.querySelector('#f_outraData')?.value;
+        const n = Number(slider.value) || 0;
+        const unit = Math.max(0, preco());
+        if (!n) { toast('Arraste o slider e escolha pelo menos 1 garrafão.', { icon: 'alert' }); return; }
+        if (!unit) { toast('Informe o valor do garrafão.', { icon: 'alert' }); return; }
         db.expenses.push({
           id: uid('e'), description: 'Água 20L', category: 'Água 20L',
-          date: outra || TODAY_ISO, amount: unit, quantity: n, method: 'Dinheiro', fixed: false
+          date: dlg.querySelector('#f_date')?.value || TODAY_ISO,
+          amount: unit, quantity: n, method: 'Dinheiro', fixed: false
         });
         saveDB(); closeSheet(); renderPage();
         toast(`Água lançada: ${n} garrafão${n === 1 ? '' : 'es'} · ${money(n * unit)}.`);
       });
       dlg.querySelector('.sheet-body').appendChild(form);
-      dlg.querySelector('#f_garrafoes')?.focus();
     }
   });
 }
@@ -10804,28 +10923,44 @@ function montarShell() {
    visível, caso o sistema tenha restaurado as barras). */
 const AranduTela = {
   ligado: false,
+  instalado() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.navigator.standalone === true;
+  },
+  /* pede a tela cheia: um toque é o bastante. Chamado no boot, na primeira
+     interação e sempre que o app volta a ficar visível — assim as barras não
+     voltam sozinhas no celular. */
   tentar() {
-    if (AranduTela.ligado) return;
-    const noCelular = window.matchMedia('(display-mode: standalone)').matches ||
+    if (document.fullscreenElement) { AranduTela.ligado = true; return; }
+    const noCelular = AranduTela.instalado() ||
       window.matchMedia('(pointer: coarse)').matches || innerWidth < 900;
-    if (!noCelular || document.fullscreenElement) { AranduTela.ligado = Boolean(document.fullscreenElement); return; }
+    if (!noCelular) return;
     const raiz = document.documentElement;
     const pedido = raiz.requestFullscreen?.({ navigationUI: 'hide' });
     if (!pedido || !pedido.then) return;
-    pedido.then(() => {
-      AranduTela.ligado = true;
-      raiz.style.setProperty('--vh-full', '1vh');
-    }).catch(() => { AranduTela.ligado = true; /* navegador recusou: não insistir a cada toque */ });
+    pedido.then(() => { AranduTela.ligado = true; }).catch(() => {});
   },
-  /* um toque basta: o primeiro gesto destrava a tela cheia */
   armar() {
+    /* 1) no boot, sem esperar toque (funciona quando o navegador permite) */
+    AranduTela.tentar();
+    /* 2) primeiro toque em qualquer lugar: é o gatilho que todo celular aceita */
     const disparar = () => {
       AranduTela.tentar();
-      window.removeEventListener('pointerdown', disparar, true);
+      if (document.fullscreenElement) window.removeEventListener('pointerdown', disparar, true);
     };
     window.addEventListener('pointerdown', disparar, true);
+    window.addEventListener('touchstart', disparar, { capture: true, passive: true });
+    /* 3) voltou do segundo plano (barra de gestos reaparece): entra de novo */
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && !document.fullscreenElement) AranduTela.ligado = false;
+      if (document.visibilityState === 'visible') setTimeout(() => AranduTela.tentar(), 350);
+    });
+    window.addEventListener('focus', () => setTimeout(() => AranduTela.tentar(), 350));
+    /* 4) girou o aparelho ou mudou o tamanho: confere de novo */
+    window.addEventListener('orientationchange', () => setTimeout(() => AranduTela.tentar(), 400));
+    /* 5) saiu da tela cheia pelo gesto do sistema: guarda para não insistir no loop */
+    document.addEventListener('fullscreenchange', () => {
+      AranduTela.ligado = Boolean(document.fullscreenElement);
     });
   }
 };
