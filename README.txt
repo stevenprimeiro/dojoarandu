@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.37
+versão 3.3.42
 
 ================================================================
 O QUE É
@@ -16,13 +16,13 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         698.6 KB
+  index.html                         737.1 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.1 KB
-  assets/icon-192.png                  4.7 KB
-  assets/icon-512.png                 13.0 KB
-  assets/icon-maskable-512.png         6.6 KB
-  assets/apple-touch-icon.png          4.4 KB
+  assets/icon-192.png                  4.6 KB
+  assets/icon-512.png                 12.4 KB
+  assets/icon-maskable-512.png        10.6 KB
+  assets/apple-touch-icon.png          4.3 KB
   README.md                          (esta página, em Markdown)
   README.txt                         (a mesma, em texto puro)
 
@@ -63,25 +63,22 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.37)
+NESTA VERSÃO (3.3.42)
 ================================================================
 
-- Celular · menu de páginas no canto direito: O menu pousava no meio da tela porque o popover nativo abria com largura de encaixe: o right era ignorado e sobrava a centralização.
-- Celular · tema saiu do menu de páginas: O item "Tema claro/escuro" não está mais no menu.
-- Menu · alerta do Financeiro sempre vermelho: O contador de mensalidades em aberto usava o --neg do tema, que no escuro é um coral claro.
-- Alunos · resumo da base acima de Nova matrícula: Um cartão novo no cabeçalho, antes dos botões: cadastrados, inativos, bolsistas, faixa azul, faixa branca e idade média — tudo contado do banco, sem número inventado.
-- Alunos · filtros não empurram mais a página: O painel de filtros abria embaixo do botão e esticava o cabeçalho.
-- Frequência · calendário com os pontos das turmas: O "?" dos dias futuros saiu.
+- Login · PIN de 6 dígitos no lugar da senha: A porta de entrada não tem mais campo de senha à vista: é um teclado de PIN 1–9 com a estética do painel (tecla 0 e as funções Limpar e Apagar na última linha), seis bolinhas que acendem a cada….
+- Financeiro · botão de despesa parcelada: A aba Parcelamentos ganhou o botão Nova despesa parcelada, que abre o mesmo formulário de despesa já com o campo de parcelas à mão.
+- Financeiro · ficha da despesa: Clicar na linha de uma despesa (aba Despesas) abre a ficha da despesa, no desenho da ficha do aluno: resumo do valor, situação e tipo, o bloco de informações completo e, quando for parcelada, a….
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
-  3.3.37 · 2026-12-01
-  3.3.36 · 2026-12-01
-  3.3.35 · 2026-12-01
-  3.3.34 · 2026-12-01
-  3.3.33 · 2026-12-01
+  3.3.42 · 2026-12-01
+  3.3.41 · 2026-12-01
+  3.3.40 · 2026-12-01
+  3.3.39 · 2026-12-01
+  3.3.38 · 2026-12-01
 
 Histórico completo: CHANGELOG.md no repositório.
 

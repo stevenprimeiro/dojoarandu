@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.37` · zero dependências · funciona offline
+`v3.3.42` · zero dependências · funciona offline
 
 </div>
 
@@ -25,8 +25,8 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.37 |
-| **App** | `index.html` — 699 KB, tudo embutido (CSS, JS, SVG, ícones) |
+| **Versão** | 3.3.42 |
+| **App** | `index.html` — 737 KB, tudo embutido (CSS, JS, SVG, ícones) |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
 | **Base** | Supabase · projeto `dojoarandu` · Postgres + RLS fechado |
@@ -48,10 +48,10 @@ funcionamento offline.
 | Página | Para quê |
 | :--- | :--- |
 | **Hoje** | o dia em uma tela: turmas do dia, quem confirmou, pendências, o que fazer agora |
-| **Alunos** | a base inteira — faixa, idade, turma, mensalidade, frequência, risco de evasão explicado |
+| **Alunos** | a base inteira — aluno, professor e parceiro, com faixa, idade, turma, mensalidade, frequência e risco de evasão explicado |
 | **Frequência** | a chamada em um toque (salva na hora, com Desfazer), calendário do mês com os dias de cada turma, calor em borda (liga e desliga no próprio cartão) |
 | **Treinos** | planejamento da aula por posições do banco técnico (7 famílias, 68 posições) |
-| **Financeiro** | mensalidades, despesas, inadimplência e a divisão 50/50 entre os dois professores-sócios |
+| **Financeiro** | mensalidades, despesas, inadimplência e a divisão do resultado entre os professores-sócios |
 | **Relatórios** | coortes de retenção, churn, LTV, ponto de equilíbrio, projeção e diagnóstico em texto |
 | **Ajustes** | tema, acento, textura, ordem dos cartões e **Fonte de dados** (sincronia, backup) |
 
@@ -167,6 +167,12 @@ semântica, viewport e acessibilidade do HTML.
   (o cadastro público está desligado de propósito).
 - **Repositório público, dados privados.** O código é aberto; a base com nome,
   telefone e mensalidade de aluno vive só no Supabase.
+- **Três categorias de cadastro, duas naturezas de gente.** *Aluno* (mensal ou bolsista)
+  conta nas estatísticas e pode gerar cobrança; *professor* e *parceiro* fazem parte da
+  equipe — treinam, entram na chamada, mas não geram mensalidade nem entram em número
+  de aluno. O parceiro é a equipe que treina de vez em quando: aparece em visita ocasional.
+- **Bolsista fica fora do caixa, não da frequência.** Sem mensalidade e fora dos
+  balanços, mas presente na chamada e nos relatórios de assiduidade.
 
 ---
 
@@ -174,7 +180,12 @@ semântica, viewport e acessibilidade do HTML.
 
 | Versão | O que trouxe |
 | :--- | :--- |
-| **3.3.37** | calendário com os pontos das turmas e chaveamento do mapa de calor, resumo da base em Alunos, filtros que abrem por cima e menu no canto direito no celular |
+| **3.3.42** | login por PIN de 6 dígitos com envio automático, botão de despesa parcelada e ficha da despesa com edição |
+| 3.3.41 | "Lançar despesa" no cabeçalho do Financeiro, histórico financeiro do aluno com recebimento na hora e ícone de instalação igual à logo do splash |
+| 3.3.40 | calendário de frequência: pontos das turmas empilhados e translúcidos no futuro, hachura no fim de semana futuro, semana sem estouro e mapa de calor desligado sem quebrar os meses anteriores |
+| 3.3.39 | categoria de cadastro (aluno, professor, parceiro) com etiqueta no lugar da turma, plano mensal × bolsista e parceiro na visita ocasional |
+| 3.3.38 | busca de alunos sem acento, métricas e cartões de distribuição na página Alunos, alerta do Financeiro suave no menu |
+| 3.3.37 | calendário com os pontos das turmas e chaveamento do mapa de calor, resumo da base em Alunos, filtros que abrem por cima e menu no canto direito no celular |
 | 3.3.36 | README como descrição do projeto, sem instruções de operação |
 | 3.3.35 | indicador de conexão sem halo e tema movido para o menu de páginas no celular |
 | 3.3.34 | ordenação de Alunos e da chamada por graduação, calendário com "?" nos dias futuros, faixa sem contorno, menu 30% mais estreito e README em .md + .txt no pacote |
