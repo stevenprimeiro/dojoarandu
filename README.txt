@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.46
+versão 3.3.47
 
 ================================================================
 O QUE É
@@ -16,7 +16,7 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         769.9 KB
+  index.html                         775.2 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.1 KB
   assets/icon-192.png                  4.6 KB
@@ -63,24 +63,26 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.46)
+NESTA VERSÃO (3.3.47)
 ================================================================
 
-- Último treino · variação de presença: O cartão Último treino ganhou o subcartão Vs.
-- Financeiro · água no slider: Em Lançar despesa → Água 20L, a quantidade de garrafões virou um slider de 0 a 20, pensado para o dedo: a trilha se pinta até o ponto escolhido, o número gigante fica ao lado e a escala 0 · 5 · 10….
-- Menu · só o nome: A tela Quem está usando mostra apenas o nome de quem está logado; papel, faixa e grau saíram do cartão.
-- App instalado · nome e tela cheia: O nome do app instalado agora é Dojo Arandu (era "Arandu v3.3.x") no ícone, no manifest e no apple-mobile-web-app-title.
-- Splash · preto e animado: O splash deixou de ter moldura branca (fundo preto de ponta a ponta, inclusive atrás da marca) e ganhou entrada animada: o torii surge crescendo, de baixo para cima, com leve desfoque e um halo do….
+- Mensalidades · a tabela na ordem do caixa: A tabela de Mensalidades passou a ler da esquerda para a direita na ordem em que o dinheiro acontece: Aluno · Status · Vence · Confirmar · Pagamento · Valor.
+- Status que fala a verdade: A etiqueta sem cobrança virou ativo — é o aluno em dia, com a mensalidade do mês já emitida e ainda em aberto.
+- Mensalidade do mês novo já nasce aberta: Ao abrir o app, todo aluno em dia, que não é da equipe e não é bolsista, ganha a cobrança do mês corrente se ainda não tiver uma — vencimento no dia que ele escolheu no cadastro (1 a 28, padrão 10).
+- Histórico financeiro · o mês por extenso: No histórico de cada aluno, a coluna do mês mostra o mês por extenso e, embaixo, o dia do vencimento: Dezembro · vence dia 10 de dezembro.
+- Último treino · segue o relógio: O cartão Último treino agora respeita a hora: quando o treino de hoje já terminou e as turmas do dia estão confirmadas, é o de hoje que aparece — com o subtítulo hoje, 02/12.
+- Último treino · a mesma cara do card Adulto: No tatame e Vs. treino anterior ficaram com a estética do cartão Adulto: fundo sólido, borda definida, número grande em 24px e o ponto vermelho do Adulto.
+- Tela cheia · sem mensagens do sistema: Os avisos do navegador sobre a tela cheia saíram do caminho: nada de faixa de "instale o app", nada de convite para sair da tela cheia.
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.47 · 2026-12-03
   3.3.46 · 2026-12-02
   3.3.45 · 2026-12-02
   3.3.44 · 2026-12-02
   3.3.43 · 2026-12-02
-  3.3.42 · 2026-12-01
 
 Histórico completo: CHANGELOG.md no repositório.
 

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.46" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.47" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.46 · Sistema do Dojo</title>
+<title>Arandu v3.3.47 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
@@ -3612,16 +3612,18 @@ html[data-theme="light"] .porta-box{
 .ultimo-turma--adulto .ut-top i{ background: var(--adulto); }
 .ultimo-turma--kids .ut-top i{ background: var(--kids); }
 .ultimo-turma--geral .ut-top i{ background: var(--accent); }
-/* "No tatame" é o resumo do dia: fica menor, sem competir com as turmas */
-.ultimo-turma--geral{ background: transparent; border-style: dashed; }
-.ultimo-turma--geral .ut-num{ font-size: 17px; color: var(--ink-2); }
-/* variação de presença: a porcentagem é a informação principal, a diferença vem no pé */
-.ultimo-turma--variacao{ border-color: var(--line); }
-.ultimo-turma--variacao .ut-top i{ background: var(--ink-3); }
+/* "No tatame" e "Vs. treino anterior" usam a MESMA estética do cartão Adulto:
+   mesmo fundo, mesma borda, mesmo tamanho de número — só o ponto muda de cor. */
+.ultimo-turma--geral{ background: var(--surface-2); border-style: solid; }
+.ultimo-turma--geral .ut-num{ font-size: 24px; color: var(--ink); }
+.ultimo-turma--geral.ultimo-turma--adulto .ut-top i{ background: var(--adulto); }
+/* variação de presença: mesma estética do cartão Adulto; a porcentagem é a
+   informação principal e a diferença vem no pé */
+.ultimo-turma--variacao{ border-color: var(--line-soft); background: var(--surface-2); }
+.ultimo-turma--variacao .ut-top{ color: var(--ink-3); }
+.ultimo-turma--variacao .ut-top i{ background: var(--adulto); }
 .ultimo-turma--variacao.is-up .ut-num{ color: var(--pos); }
 .ultimo-turma--variacao.is-down .ut-num{ color: var(--neg); }
-.ultimo-turma--variacao.is-up .ut-top i{ background: var(--pos); }
-.ultimo-turma--variacao.is-down .ut-top i{ background: var(--neg); }
 .ultimo-turma--variacao.is-flat .ut-num{ color: var(--ink-2); }
 .ut-num{
   font-family: var(--font-display); font-size: 24px; line-height: 1.1;
@@ -3726,11 +3728,31 @@ html[data-theme="light"] .porta-box{
 }
 .agua-form .form-grid{ padding: 0; }
 
+/* ---------- Mensalidades: coluna Aluno fixa ao rolar para o lado ----------
+   A tabela rola na horizontal no celular; o nome do aluno fica preso à
+   esquerda (com o fundo da linha) para o professor nunca perder de vista de
+   quem é a cobrança. */
+.table-wrap--fixa{ position: relative; -webkit-overflow-scrolling: touch; }
+.table--mensal{ border-collapse: separate; border-spacing: 0; }
+.table--mensal th.th-aluno,
+.table--mensal tbody td:first-child{
+  position: sticky; left: 0; z-index: 2;
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--line-soft), 8px 0 14px -12px rgba(0, 0, 0, .8);
+}
+.table--mensal thead th.th-aluno{ z-index: 3; }
+.table--mensal tbody tr:hover td:first-child{ background: color-mix(in srgb, var(--surface) 88%, var(--ink) 12%); }
+.table--mensal td:first-child{ min-width: 168px; }
+/* no desktop a tabela cabe: a coluna fixa não atrapalha */
+@media (min-width: 901px){
+  .table--mensal td:first-child{ min-width: 210px; }
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.46 "" · build 2026-12-02 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.47 "" · build 2026-12-03 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4947,7 +4969,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.46', build: 'no' };
+const APP = { version: '3.3.47', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -4977,8 +4999,12 @@ const todayISO = () => {
   const d = new Date();
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
-const TODAY = new Date(`${todayISO()}T12:00:00`);
 const TODAY_ISO = todayISO();
+/* o "agora" do app: meia-noite pertence ao dia novo, mas o relógio da sessão
+   é consultado na hora (o treino de hoje que já acabou precisa contar) */
+const AGORA = new Date();
+const TODAY = new Date(`${TODAY_ISO}T12:00:00`);
+TODAY.setHours(AGORA.getHours(), AGORA.getMinutes(), AGORA.getSeconds(), 0);
 const CUR_MONTH = TODAY_ISO.slice(0, 7);
 
 const parseISO = s => new Date(`${s}T12:00:00`);
@@ -6847,8 +6873,23 @@ function viewHoje() {
 
   /* ---------- o último treino de verdade (cartão do lugar dos KPIs) ----------
      Sempre o dia confirmado mais recente antes de hoje, com o total por turma. */
+  /* O último treino é o mais recente que JÁ ACABOU — o de hoje entra assim que
+     a chamada de hoje está confirmada e o horário de término passou. Antes ele
+     só olhava dias anteriores, então um treino de hoje à noite continuava
+     aparecendo como "ontem". */
+  const agoraMin = TODAY.getHours() * 60 + TODAY.getMinutes();
+  const treinoDeHojeEncerrado = (() => {
+    const gruposHoje = Object.keys(GROUPS).filter(g => GROUPS[g].days.includes(wd));
+    if (!gruposHoje.length) return false;
+    const terminou = Math.max(...gruposHoje.map(g => {
+      const [h, mi] = GROUPS[g].end.split(':').map(Number);
+      return h * 60 + mi;
+    }));
+    const confirmadoHoje = gruposHoje.some(g => Boolean((db.sessionLog || {})[`${TODAY_ISO}|${g}`])) || isDone(TODAY_ISO);
+    return confirmadoHoje && agoraMin >= terminou;
+  })();
   const treinoAnterior = (() => {
-    const dias = Stats.attendanceDays().filter(d => d < TODAY_ISO).sort();
+    const dias = Stats.attendanceDays().filter(d => d < TODAY_ISO || (d === TODAY_ISO && treinoDeHojeEncerrado)).sort();
     const iso = dias[dias.length - 1];
     if (!iso) return null;
     /* penúltimo treino: serve só para a variação de presença do cartão */
@@ -6926,7 +6967,7 @@ function viewHoje() {
       <div class="ch-txt">
         <h2 class="t-h3">Último treino</h2>
         <div class="sub">${treinoAnterior
-          ? `${esc(WEEKDAYS_LONG[parseISO(treinoAnterior.iso).getDay()])}, ${dateBRfull(treinoAnterior.iso)} · ${treinoAnterior.presentes} presenças${treinoAnterior.visitas ? ` · ${treinoAnterior.visitas} visita${treinoAnterior.visitas > 1 ? 's' : ''}` : ''}`
+          ? `${treinoAnterior.iso === TODAY_ISO ? 'hoje' : esc(WEEKDAYS_LONG[parseISO(treinoAnterior.iso).getDay()])}, ${dateBRfull(treinoAnterior.iso)} · ${treinoAnterior.presentes} presenças${treinoAnterior.visitas ? ` · ${treinoAnterior.visitas} visita${treinoAnterior.visitas > 1 ? 's' : ''}` : ''}`
           : 'Ainda não há treino registrado antes de hoje'}</div>
       </div>
       ${treinoAnterior ? `<div class="tail"><button class="link" type="button" data-act="open-chamada-day" data-date="${treinoAnterior.iso}">Ver chamada ${icon('arrowRight', 12)}</button></div>` : ''}
@@ -6937,6 +6978,11 @@ function viewHoje() {
         <b class="ut-num">${t.n}<small>/${t.total}</small></b>
         <span class="ut-foot">${t.confirmado ? `${pct(t.total ? t.n / t.total : 0)} da turma` : 'não treinou'}</span>
       </div>`).join('')}
+      <div class="ultimo-turma ultimo-turma--geral ultimo-turma--adulto">
+        <span class="ut-top"><i></i>No tatame</span>
+        <b class="ut-num">${pct(treinoAnterior.taxa)}</b>
+        <span class="ut-foot">${treinoAnterior.presentes} de ${treinoAnterior.ativosTotal} ativos</span>
+      </div>
       ${treinoAnterior.variacao ? (() => {
         const v = treinoAnterior.variacao;
         const subiu = v.dif > 0;
@@ -6948,11 +6994,6 @@ function viewHoje() {
           <span class="ut-foot">${parado ? 'mesmo número de alunos' : `${Math.abs(v.dif)} aluno${Math.abs(v.dif) === 1 ? '' : 's'} ${subiu ? 'a mais' : 'a menos'}`} · antes ${v.base}</span>
         </div>`;
       })() : ''}
-      <div class="ultimo-turma ultimo-turma--geral">
-        <span class="ut-top"><i></i>No tatame</span>
-        <b class="ut-num">${pct(treinoAnterior.taxa)}</b>
-        <span class="ut-foot">${treinoAnterior.presentes} de ${treinoAnterior.ativosTotal} ativos</span>
-      </div>
     </div>` : `<div class="empty" style="padding:20px"><b>Sem treino anterior</b><small>A chamada mais recente ainda não foi registrada.</small></div>`}
   </section>`;
 
@@ -8196,29 +8237,40 @@ function viewFinanceiro() {
     const p = pagamentosDoMes[s.id];
     if (!p) {
       /* sem cobrança no mês: bolsista aparece isento, aluno comum pode gerar */
-      return { id: s.id, vence: s.bolsa ? '9999-99-99' : `${m}-${String(s.dueDay || 10).padStart(2, '0')}`,
+      const venceSem = `${m}-${String(s.dueDay || 10).padStart(2, '0')}`;
+      return { id: s.id, vence: s.bolsa ? '9999-99-99' : venceSem,
         nome: normalizaBusca(Stats.displayName(s)), valor: s.bolsa ? 0 : Number(s.fee) || 0, pago: s.bolsa,
         html: `<tr data-act="open-payment" data-id="${s.id}" style="cursor:pointer" title="Abrir o histórico financeiro">
         ${alunoDaLinha(s)}
-        <td class="num">${s.bolsa ? '<span class="badge">isento</span>' : `<span class="t-small dim">${money(s.fee)}</span>`}</td>
-        <td class="num t-small dim">${s.bolsa ? '—' : dateBR(`${m}-${String(s.dueDay || 10).padStart(2, '0')}`)}</td>
-        <td>${s.bolsa ? '<span class="badge badge--info">bolsista</span>' : '<span class="badge">sem cobrança</span>'}</td>
+        <td>${s.bolsa ? '<span class="badge badge--info">bolsista</span>' : '<span class="badge badge--pos">ativo</span>'}</td>
+        <td class="num t-small dim">${s.bolsa ? '—' : dateBR(venceSem)}</td>
+        <td class="num">${s.bolsa ? '<span class="t-xs dim">—</span>' : `<button class="btn btn--sm btn--accent" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${m}">${icon('check', 11)} Receber</button>`}</td>
         <td class="num t-xs dim">—</td>
-        <td class="num">${s.bolsa ? '' : `<button class="btn btn--sm" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${m}">Gerar</button>`}</td>
+        <td class="num">${s.bolsa ? '<span class="t-xs dim">—</span>' : `<span class="t-small dim">${money(s.fee)}</span>`}</td>
       </tr>` };
     }
     const late = p.status === 'Pendente' && p.dueDate < TODAY_ISO;
     const atraso = late ? daysBetween(p.dueDate, TODAY_ISO) : 0;
+    /* "a vencer" só aparece quando faltam 2 dias ou menos para o vencimento */
+    const faltam = daysBetween(TODAY_ISO, p.dueDate);   /* hoje -> vencimento */
+    const statusHTML = p.status === 'Pago' ? `<span class="badge badge--pos">${icon('check', 10)} pago</span>`
+        : p.status === 'Isento' ? '<span class="badge">—</span>'
+        : late ? `<span class="badge badge--neg">${atraso}d em atraso</span>`
+        : faltam <= 2 ? `<span class="badge badge--warn">a vencer</span>`
+        : '<span class="badge badge--pos">ativo</span>';
     return { id: s.id, vence: p.dueDate || `${m}-${String(s.dueDay || 10).padStart(2, '0')}`,
       nome: normalizaBusca(Stats.displayName(s)), valor: Number(p.amount) || 0, pago: p.status === 'Pago',
       html: `<tr data-act="open-payment" data-id="${s.id}" style="cursor:pointer" title="Abrir o histórico financeiro">
       ${alunoDaLinha(s)}
-      <td class="num">${p.status === 'Isento' ? '<span class="badge">isento</span>' : money(p.amount)}</td>
+      <td>${statusHTML}</td>
       <td class="num t-small dim">${dateBR(p.dueDate)}</td>
-      <td>${p.status === 'Pago' ? `<span class="badge badge--pos">${icon('check', 10)} pago</span>` : p.status === 'Isento' ? '<span class="badge">—</span>' : late ? `<span class="badge badge--neg">${atraso}d em atraso</span>` : '<span class="badge badge--warn">a vencer</span>'}</td>
+      <td class="num">${p.status === 'Pago' ? `<span class="badge badge--pos">${icon('check', 10)} confirmado</span>`
+        : p.status === 'Pendente' ? `<button class="btn btn--sm btn--accent" type="button" data-act="pay" data-id="${p.id}">${icon('check', 11)} Receber</button>`
+        : '<span class="t-xs dim">—</span>'}</td>
       <td class="num t-xs dim">${p.paidAt ? dateBR(p.paidAt) + (p.method ? ' · ' + esc(p.method) : '') : '—'}</td>
-      <td class="num">${p.status === 'Pago' ? `<button class="icon-btn" type="button" data-act="unpay" data-id="${p.id}" aria-label="Desfazer pagamento" title="Desfazer">${icon('refresh', 15)}</button>`
-        : p.status === 'Pendente' ? `<button class="btn btn--sm btn--accent" type="button" data-act="pay" data-id="${p.id}">Receber</button>` : ''}</td>
+      <td class="num">${p.status === 'Pago'
+        ? `<span class="row" style="gap:6px;justify-content:flex-end;align-items:center"><span class="t-small">${money(p.amount)}</span><button class="icon-btn" type="button" data-act="unpay" data-id="${p.id}" aria-label="Desfazer pagamento" title="Desfazer">${icon('refresh', 15)}</button></span>`
+        : p.status === 'Isento' ? '<span class="badge">isento</span>' : `<span class="t-small">${money(p.amount)}</span>`}</td>
     </tr>` };
   });
 
@@ -8234,10 +8286,10 @@ function viewFinanceiro() {
   linhasMes.sort((a, b) => (ordemMes.dir === 'desc' ? -1 : 1) * cmpMes(a, b));
   const payRows = linhasMes.map(l => l.html).join('');
   /* cabeçalho clicável: alterna crescente/decrescente na mesma coluna */
-  const thOrd = (key, rotulo, num = false) => {
+  const thOrd = (key, rotulo, num = false, extra = '') => {
     const ativo = ordemMes.key === key;
     const seta = ativo ? (ordemMes.dir === 'asc' ? '\u2191' : '\u2193') : '\u2195';
-    return `<th class="th-sort ${ativo ? 'is-sorted' : ''} ${num ? 'num' : ''}" role="button" tabindex="0"
+    return `<th class="th-sort ${ativo ? 'is-sorted' : ''} ${num ? 'num' : ''} ${extra}" role="button" tabindex="0"
       aria-sort="${ativo ? (ordemMes.dir === 'asc' ? 'ascending' : 'descending') : 'none'}"
       title="Clique para ordenar" data-act="pay-sort" data-val="${key}">
       <span class="th-label">${rotulo}</span><span class="th-arrow" aria-hidden="true">${seta}</span></th>`;
@@ -8401,9 +8453,9 @@ function viewFinanceiro() {
           <div class="ch-txt"><h2 class="t-h3">Mensalidades de ${monthBR(m)}</h2><div class="sub">${ativosDoMes.length} alunos ativos · ${money(billed)} previstos</div></div>
           <div class="tail"><button class="btn btn--sm" type="button" data-act="new-payment">${icon('plus', 13)} Registrar</button></div>
         </div>
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr>${thOrd('aluno', 'Aluno')}${thOrd('valor', 'Valor', true)}${thOrd('vence', 'Vence', true)}${thOrd('status', 'Status')}<th class="num">Pago em</th><th></th></tr></thead>
+        <div class="table-wrap table-wrap--fixa">
+          <table class="table table--mensal">
+            <thead><tr>${thOrd('aluno', 'Aluno', false, 'th-aluno')}${thOrd('status', 'Status')}${thOrd('vence', 'Vence', true)}<th class="num">Confirmar</th><th class="num">Pagamento</th>${thOrd('valor', 'Valor', true)}</tr></thead>
             <tbody>${payRows || '<tr><td colspan="6"><div class="empty" style="padding:26px"><b>Nenhuma cobrança neste mês</b></div></td></tr>'}</tbody>
           </table>
         </div>
@@ -9195,6 +9247,27 @@ function sincronizar() {
   gravarFila([...atual, ...fila]);
   atualizarSeloFila();
   processarFila();
+}
+
+/* ---------- mensalidade do mês já nasce gerada ----------
+   Ao virar o mês, cada aluno ativo e cobrável ganha a cobrança em aberto com o
+   vencimento que ele escolheu — o professor só confirma o pagamento. Roda no
+   boot e é chamada de novo sempre que a base muda de mês na tela. */
+function gerarMensalidadesDoMes(mes = CUR_MONTH) {
+  if (!Array.isArray(db?.payments)) return 0;
+  let criadas = 0;
+  db.students.forEach(s => {
+    if (s.status === 'Inativo') return;
+    if (ehEquipe(s) || s.bolsa) return;                    /* equipe e bolsista não têm cobrança */
+    if (db.payments.some(p => p.studentId === s.id && p.month === mes)) return;
+    db.payments.push({
+      id: uid('p'), studentId: s.id, month: mes,
+      dueDate: `${mes}-${String(s.dueDay || 10).padStart(2, '0')}`,
+      amount: Number(s.fee) || 0, status: 'Pendente', paidAt: '', method: ''
+    });
+    criadas++;
+  });
+  return criadas;
 }
 
 let avisoCotaDado = false;
@@ -10554,6 +10627,21 @@ function whatsApp(id, kind = 'geral') {
 /* ---------- histórico financeiro do aluno (mesmo desenho da ficha) ----------
    Aberto pelo nome na aba Mensalidades: mostra tudo que já foi cobrado, o que
    está em aberto e permite receber na hora — uma mensalidade ou todas. */
+/* "novembro" por extenso e o vencimento como o aluno escolheu:
+   "vence dia 10 de dezembro" (o dia vem da própria cobrança) */
+const MESES_EXTENSO = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+  'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+function mesPorExtenso(mes) {
+  const i = Number(String(mes).slice(5, 7)) - 1;
+  const nome = MESES_EXTENSO[i] || mes;
+  return nome.charAt(0).toUpperCase() + nome.slice(1);
+}
+function vencimentoPorExtenso(iso) {
+  if (!iso) return 'sem vencimento';
+  const [a, m, d] = String(iso).split('-');
+  return `vence dia ${Number(d)} de ${MESES_EXTENSO[Number(m) - 1] || ''}`;
+}
+
 function openPaymentHistory(id) {
   const s = Stats.studentById(id);
   if (!s) return;
@@ -10599,9 +10687,9 @@ function openPaymentHistory(id) {
       </div>
       ${pays.length ? `<div class="table-wrap">
         <table class="table table--hist" style="font-size:12.5px">
-          <thead><tr><th>Mês</th><th class="num">Valor</th><th>Status</th><th class="num">Vence</th><th class="num"></th></tr></thead>
+          <thead><tr><th>Mês</th><th class="num">Valor</th><th>Status</th><th class="num">Vencimento</th><th class="num"></th></tr></thead>
           <tbody>${pays.map(p => `<tr>
-            <td><b style="font-size:12.5px">${monthShortBR(p.month)}</b><small class="hist-vence">vence ${dateBR(p.dueDate)}</small></td>
+            <td><b style="font-size:12.5px">${mesPorExtenso(p.month)}</b><small class="hist-vence">${vencimentoPorExtenso(p.dueDate)}</small></td>
             <td class="num">${p.status === 'Isento' ? '<span class="badge">isento</span>' : money(p.amount)}</td>
             <td>
               ${p.status === 'Pago' ? '<span class="badge badge--pos">pago</span>'
@@ -10937,11 +11025,24 @@ const AranduTela = {
       window.matchMedia('(pointer: coarse)').matches || innerWidth < 900;
     if (!noCelular) return;
     const raiz = document.documentElement;
+    /* navigationUI: 'hide' tira as barras sem o navegador exibir o aviso
+       "pressione Esc para sair da tela cheia" */
     const pedido = raiz.requestFullscreen?.({ navigationUI: 'hide' });
     if (!pedido || !pedido.then) return;
     pedido.then(() => { AranduTela.ligado = true; }).catch(() => {});
   },
+  /* avisos do sistema/navegador sobre a tela cheia não interessam ao professor:
+     nada de toast, banner mobile de "instale o app", nem saída automática. */
+  silenciar() {
+    if (window.__aranduSilencio) return;
+    window.__aranduSilencio = true;
+    window.addEventListener('beforeinstallprompt', ev => {
+      ev.preventDefault();
+      window.__instalarAdiado = ev;
+    });
+  },
   armar() {
+    AranduTela.silenciar();
     /* 1) no boot, sem esperar toque (funciona quando o navegador permite) */
     AranduTela.tentar();
     /* 2) primeiro toque em qualquer lugar: é o gatilho que todo celular aceita */
@@ -10982,6 +11083,9 @@ function bootApp() {
 
   const sessaoSalva = AranduStore.ler('arandu.usuario');
   if (sessaoSalva && typeof USUARIOS !== 'undefined' && USUARIOS.some(u => u.id === sessaoSalva)) UI.usuario = sessaoSalva;
+
+  /* a mensalidade do mês corrente já existe antes de qualquer tela */
+  try { if (gerarMensalidadesDoMes() > 0) saveDB(); } catch (_) {}
 
   const splash = document.getElementById('splash');
   if (splash) { splash.classList.add('is-done'); setTimeout(() => splash.remove(), 320); }
