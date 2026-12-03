@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.47" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.50" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.47 · Sistema do Dojo</title>
+<title>Arandu v3.3.50 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
@@ -3748,11 +3748,82 @@ html[data-theme="light"] .porta-box{
   .table--mensal td:first-child{ min-width: 210px; }
 }
 
+/* ---------- histórico financeiro: dois meses, um lançamento por mês ---------- */
+.table--hist .hist-agora{
+  display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 99px;
+  font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-3); background: var(--surface-2); border: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+.table--hist .hist-linha--atual td{ background: color-mix(in oklab, var(--surface-2) 55%, transparent); }
+.table--hist .hist-linha--vazia td{ color: var(--ink-3); }
+.hist-nota{
+  margin: 10px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-3);
+}
+/* a tabela do histórico cabe inteira na largura do celular: nada de cortar
+   o botão da última coluna */
+.table--hist{ table-layout: fixed; width: 100%; }
+.table--hist th:nth-child(1), .table--hist td:nth-child(1){ width: 38%; }
+.table--hist th:nth-child(2), .table--hist td:nth-child(2){ width: 20%; }
+.table--hist th:nth-child(3), .table--hist td:nth-child(3){ width: 26%; }
+.table--hist th:nth-child(4), .table--hist td:nth-child(4){ width: 16%; }
+.table--hist th:nth-child(5), .table--hist td:nth-child(5){ width: 64px; }
+.table--hist td{ overflow-wrap: anywhere; }
+.table--hist .hist-when{ white-space: normal; }
+@media(max-width: 620px){
+  .table--hist .hist-agora{ display: none; }
+  .hist-nota{ font-size: 11px; }
+  .table--hist th:nth-child(1), .table--hist td:nth-child(1){ width: 34%; min-width: 0; }
+  .table--hist th:nth-child(2), .table--hist td:nth-child(2){ width: 18%; }
+  .table--hist th:nth-child(3), .table--hist td:nth-child(3){ width: 26%; }
+  .table--hist th:nth-child(5), .table--hist td:nth-child(5){ width: 56px; }
+  .table--hist .badge{ font-size: 10px; padding: 2px 6px; }
+  .table--hist .btn--sm span.btn--rotulo{ display: none; }
+}
+
+/* ---------- pagamento adiantado ---------- */
+/* etiqueta que acompanha o selo "pago" quando o dinheiro entrou antes do vencimento */
+.tag-adiantada{
+  display: inline-flex; align-items: center; gap: 3px; margin-left: 5px; padding: 1px 6px;
+  border-radius: 99px; font-size: 9.5px; font-weight: 800; letter-spacing: .04em;
+  text-transform: uppercase; white-space: nowrap; vertical-align: middle;
+  color: var(--pos); background: color-mix(in oklab, var(--pos) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--pos) 34%, transparent);
+}
+.tag-adiantada svg{ flex: none; }
+/* a conta por extenso embaixo do status, no histórico do aluno */
+.table--hist .hist-adiantada{
+  display: block; margin-top: 3px; font-size: 10px; line-height: 1.3;
+  color: var(--pos); font-variant-numeric: tabular-nums;
+}
+/* valor por linha, na tabela de mensalidades: o professor digita o que recebeu */
+.valor-campo{
+  display: inline-flex; align-items: center; gap: 3px; padding: 3px 6px;
+  border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line-soft);
+  font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums;
+  width: 92px; box-sizing: border-box;
+}
+.valor-campo:focus-within{
+  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+.valor-campo input{
+  flex: 1 1 auto; width: 100%; min-width: 46px; border: 0; background: transparent; padding: 0;
+  font: inherit; font-size: 12px; color: var(--ink); text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.valor-campo input:focus{ outline: none; }
+@media(max-width: 620px){
+  .valor-campo{ width: 78px; padding: 2px 5px; font-size: 11.5px; }
+  .valor-campo input{ font-size: 11.5px; }
+  .tag-adiantada{ font-size: 8.5px; padding: 1px 4px; }
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.47 "" · build 2026-12-03 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.50 "" · build 2026-12-03 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4779,6 +4850,7 @@ async function abrirPainelLogado() {
   if (MODO_TESTE) {
     db = (typeof SEED_DB !== 'undefined' && SEED_DB) ? JSON.parse(JSON.stringify(SEED_DB)) : buildDemoDB();
     Stats.setDB(db);
+    try { if (typeof gerarMensalidadesDoMes === 'function' && gerarMensalidadesDoMes() > 0) saveDB(); } catch (_) {}
     montarShell();
     window.__aranduBootOk = true;
     const splash = document.getElementById('splash');
@@ -4800,6 +4872,8 @@ async function abrirPainelLogado() {
     db = base;
     Stats.setDB(db);
     espelhoNuvem = retratoSync();   /* tudo o que veio do servidor já está sincronizado */
+    /* mês virou: o aluno em dia ganha a cobrança do mês novo antes da primeira tela */
+    try { if (typeof gerarMensalidadesDoMes === 'function' && gerarMensalidadesDoMes() > 0) saveDB(); } catch (_) {}
     AranduStore.gravar('arandu.db', JSON.stringify(db));
     montarShell();
     window.__aranduBootOk = true;
@@ -4969,7 +5043,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.47', build: 'no' };
+const APP = { version: '3.3.50', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -8244,16 +8318,20 @@ function viewFinanceiro() {
         ${alunoDaLinha(s)}
         <td>${s.bolsa ? '<span class="badge badge--info">bolsista</span>' : '<span class="badge badge--pos">ativo</span>'}</td>
         <td class="num t-small dim">${s.bolsa ? '—' : dateBR(venceSem)}</td>
-        <td class="num">${s.bolsa ? '<span class="t-xs dim">—</span>' : `<button class="btn btn--sm btn--accent" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${m}">${icon('check', 11)} Receber</button>`}</td>
+        <td class="num">${s.bolsa ? '<span class="t-xs dim">—</span>' : `<button class="btn btn--sm btn--accent" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${m}" title="Gerar e receber a mensalidade de ${monthBR(m)}">${icon('check', 11)}<span class="btn--rotulo"> Receber</span></button>`}</td>
         <td class="num t-xs dim">—</td>
-        <td class="num">${s.bolsa ? '<span class="t-xs dim">—</span>' : `<span class="t-small dim">${money(s.fee)}</span>`}</td>
+        <td class="num">${s.bolsa ? '<span class="t-xs dim">—</span>' : `<label class="valor-campo" title="Valor que o aluno está pagando">
+          <span>R$</span>
+          <input type="text" inputmode="decimal" data-campo="valor" value="${Number(s.fee || 0).toFixed(2).replace('.', ',')}" aria-label="Valor da mensalidade de ${esc(Stats.displayName(s))}">
+        </label>`}</td>
       </tr>` };
     }
     const late = p.status === 'Pendente' && p.dueDate < TODAY_ISO;
     const atraso = late ? daysBetween(p.dueDate, TODAY_ISO) : 0;
     /* "a vencer" só aparece quando faltam 2 dias ou menos para o vencimento */
     const faltam = daysBetween(TODAY_ISO, p.dueDate);   /* hoje -> vencimento */
-    const statusHTML = p.status === 'Pago' ? `<span class="badge badge--pos">${icon('check', 10)} pago</span>`
+    const adiantada = diasAdiantado(p);
+    const statusHTML = p.status === 'Pago' ? `<span class="badge badge--pos">${icon('check', 10)} pago</span>${etiquetaAdiantada(p)}`
         : p.status === 'Isento' ? '<span class="badge">—</span>'
         : late ? `<span class="badge badge--neg">${atraso}d em atraso</span>`
         : faltam <= 2 ? `<span class="badge badge--warn">a vencer</span>`
@@ -8264,13 +8342,17 @@ function viewFinanceiro() {
       ${alunoDaLinha(s)}
       <td>${statusHTML}</td>
       <td class="num t-small dim">${dateBR(p.dueDate)}</td>
-      <td class="num">${p.status === 'Pago' ? `<span class="badge badge--pos">${icon('check', 10)} confirmado</span>`
+      <td class="num">${p.status === 'Pago' ? `<span class="badge badge--pos">${icon('check', 10)} ${adiantada ? 'recebido adiantado' : 'confirmado'}</span>`
         : p.status === 'Pendente' ? `<button class="btn btn--sm btn--accent" type="button" data-act="pay" data-id="${p.id}">${icon('check', 11)} Receber</button>`
         : '<span class="t-xs dim">—</span>'}</td>
       <td class="num t-xs dim">${p.paidAt ? dateBR(p.paidAt) + (p.method ? ' · ' + esc(p.method) : '') : '—'}</td>
       <td class="num">${p.status === 'Pago'
         ? `<span class="row" style="gap:6px;justify-content:flex-end;align-items:center"><span class="t-small">${money(p.amount)}</span><button class="icon-btn" type="button" data-act="unpay" data-id="${p.id}" aria-label="Desfazer pagamento" title="Desfazer">${icon('refresh', 15)}</button></span>`
-        : p.status === 'Isento' ? '<span class="badge">isento</span>' : `<span class="t-small">${money(p.amount)}</span>`}</td>
+        : p.status === 'Isento' ? '<span class="badge">isento</span>'
+        : `<label class="valor-campo" title="Valor que o aluno está pagando">
+          <span>R$</span>
+          <input type="text" inputmode="decimal" data-campo="valor" value="${Number(p.amount || 0).toFixed(2).replace('.', ',')}" aria-label="Valor a receber de ${esc(Stats.displayName(s))}">
+        </label>`}</td>
     </tr>` };
   });
 
@@ -9253,6 +9335,8 @@ function sincronizar() {
    Ao virar o mês, cada aluno ativo e cobrável ganha a cobrança em aberto com o
    vencimento que ele escolheu — o professor só confirma o pagamento. Roda no
    boot e é chamada de novo sempre que a base muda de mês na tela. */
+/* Cobrança do mês: uma por aluno por mês. Serve para o mês corrente (na
+   abertura do app) e para o mês passado, quando o professor gera na mão. */
 function gerarMensalidadesDoMes(mes = CUR_MONTH) {
   if (!Array.isArray(db?.payments)) return 0;
   let criadas = 0;
@@ -9723,15 +9807,27 @@ const ACTIONS = {
     const s = Stats.studentById(el.dataset.id);
     const mes = el.dataset.mes || CUR_MONTH;
     if (!s) return;
-    const existe = db.payments.some(p => p.studentId === s.id && p.month === mes);
-    if (existe) { openPaymentHistory(s.id); return; }
-    db.payments.push({
+    const digitado = el.closest('tr')?.querySelector('[data-campo="valor"]');
+    const amount = digitado ? lerValor(digitado.value, Number(s.fee) || 0) : Number(s.fee) || 0;
+    const existe = db.payments.find(p => p.studentId === s.id && p.month === mes);
+    if (existe) {
+      /* já existe cobrança do mês: o botão recebe essa cobrança pelo valor digitado */
+      el.dataset.id = existe.id;
+      ACTIONS['pay'](el);
+      return;
+    }
+    const nova = {
       id: uid('p'), studentId: s.id, month: mes,
       dueDate: `${mes}-${String(s.dueDay || 10).padStart(2, '0')}`,
-      amount: Number(s.fee) || 0, status: 'Pendente', paidAt: '', method: ''
-    });
+      amount, status: 'Pendente', paidAt: '', method: ''
+    };
+    db.payments.push(nova);
+    /* recebeu agora (o botão é "Receber"): nasce paga e o adiantamento é medido ali */
+    nova.status = 'Pago'; nova.paidAt = TODAY_ISO; nova.method = 'Pix';
     saveDB(); renderPage();
-    toast(`Mensalidade de ${Stats.displayName(s)} em ${monthBR(mes)} gerada.`);
+    const dias = diasAdiantado(nova);
+    toast(`${money(amount)} recebido de ${Stats.displayName(s)} (${monthBR(mes)}).${dias ? ` Mensalidade ADIANTADA: vencia ${dateBR(nova.dueDate)}, ${dias} dia${dias === 1 ? '' : 's'} antes.` : ''}`,
+      { icon: 'check', action: 'Desfazer', onAction: () => { db.payments = db.payments.filter(x => x.id !== nova.id); saveDB(); renderPage(); } });
   },
   /* dentro do histórico financeiro a tela se redesenha sozinha: o professor vê
      o status mudar sem sair da lista */
@@ -9740,7 +9836,10 @@ const ACTIONS = {
     if (!p) return;
     p.status = 'Pago'; p.paidAt = TODAY_ISO; p.method = p.method || 'Pix';
     saveDB(); renderPage(); openPaymentHistory(p.studentId);
-    toast(`${money(p.amount)} recebido de ${Stats.displayName(Stats.studentById(p.studentId))}.`, { action: 'Desfazer', onAction: () => { p.status = 'Pendente'; p.paidAt = ''; p.method = ''; saveDB(); renderPage(); } });
+    const quem = Stats.displayName(Stats.studentById(p.studentId));
+    const dias = diasAdiantado(p);
+    toast(`${money(p.amount)} recebido de ${quem}.${dias ? ` Mensalidade ADIANTADA: vencia ${dateBR(p.dueDate)}, ${dias} dia${dias === 1 ? '' : 's'} antes.` : ''}`,
+      { icon: 'check', action: 'Desfazer', onAction: () => { p.status = 'Pendente'; p.paidAt = ''; p.method = ''; saveDB(); renderPage(); openPaymentHistory(p.studentId); } });
   },
   'unpay-hist': (el) => {
     const p = db.payments.find(x => x.id === el.dataset.id);
@@ -9754,9 +9853,35 @@ const ACTIONS = {
   'pay': (el) => {
     const p = db.payments.find(x => x.id === el.dataset.id);
     if (!p) return;
-    p.status = 'Pago'; p.paidAt = TODAY_ISO; p.method = p.method || 'Pix';
+    /* valor: o que está no campo da linha manda. Se o campo estiver vazio,
+       vale o valor da cobrança. Zero é um valor válido (cortesia do mês). */
+    const campo = el.closest('tr')?.querySelector('[data-campo="valor"]');
+    const digitado = campo ? String(campo.value || '').trim() : '';
+    const valor = digitado ? lerValor(digitado, Number(p.amount) || 0) : Number(p.amount) || 0;
+    const era = Number(p.amount) || 0;
+    const restante = Math.max(0, Math.round((era - valor) * 100) / 100);
+    if (restante > 0) {
+      /* pagou parte: a cobrança do mês fica com o que entrou e o resto continua
+         em aberto numa segunda cobrança do mesmo mês (o histórico soma as duas) */
+      p.amount = valor;
+      p.status = 'Pago'; p.paidAt = TODAY_ISO; p.method = p.method || 'Pix';
+      db.payments.push({
+        id: uid('p'), studentId: p.studentId, month: p.month, dueDate: p.dueDate,
+        amount: restante, status: 'Pendente', paidAt: '', method: '',
+      });
+    } else {
+      p.amount = valor;
+      p.status = 'Pago'; p.paidAt = TODAY_ISO; p.method = p.method || 'Pix';
+    }
     saveDB(); renderPage();
-    toast(`${money(p.amount)} recebido de ${Stats.displayName(Stats.studentById(p.studentId))}.`, { action: 'Desfazer', onAction: () => { p.status = 'Pendente'; p.paidAt = ''; saveDB(); renderPage(); } });
+    const quem = Stats.displayName(Stats.studentById(p.studentId));
+    const dias = diasAdiantado(p);
+    toast(`${money(p.amount)} recebido de ${quem}.${dias ? ` Mensalidade ADIANTADA: vencia ${dateBR(p.dueDate)}, ${dias} dia${dias === 1 ? '' : 's'} antes.` : ''}${restante ? ` Ficaram ${money(restante)} em aberto.` : ''}`,
+      { icon: 'check', action: 'Desfazer', onAction: () => {
+        p.status = 'Pendente'; p.paidAt = ''; p.amount = era;
+        if (restante > 0) db.payments = db.payments.filter(x => !(x.studentId === p.studentId && x.month === p.month && x.status === 'Pendente' && x.id !== p.id));
+        saveDB(); renderPage();
+      } });
   },
   'unpay': (el) => {
     const p = db.payments.find(x => x.id === el.dataset.id);
@@ -10636,6 +10761,82 @@ function mesPorExtenso(mes) {
   const nome = MESES_EXTENSO[i] || mes;
   return nome.charAt(0).toUpperCase() + nome.slice(1);
 }
+/* "70", "70,00", "1.234,50", "R$ 70" → 70 | 70 | 1234.5 | 70. Zero é válido. */
+function lerValor(txt, padrao = 0) {
+  if (txt === null || txt === undefined) return padrao;
+  const limpo = String(txt).replace(/[^\d,.]/g, '').trim();
+  if (!limpo) return padrao;
+  let n;
+  if (limpo.includes(',')) n = Number(limpo.replace(/\./g, '').replace(',', '.'));
+  else if ((limpo.match(/\./g) || []).length > 1) n = Number(limpo.replace(/\./g, ''));
+  else n = Number(limpo);
+  return Number.isFinite(n) ? n : padrao;
+}
+
+/* o mês deslocado: '2026-12' com -1 vira '2026-11' (e vira o ano quando precisa) */
+function mesDeslocado(mes, delta) {
+  const [a, m] = String(mes).split('-').map(Number);
+  const d = new Date(a, (m - 1) + delta, 1);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+}
+
+/* Um mês pode ter mais de um lançamento (cobrança antiga em duplicidade, ou um
+   pagamento adiantado somado à cobrança do mês). Na tela o mês aparece UMA vez:
+   o total é a soma e o status é o que resolve o mês. */
+function resumoDoMes(s, mes) {
+  const doMes = db.payments.filter(p => p.studentId === s.id && p.month === mes);
+  if (!doMes.length) return null;
+  const porData = [...doMes].sort((a, b) => String(a.dueDate).localeCompare(String(b.dueDate)));
+  const pagos = porData.filter(p => p.status === 'Pago');
+  const pendentes = porData.filter(p => p.status === 'Pendente');
+  const isentos = porData.filter(p => p.status === 'Isento');
+  const escolhido = pagos[0] || pendentes[0] || isentos[0];
+  const valorPago = sum(pagos, p => p.amount);
+  const valorAberto = sum(pendentes, p => p.amount);
+  const ultimoPago = pagos.filter(p => p.paidAt).sort((a, b) => String(a.paidAt).localeCompare(String(b.paidAt))).pop();
+  const adiantado = pagos.map(diasAdiantado).find(d => d > 0) || 0;
+  return {
+    mes, lancamentos: doMes.length, escolhido,
+    dueDate: escolhido.dueDate, pago: pagos.length > 0, pendente: pendentes.length > 0,
+    pagamento: ultimoPago || pagos[0] || null, adiantado,
+    isento: !pagos.length && !pendentes.length && isentos.length > 0,
+    valorPago, valorAberto, valor: valorPago || valorAberto,
+    ultimoPago,
+  };
+}
+
+/* Pagamento adiantado = dinheiro entrou ANTES do dia do vencimento. Vale para
+   qualquer mês: pagar dezembro no dia 2 com vencimento no dia 10 é adiantado. */
+function diasAdiantado(p) {
+  if (!p || p.status !== 'Pago' || !p.paidAt || !p.dueDate) return 0;
+  const dias = daysBetween(p.paidAt, p.dueDate);      /* pago -> vence */
+  return dias > 0 ? dias : 0;
+}
+function etiquetaAdiantada(p) {
+  const dias = diasAdiantado(p);
+  if (!dias) return '';
+  return `<span class="tag-adiantada" title="Pagamento feito ${dias} dia${dias === 1 ? '' : 's'} antes do vencimento">${icon('check', 10)} adiantada · ${dias}d</span>`;
+}
+function explicacaoAdiantada(p) {
+  const dias = diasAdiantado(p);
+  if (!dias) return '';
+  return `Adiantada: vencia em ${dateBR(p.dueDate)}, foi paga em ${dateBR(p.paidAt)} — ${dias} dia${dias === 1 ? '' : 's'} antes.`;
+}
+
+/* a etiqueta de cada mês: o mês que passou é o que fecha a conta (pago ou
+   inadimplente); o mês atual é "ativo" até o vencimento e "em atraso" depois */
+function situacaoDoMes(r, mes) {
+  if (!r) return { rotulo: 'sem cobrança', classe: 'badge', nivel: 0 };
+  if (r.pago) return { rotulo: 'pago', classe: 'badge badge--pos pago', nivel: 0 };
+  if (r.isento) return { rotulo: 'isento', classe: 'badge', nivel: 0 };
+  if (mes < CUR_MONTH) {
+    return { rotulo: r.lancamentos > 1 ? 'inadimplente' : 'inadimplente', classe: 'badge badge--neg', nivel: 2 };
+  }
+  const faltam = daysBetween(TODAY_ISO, r.dueDate);      /* positivo = ainda vai vencer */
+  if (faltam < 0) return { rotulo: `${-faltam}d em atraso`, classe: 'badge badge--neg', nivel: 2 };
+  return { rotulo: 'ativo', classe: 'badge badge--pos', nivel: 0 };
+}
+
 function vencimentoPorExtenso(iso) {
   if (!iso) return 'sem vencimento';
   const [a, m, d] = String(iso).split('-');
@@ -10655,6 +10856,59 @@ function openPaymentHistory(id) {
   const ticket = meses.size ? pagoTotal / meses.size : (s.fee || 0);
   const equipe = ehEquipe(s);
 
+  /* ----- histórico: um mês por linha, do mês em curso para trás -----
+     A lista não é fixa: junta o mês atual (sempre presente, mesmo sem
+     cobrança), o mês anterior e todos os meses que têm lançamento ou em que o
+     aluno já estava no dojo. Quando o mês vira, o mês novo entra sozinho, e
+     tudo de dois meses atrás vira histórico. */
+  const mesPassado = mesDeslocado(CUR_MONTH, -1);
+  const mesesDoAluno = [...new Set([
+    CUR_MONTH, mesPassado,
+    ...db.payments.filter(p => p.studentId === s.id).map(p => p.month),
+  ])].filter(m => /^\d{4}-\d{2}$/.test(m) && m <= CUR_MONTH).sort().reverse();
+  const resumos = mesesDoAluno.map(m => ({ mes: m, r: resumoDoMes(s, m) }));
+  const entrouQuando = mes => (s.joinDate || '') > `${mes}-31`;
+
+  const linha = ({ mes, r }) => {
+    if (!r) {
+      const quando = entrouQuando(mes);
+      return `<tr class="hist-linha hist-linha--vazia">
+        <td><b style="font-size:12.5px">${mesPorExtenso(mes)}</b><small class="hist-vence">${quando ? `entrou no dojo em ${dateBR(s.joinDate)}` : 'nenhuma cobrança no mês'}</small></td>
+        <td class="num t-xs dim">—</td>
+        <td><span class="badge">${(ehEquipe(s) || s.bolsa) ? 'isento' : 'sem cobrança'}</span></td>
+        <td class="num t-xs dim" style="white-space:nowrap">—</td>
+        <td class="num">${quando || ehEquipe(s) || s.bolsa ? '' : `<button class="btn btn--sm btn--accent" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${mes}" aria-label="Gerar a mensalidade de ${mesPorExtenso(mes)}" title="Gerar a mensalidade de ${mesPorExtenso(mes)}">${icon('plus', 12)}<span class="btn--rotulo">Gerar</span></button>`}</td>
+      </tr>`;
+    }
+    const st = situacaoDoMes(r, mes);
+    const podeAdiantar = r.pendente && r.dueDate > TODAY_ISO;
+    const detalhePago = r.pago && r.pagamento
+      ? `pago em ${dateBR(r.pagamento.paidAt)}${r.pagamento.method ? ` · ${esc(r.pagamento.method)}` : ''}`
+      : '';
+    const detalhe = r.pago ? `quitado${r.adiantado ? ' antes do vencimento' : ''}`
+      : r.pendente ? `${vencimentoPorExtenso(r.dueDate)}${podeAdiantar ? ' · pode adiantar' : ''}`
+      : 'isento de cobrança';
+    const valor = r.isento ? '<span class="badge">isento</span>' : money(r.valor);
+    const acao = r.pendente
+      ? `<button class="btn btn--sm btn--accent" type="button" data-act="pay-hist" data-id="${r.escolhido.id}" aria-label="Receber ${money(r.valor)} de ${mesPorExtenso(mes)}">${icon('check', 11)}<span class="btn--rotulo">Receber</span></button>`
+      : r.pago ? `<button class="icon-btn" type="button" data-act="unpay-hist" data-id="${r.pagamento ? r.pagamento.id : r.escolhido.id}" aria-label="Desfazer o pagamento de ${mesPorExtenso(mes)}" title="Desfazer">${icon('refresh', 14)}</button>`
+      : '';
+    /* a conta do adiantamento, escrita por inteiro embaixo da linha */
+    const notaAdiantada = r.pago && r.adiantado && r.pagamento
+      ? `<small class="hist-adiantada">vencia ${dateBR(r.pagamento.dueDate)} · pago ${dateBR(r.pagamento.paidAt)} (${r.adiantado}d antes)</small>`
+      : '';
+    return `<tr class="hist-linha${mes === CUR_MONTH ? ' hist-linha--atual' : ''}">
+      <td><b style="font-size:12.5px">${mesPorExtenso(mes)}${mes === CUR_MONTH ? ' <span class="hist-agora">agora</span>' : ''}</b><small class="hist-vence">${esc(detalhe)}</small></td>
+      <td class="num">${valor}</td>
+      <td><span class="${st.classe}">${st.rotulo}</span>${detalhePago ? `<small class="hist-when">${detalhePago}</small>` : r.pendente ? `<small class="hist-when">${r.lancamentos > 1 ? `${r.lancamentos} lançamentos` : 'em aberto'}</small>` : ''}${notaAdiantada}</td>
+      <td class="num t-xs dim" style="white-space:nowrap">${dateBR(r.dueDate)}</td>
+      <td class="num">${acao}</td>
+    </tr>`;
+  };
+
+  const atrasado = resumos.some(({ mes, r }) => r && r.pendente && mes < CUR_MONTH);
+  const atualEmAberto = resumos.find(x => x.mes === CUR_MONTH)?.r;
+  const adiantados = resumos.filter(x => x.r && x.r.adiantado).length;
   const corpo = equipe
     ? `<div class="insight insight--info">
         <span class="insight-ico">${icon('info', 13)}</span>
@@ -10681,34 +10935,34 @@ function openPaymentHistory(id) {
     <div class="card card--inset" style="margin-bottom:16px">
       <div class="card-head" style="margin-bottom:8px">
         <div class="ch-txt"><h2 class="t-h4">Histórico financeiro</h2></div>
-        <div class="tail">${abertos.length
-          ? `<span class="badge badge--neg">${money(abertoTotal)} em aberto</span>`
-          : '<span class="badge badge--pos">tudo em dia</span>'}</div>
+        <div class="tail">${atrasado
+          ? '<span class="badge badge--neg">inadimplente</span>'
+          : abertos.length
+            ? `<span class="badge badge--neg">${money(abertoTotal)} em aberto</span>`
+            : adiantados
+              ? '<span class="badge badge--pos">em dia · adiantado</span>'
+              : '<span class="badge badge--pos">tudo em dia</span>'}</div>
       </div>
-      ${pays.length ? `<div class="table-wrap">
+      <div class="table-wrap">
         <table class="table table--hist" style="font-size:12.5px">
           <thead><tr><th>Mês</th><th class="num">Valor</th><th>Status</th><th class="num">Vencimento</th><th class="num"></th></tr></thead>
-          <tbody>${pays.map(p => `<tr>
-            <td><b style="font-size:12.5px">${mesPorExtenso(p.month)}</b><small class="hist-vence">${vencimentoPorExtenso(p.dueDate)}</small></td>
-            <td class="num">${p.status === 'Isento' ? '<span class="badge">isento</span>' : money(p.amount)}</td>
-            <td>
-              ${p.status === 'Pago' ? '<span class="badge badge--pos">pago</span>'
-                : p.status === 'Isento' ? '<span class="badge">isento</span>'
-                : '<span class="badge badge--neg">pendente</span>'}
-              ${p.paidAt ? `<small class="hist-when">${dateBR(p.paidAt)}${p.method ? ` · ${esc(p.method)}` : ''}</small>` : ''}
-            </td>
-            <td class="num t-xs dim" style="white-space:nowrap">${dateBR(p.dueDate)}</td>
-            <td class="num">${p.status === 'Pendente'
-              ? `<button class="btn btn--sm btn--accent" type="button" data-act="pay-hist" data-id="${p.id}" aria-label="Receber ${money(p.amount)}">${icon('check', 11)}<span class="btn--rotulo">Receber</span></button>`
-              : p.status === 'Pago' ? `<button class="icon-btn" type="button" data-act="unpay-hist" data-id="${p.id}" aria-label="Desfazer pagamento" title="Desfazer">${icon('refresh', 14)}</button>` : ''}</td>
-          </tr>`).join('')}</tbody>
+          <tbody>${resumos.map(linha).join('')}</tbody>
         </table>
-      </div>` : `<div class="empty" style="padding:22px 10px"><span class="ico">${icon('receipt', 18)}</span><b>Nenhuma cobrança ainda</b><small>As mensalidades aparecem aqui assim que forem geradas.</small></div>`}
+      </div>
+      ${!ehEquipe(s) && !s.bolsa ? `<p class="hist-nota">${
+        atrasado
+          ? `A mensalidade de ${mesPorExtenso(mesPassado)} ficou em aberto: o aluno está inadimplente até ela ser recebida.`
+          : atualEmAberto && atualEmAberto.pago
+            ? `Em dia.${atualEmAberto.adiantado ? ` A mensalidade de ${mesPorExtenso(CUR_MONTH)} foi paga adiantada.` : ''}`
+          : atualEmAberto
+            ? `Em dia. A mensalidade de ${mesPorExtenso(CUR_MONTH)} ${vencimentoPorExtenso(atualEmAberto.dueDate)} — pode ser paga antes, e aí entra como adiantada.`
+            : `Em dia. A mensalidade de ${mesPorExtenso(CUR_MONTH)} está quitada.`
+      }</p>` : ''}
     </div>`;
 
   openSheet({
     title: esc(Stats.displayName(s)),
-    sub: `Histórico financeiro · ${esc(s.name)}`,
+    sub: `mensalidade vence dia ${s.dueDay} · dá para pagar adiantado`,
     size: 'sheet--hist',
     body: `<div class="row" style="gap:12px;align-items:center;margin-bottom:16px">
         ${avatarHTML(s, 'mini-avatar--lg')}
@@ -11004,11 +11258,13 @@ function montarShell() {
   if (hash[0] && PAGE_FN[hash[0]]) { UI.page = hash[0]; if (hash[1]) UI.tab[hash[0]] = hash[1]; renderPage(); }
 }
 
-/* ---------- tela cheia no celular ----------
-   A barra de status e a de gestos some sozinhas quando o app roda em tela
-   cheia. O navegador só permite pedir isso depois de um toque, então o pedido
-   sai no primeiro toque na tela (e é repetido quando o app volta a ficar
-   visível, caso o sistema tenha restaurado as barras). */
+/* ---------- tela cheia ----------
+   A tela cheia é do SISTEMA, não do JavaScript. Pedir requestFullscreen no
+   celular faz o Android mostrar o aviso "para sair da tela cheia, arraste de
+   cima para baixo" — que é justamente o que não se quer no tatame. O app
+   instalado já abre sem barra nenhuma pelo próprio manifesto
+   (display_override: fullscreen/standalone); no navegador ele usa a área da
+   janela e pronto. Aqui só se impede o banner de "instale o app". */
 const AranduTela = {
   ligado: false,
   instalado() {
@@ -11016,23 +11272,7 @@ const AranduTela = {
       window.matchMedia('(display-mode: fullscreen)').matches ||
       window.navigator.standalone === true;
   },
-  /* pede a tela cheia: um toque é o bastante. Chamado no boot, na primeira
-     interação e sempre que o app volta a ficar visível — assim as barras não
-     voltam sozinhas no celular. */
-  tentar() {
-    if (document.fullscreenElement) { AranduTela.ligado = true; return; }
-    const noCelular = AranduTela.instalado() ||
-      window.matchMedia('(pointer: coarse)').matches || innerWidth < 900;
-    if (!noCelular) return;
-    const raiz = document.documentElement;
-    /* navigationUI: 'hide' tira as barras sem o navegador exibir o aviso
-       "pressione Esc para sair da tela cheia" */
-    const pedido = raiz.requestFullscreen?.({ navigationUI: 'hide' });
-    if (!pedido || !pedido.then) return;
-    pedido.then(() => { AranduTela.ligado = true; }).catch(() => {});
-  },
-  /* avisos do sistema/navegador sobre a tela cheia não interessam ao professor:
-     nada de toast, banner mobile de "instale o app", nem saída automática. */
+  tentar() { return false; },                 /* não existe mais pedido de tela cheia */
   silenciar() {
     if (window.__aranduSilencio) return;
     window.__aranduSilencio = true;
@@ -11041,29 +11281,7 @@ const AranduTela = {
       window.__instalarAdiado = ev;
     });
   },
-  armar() {
-    AranduTela.silenciar();
-    /* 1) no boot, sem esperar toque (funciona quando o navegador permite) */
-    AranduTela.tentar();
-    /* 2) primeiro toque em qualquer lugar: é o gatilho que todo celular aceita */
-    const disparar = () => {
-      AranduTela.tentar();
-      if (document.fullscreenElement) window.removeEventListener('pointerdown', disparar, true);
-    };
-    window.addEventListener('pointerdown', disparar, true);
-    window.addEventListener('touchstart', disparar, { capture: true, passive: true });
-    /* 3) voltou do segundo plano (barra de gestos reaparece): entra de novo */
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') setTimeout(() => AranduTela.tentar(), 350);
-    });
-    window.addEventListener('focus', () => setTimeout(() => AranduTela.tentar(), 350));
-    /* 4) girou o aparelho ou mudou o tamanho: confere de novo */
-    window.addEventListener('orientationchange', () => setTimeout(() => AranduTela.tentar(), 400));
-    /* 5) saiu da tela cheia pelo gesto do sistema: guarda para não insistir no loop */
-    document.addEventListener('fullscreenchange', () => {
-      AranduTela.ligado = Boolean(document.fullscreenElement);
-    });
-  }
+  armar() { AranduTela.silenciar(); }
 };
 
 function bootApp() {
@@ -11084,9 +11302,6 @@ function bootApp() {
   const sessaoSalva = AranduStore.ler('arandu.usuario');
   if (sessaoSalva && typeof USUARIOS !== 'undefined' && USUARIOS.some(u => u.id === sessaoSalva)) UI.usuario = sessaoSalva;
 
-  /* a mensalidade do mês corrente já existe antes de qualquer tela */
-  try { if (gerarMensalidadesDoMes() > 0) saveDB(); } catch (_) {}
-
   const splash = document.getElementById('splash');
   if (splash) { splash.classList.add('is-done'); setTimeout(() => splash.remove(), 320); }
   window.__aranduBootOk = true;
@@ -11099,6 +11314,11 @@ function bootApp() {
   const sess = lerSessao();
   if (sess?.nome) UI.usuario = sess.nome;
   abrirPainelLogado();
+  /* a cobrança do mês é gerada DEPOIS que a base existe (no boot logado ela
+     ainda não tinha sido carregada — e o mês virava sem cobrança nenhuma) */
+  setTimeout(() => {
+    try { if (gerarMensalidadesDoMes() > 0) saveDB(); } catch (e) { console.warn('mensalidade do mês:', e); }
+  }, 0);
 }
 
 /* O service worker é registrado ANTES da porta de entrada: ele não depende de

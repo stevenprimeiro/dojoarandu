@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.47` · zero dependências · funciona offline
+`v3.3.50` · zero dependências · funciona offline
 
 </div>
 
@@ -25,8 +25,8 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.47 |
-| **App** | `index.html` — 774,9 KB, tudo embutido (CSS, JS, SVG, ícones) |
+| **Versão** | 3.3.50 |
+| **App** | `index.html` — 787,8 KB, tudo embutido (CSS, JS, SVG, ícones) |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
 | **Base** | Supabase · projeto `dojoarandu` · Postgres + RLS fechado |
@@ -181,6 +181,9 @@ semântica, viewport e acessibilidade do HTML.
 
 | Versão | O que trouxe |
 | :--- | :--- |
+| **3.3.50** | pagamento adiantado com a conta do vencimento no histórico, valor por linha nas mensalidades (recebe o quanto o aluno pagou) e histórico que acompanha a virada do mês |
+| **3.3.49** | histórico financeiro com o mês passado e o mês atual sempre, um lançamento por mês, "ativo" até o vencimento e "inadimplente" quando o mês passado ficou em aberto; tela cheia sem aviso do sistema |
+| **3.3.48** | mesma base do app, publicada para acompanhar o Terminal Dojo (splash primeiro, sem terminal, card do GitHub sempre atualizado) |
 | **3.3.47** | mensalidades na ordem do caixa com a coluna Aluno fixa, status "ativo" e "a vencer" só a 2 dias, cobrança do mês já emitida na abertura, mês por extenso no histórico, último treino seguindo o relógio e tela cheia sem avisos |
 | **3.3.46** | variação de presença no último treino, garrafões no slider, tela de sessão só com o nome, app instalado como Dojo Arandu em tela cheia e splash preto animado |
 | 3.3.45 | indicadores do Hoje dentro do Perfil da semana, último treino com Adulto e Kids, cartões de Alunos acima da barra no celular, subtítulo descritivo e menu com a tela de quem está usando (Voltar / Trocar login) |

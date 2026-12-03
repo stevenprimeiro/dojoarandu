@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.47
+versão 3.3.50
 
 ================================================================
 O QUE É
@@ -16,7 +16,7 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         775.2 KB
+  index.html                         787.8 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.1 KB
   assets/icon-192.png                  4.6 KB
@@ -63,26 +63,22 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.47)
+NESTA VERSÃO (3.3.50)
 ================================================================
 
-- Mensalidades · a tabela na ordem do caixa: A tabela de Mensalidades passou a ler da esquerda para a direita na ordem em que o dinheiro acontece: Aluno · Status · Vence · Confirmar · Pagamento · Valor.
-- Status que fala a verdade: A etiqueta sem cobrança virou ativo — é o aluno em dia, com a mensalidade do mês já emitida e ainda em aberto.
-- Mensalidade do mês novo já nasce aberta: Ao abrir o app, todo aluno em dia, que não é da equipe e não é bolsista, ganha a cobrança do mês corrente se ainda não tiver uma — vencimento no dia que ele escolheu no cadastro (1 a 28, padrão 10).
-- Histórico financeiro · o mês por extenso: No histórico de cada aluno, a coluna do mês mostra o mês por extenso e, embaixo, o dia do vencimento: Dezembro · vence dia 10 de dezembro.
-- Último treino · segue o relógio: O cartão Último treino agora respeita a hora: quando o treino de hoje já terminou e as turmas do dia estão confirmadas, é o de hoje que aparece — com o subtítulo hoje, 02/12.
-- Último treino · a mesma cara do card Adulto: No tatame e Vs. treino anterior ficaram com a estética do cartão Adulto: fundo sólido, borda definida, número grande em 24px e o ponto vermelho do Adulto.
-- Tela cheia · sem mensagens do sistema: Os avisos do navegador sobre a tela cheia saíram do caminho: nada de faixa de "instale o app", nada de convite para sair da tela cheia.
+- Pagamento adiantado: O aluno pode pagar antes do vencimento — e o app diz isso com todas as letras.
+- Valor por linha, nas mensalidades: A coluna Valor virou campo: o professor digita o que o aluno está pagando — inclusive meio valor, valor combinado ou cortesia (zero) — e o botão Receber usa exatamente esse número.
+- Histórico que acompanha o mês: A lista de meses deixou de ser fixa em dois: entra o mês em curso, o anterior e todo mês com lançamento ou com o aluno já no dojo, do mais novo para o mais antigo.
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.50 · 2026-12-03
+  3.3.49 · 2026-12-03
+  3.3.48 · 2026-12-03
   3.3.47 · 2026-12-03
   3.3.46 · 2026-12-02
-  3.3.45 · 2026-12-02
-  3.3.44 · 2026-12-02
-  3.3.43 · 2026-12-02
 
 Histórico completo: CHANGELOG.md no repositório.
 
