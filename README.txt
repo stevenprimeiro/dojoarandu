@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.51
+versão 3.3.52
 
 ================================================================
 O QUE É
@@ -16,7 +16,7 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         796.2 KB
+  index.html                         801.7 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.1 KB
   assets/icon-192.png                  4.6 KB
@@ -63,23 +63,22 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.51)
+NESTA VERSÃO (3.3.52)
 ================================================================
 
-- Tela cheia no celular, desde a senha: O app instalado voltou a ocupar a tela inteira — e agora antes da senha: a porta de entrada já nasce sem a barra do sistema e sem a barra de gestos.
-- O campo que não aceitava digitação: Três causas foram fechadas: a busca de Alunos não redesenha mais o campo a cada tecla (redesenhava e o cursor morria no celular — agora o texto só é redesenhado quando muda, e o foco volta para o fim da linha); a troca de página não….
-- Histórico financeiro no celular: Cada mês virou um cartão de verdade: mês e situação em cima, vencimento e valor numa linha, o botão de receber à direita — nada mais escapa da diagramação, e a tabela não rola para o lado.
-- Fora o "pode adiantar": O texto solto abaixo do nome do aluno saiu do histórico: o subtítulo agora é só "mensalidade vence dia 10" e a possibilidade de pagar antes vive na própria linha do mês, com a conta do adiantamento.
+- O vencimento é do aluno, não do pagamento: Quem paga adiantado continuava com a data do pagamento no lugar do vencimento: um aluno com vencimento no dia 15 pagava no dia 2 e o histórico passava a dizer "vence 02/12". Agora o vencimento é sempre o dia que o aluno escolheu no….
+- Histórico financeiro redesenhado: Cada mês é um cartão igual no celular e no computador: mês (com a etiqueta "agora" no mês em curso) e o que aconteceu com ele embaixo, valor e selo do status na linha seguinte, e a linha do tempo do vencimento ao pagamento — vence 15/12….
+- Mensalidades: a coluna Aluno é o nome: O ícone com as iniciais saiu da tabela de mensalidades do mês — fica só o nome, com turma e plano embaixo, e a coluna encostou no começo da tabela (132 px no celular, 150 px na web).
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.52 · 2026-12-03
   3.3.51 · 2026-12-03
   3.3.50 · 2026-12-03
   3.3.49 · 2026-12-03
   3.3.48 · 2026-12-03
-  3.3.47 · 2026-12-03
 
 Histórico completo: CHANGELOG.md no repositório.
 

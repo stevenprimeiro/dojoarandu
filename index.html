@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.51" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.52" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.51 · Sistema do Dojo</title>
+<title>Arandu v3.3.52 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
@@ -3455,7 +3455,7 @@ html[data-theme="light"] .porta-box{
    com a linha inteira clicável e sem cara de botão. */
 .pay-who{
   display: flex; align-items: center; gap: 9px;
-  width: 100%; min-width: 0; padding: 2px 4px 2px 2px;
+  width: 100%; min-width: 0; padding: 2px 6px 2px 4px;
   border: 0; border-radius: var(--r-xs); background: none;
   color: inherit; font: inherit; text-align: left; cursor: pointer;
   transition: background .14s var(--ease);
@@ -3465,22 +3465,12 @@ html[data-theme="light"] .porta-box{
 .pay-who-txt{ min-width: 0; display: block; }
 .pay-who-txt b{
   display: block; font-size: 13px; font-weight: 650; color: var(--ink);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 168px;
 }
 .pay-who-txt small{ display: block; color: var(--ink-3); }
 @media(max-width: 620px){
-  .pay-who-txt b{ max-width: 130px; }
+  .pay-who-txt b{ max-width: 118px; }
 }
-/* histórico financeiro do aluno: a data do pagamento entra embaixo do status,
-   assim a tabela cabe no sheet sem rolar para o lado */
-.table--hist .hist-when{
-  display: block; margin-top: 2px;
-  font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.table--hist th, .table--hist td{ padding-left: 8px; padding-right: 8px; }
-.table--hist th:first-child, .table--hist td:first-child{ padding-left: 0; }
-.table--hist th:last-child, .table--hist td:last-child{ padding-right: 0; }
 /* no celular o histórico entra sem rolagem lateral: "Vence" fica na linha de
    baixo do mês e o sheet não ganha barra horizontal nenhuma */
 .hist-vence{ display: none; }
@@ -3742,10 +3732,10 @@ html[data-theme="light"] .porta-box{
 }
 .table--mensal thead th.th-aluno{ z-index: 3; }
 .table--mensal tbody tr:hover td:first-child{ background: color-mix(in srgb, var(--surface) 88%, var(--ink) 12%); }
-.table--mensal td:first-child{ min-width: 168px; }
+.table--mensal td:first-child{ min-width: 132px; max-width: 150px; }
 /* no desktop a tabela cabe: a coluna fixa não atrapalha */
 @media (min-width: 901px){
-  .table--mensal td:first-child{ min-width: 210px; }
+  .table--mensal td:first-child{ min-width: 150px; }
 }
 
 /* ---------- histórico financeiro: dois meses, um lançamento por mês ---------- */
@@ -3755,85 +3745,108 @@ html[data-theme="light"] .porta-box{
   color: var(--ink-3); background: var(--surface-2); border: 1px solid var(--line-soft);
   vertical-align: middle;
 }
-.table--hist .hist-linha--atual td{ background: color-mix(in oklab, var(--surface-2) 55%, transparent); }
-.table--hist .hist-linha--vazia td{ color: var(--ink-3); }
 .hist-nota{
   margin: 10px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-3);
 }
-/* histórico financeiro · no computador são colunas; no celular cada mês vira
-   um cartão (nada de tabela espremida, nada de texto fora da diagramação) */
-.table--hist{ width: 100%; table-layout: fixed; }
-/* largura de coluna em table-layout:fixed só vale no PRIMEIRO cabeçalho — é
-   por isso que as regras abaixo pegam th (e td, para o celular). */
-.table--hist th:nth-child(1), .table--hist td:nth-child(1){ width: 22%; }
-.table--hist th:nth-child(2), .table--hist td:nth-child(2){ width: 15%; }
-.table--hist th:nth-child(3), .table--hist td:nth-child(3){ width: 27%; }
-.table--hist th:nth-child(4), .table--hist td:nth-child(4){ width: 14%; }
-.table--hist th:nth-child(5), .table--hist td:nth-child(5){ width: 92px; }
-.table--hist .hist-acao .btn{ white-space: nowrap; padding-left: 9px; padding-right: 10px; gap: 4px; }
-.table--hist .hist-venc-th{ white-space: nowrap; }
-/* no computador a coluna de ação é estreita: fica só o ✓, com a dica no title */
-@media(min-width: 621px){
-  .table--hist .hist-receber .btn--rotulo{ display: none; }
-  .table--hist .hist-receber{ padding: 8px; border-radius: 9px; }
-  .table--hist .hist-receber .ico{ width: 15px; height: 15px; }
-  /* datas em uma linha só: "10/11" quebrando ao meio engordava a linha */
-  .table--hist .hist-venc, .table--hist .hist-when, .table--hist .hist-valor{ white-space: nowrap; }
-  .table--hist .hist-adiantada{
-    display: block; margin-top: 2px; font-size: 10px; line-height: 1.25;
-    color: var(--pos); font-variant-numeric: tabular-nums;
-  }
+/* histórico financeiro · um mês = um cartão, nas duas telas
+   Mês e valor em cima, o selo do status ao lado, a linha do tempo do
+   vencimento ao pagamento embaixo e o botão à direita. No celular o mesmo
+   cartão só fica mais estreito (o botão sobe para o canto do mês) — antes a
+   tabela virava colunas espremidas e o texto escapava da diagramação. */
+.table--hist{ width: 100%; border-collapse: separate; border-spacing: 0; }
+.table--hist thead{ display: none; }
+.table--hist, .table--hist tbody{ display: block; width: 100%; }
+.table--hist tr.hist-linha, .table--hist tr.hist-linha--vazia{
+  display: grid; width: 100%; box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "mes   acao"
+    "topo  acao"
+    "tempo acao";
+  align-items: start; row-gap: 5px; column-gap: 12px;
+  padding: 11px 12px; margin-bottom: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft); border-radius: var(--r-s);
 }
-.table--hist td{ overflow-wrap: anywhere; }
-.table--hist .hist-when{ white-space: normal; }
+.table--hist tr.hist-linha:last-child, .table--hist tr.hist-linha--vazia:last-child{ margin-bottom: 0; }
+.table--hist tr.hist-linha--atual{
+  border-color: color-mix(in oklab, var(--accent) 32%, var(--line-soft));
+  background: color-mix(in oklab, var(--accent) 6%, var(--surface-2));
+}
+.table--hist tr.hist-linha > td, .table--hist tr.hist-linha--vazia > td{
+  display: block; width: auto; padding: 0; border: 0; background: none;
+  min-width: 0; overflow-wrap: anywhere;
+}
+.table--hist .hist-mes{ grid-area: mes; }
+.table--hist .hist-mes-nome{
+  display: block; font-family: var(--font-display); font-size: 15px; font-weight: 600;
+  line-height: 1.2; color: var(--ink);
+}
+.table--hist .hist-vence{
+  display: block; margin-top: 2px; font-size: 11px; line-height: 1.3; color: var(--ink-3);
+}
+.table--hist .hist-topo{
+  grid-area: topo; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.table--hist .hist-valor{
+  font-size: 14px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.table--hist .hist-linha--vazia .hist-valor{ color: var(--ink-3); font-weight: 500; }
+.table--hist .hist-selo{ font-size: 10px; }
+.table--hist .hist-tempo{ grid-area: tempo; }
+.table--hist .hist-acao{ grid-area: acao; text-align: right; align-self: center; }
+.table--hist .hist-acao .btn{ white-space: nowrap; }
+.table--hist .hist-acao .icon-btn{ display: inline-grid; }
+
+/* a linha do tempo: vence → pago, com a etiqueta de adiantamento no fim */
+.hist-linha-tempo{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hist-chip-vence, .hist-chip-pago, .hist-chip-aberto{
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; line-height: 1; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hist-chip-vence{ color: var(--ink-2); }
+.hist-chip-pago{ color: var(--pos); }
+.hist-chip-aberto{ color: var(--warn, var(--ink-3)); }
+.hist-chip-vence .ico, .hist-chip-pago .ico, .hist-chip-aberto .ico{ flex: none; opacity: .85; }
+.hist-seta{ color: var(--ink-3); font-size: 11px; line-height: 1; }
+.hist-chip-adiantada{
+  display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 99px;
+  font-size: 10px; font-weight: 700; line-height: 1.3; white-space: nowrap;
+  color: var(--pos); background: color-mix(in oklab, var(--pos) 13%, transparent);
+  border: 1px solid color-mix(in oklab, var(--pos) 30%, transparent);
+}
+.hist-linha-tempo .tag-adiantada{ margin-left: 0; }
 .hist-mes b{ font-size: 12.5px; }
 
 @media(max-width: 620px){
-  .table--hist .hist-agora{ display: none; }
   .hist-nota{ font-size: 11px; }
-
-  /* ---- cartões ---- */
-  .table--hist thead{ display: none; }
-  .table--hist, .table--hist tbody{ display: block; width: 100%; }
+  /* no celular o botão sai da direita e sobe para o canto do mês: sobra a
+     largura inteira para o nome do mês, o valor e as datas */
   .table--hist tr.hist-linha, .table--hist tr.hist-linha--vazia{
-    display: grid; width: 100%; box-sizing: border-box;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "mes     acao"
-      "status  acao"
-      "vence   valor";
-    gap: 2px 10px; align-items: center;
-    padding: 9px 10px; margin-bottom: 8px;
-    background: var(--surface-2);
-    border: 1px solid var(--line-soft); border-radius: 11px;
+      "mes   acao"
+      "topo  acao"
+      "tempo tempo";
+    padding: 10px 11px; margin-bottom: 7px;
   }
-  .table--hist tr.hist-linha:last-child{ margin-bottom: 0; }
-  .table--hist tr.hist-linha--atual{
-    border-color: color-mix(in oklab, var(--accent) 34%, var(--line-soft));
-    background: color-mix(in oklab, var(--accent) 7%, var(--surface-2));
-  }
-  .table--hist tr.hist-linha > td, .table--hist tr.hist-linha--vazia > td{
-    display: block; width: auto; padding: 0; border: 0; background: none;
-    min-width: 0; overflow-wrap: anywhere;
-  }
-  .table--hist tr.hist-linha--atual > td{ background: none; }
-  .table--hist .hist-mes{ grid-area: mes; }
-  .table--hist .hist-mes b{ font-size: 13px; }
-  .table--hist .hist-vence{ display: block; font-size: 10.5px; color: var(--ink-3); }
-  .table--hist .hist-status{ grid-area: status; margin-top: 2px; }
-  .table--hist .hist-venc{
-    grid-area: vence; font-size: 10.5px; color: var(--ink-3); white-space: normal;
-  }
-  .table--hist .hist-venc::before{ content: "vence "; }
-  .table--hist .hist-valor{
-    grid-area: valor; font-size: 12.5px; text-align: right;
-    white-space: nowrap;
-  }
-  .table--hist .hist-acao{ grid-area: acao; align-self: center; text-align: right; }
-  .table--hist .hist-acao .btn--sm{ white-space: nowrap; padding-left: 9px; padding-right: 9px; }
-  .table--hist .hist-linha > td:last-child{ padding-right: 0; }
+  .table--hist .hist-acao{ align-self: start; }
   .table--hist .hist-acao .btn--rotulo{ display: inline; }
-  .table--hist .hist-linha--vazia .hist-valor{ color: var(--ink-3); }
+  .table--hist .hist-mes-nome{ font-size: 14px; }
+  .table--hist .hist-valor{ font-size: 13.5px; }
+  .table--hist .hist-topo{ gap: 7px; }
+  .hist-linha-tempo{ gap: 5px; margin-top: 1px; }
+  .hist-chip-vence, .hist-chip-pago, .hist-chip-aberto{ font-size: 10.5px; }
+  /* no celular a linha do tempo tem uma linha só: sem a forma de pagamento */
+  .hist-metodo{ display: none; }
+  .hist-chip-adiantada{ font-size: 9.5px; }
+}
+@media(min-width: 621px){
+  /* no computador o cartão é mais largo: o botão fica na vertical do mês */
+  .table--hist tr.hist-linha, .table--hist tr.hist-linha--vazia{ row-gap: 6px; }
+  .table--hist .hist-receber .btn--rotulo{ display: inline; }
 }
 
 /* ---------- pagamento adiantado ---------- */
@@ -3846,11 +3859,6 @@ html[data-theme="light"] .porta-box{
   border: 1px solid color-mix(in oklab, var(--pos) 34%, transparent);
 }
 .tag-adiantada svg{ flex: none; }
-/* a conta por extenso embaixo do status, no histórico do aluno */
-.table--hist .hist-adiantada{
-  display: block; margin-top: 3px; font-size: 10px; line-height: 1.3;
-  color: var(--pos); font-variant-numeric: tabular-nums;
-}
 /* valor por linha, na tabela de mensalidades: o professor digita o que recebeu */
 .valor-campo{
   display: inline-flex; align-items: center; gap: 3px; padding: 3px 6px;
@@ -3878,7 +3886,7 @@ html[data-theme="light"] .porta-box{
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.51 "" · build 2026-12-03 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.52 "" · build 2026-12-03 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4924,6 +4932,9 @@ async function abrirPainelLogado() {
         base = await lerTudoDoBanco();
       }
     }
+    /* o vencimento é do aluno, não do pagamento: conserta o que vier torto do
+       banco antes de gravar o espelho (senão a correção seria reenviada) */
+    try { if (typeof ajustarVencimentos === 'function') ajustarVencimentos(base); } catch (_) {}
     db = base;
     Stats.setDB(db);
     espelhoNuvem = retratoSync();   /* tudo o que veio do servidor já está sincronizado */
@@ -5098,7 +5109,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.51', build: 'no' };
+const APP = { version: '3.3.52', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -6045,6 +6056,7 @@ const ICONS = {
   more: '<circle cx="5.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.4" cy="12" r="1.3"/>',
   cloud: '<path d="M6.5 18a3.8 3.8 0 0 1-.3-7.6 5.2 5.2 0 0 1 10-1.3A3.9 3.9 0 0 1 17.8 18H6.5Z"/>', /*__CLOUD__*/
   calendar: '<rect x="3.8" y="5.4" width="16.4" height="14.8" rx="2.4"/><path d="M3.8 10h16.4M8.4 3.4v3.4M15.6 3.4v3.4"/>',
+  clock: '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 2"/>',
   drop: '<path d="M12 3.4c3.3 3.6 5.6 6.6 5.6 9.4A5.6 5.6 0 0 1 12 18.4a5.6 5.6 0 0 1-5.6-5.6c0-2.8 2.3-5.8 5.6-9.4Z"/>',
   database: '<ellipse cx="12" cy="6.2" rx="7.4" ry="2.8"/><path d="M4.6 6.2v11.6c0 1.5 3.3 2.8 7.4 2.8s7.4-1.3 7.4-2.8V6.2"/><path d="M4.6 12c0 1.5 3.3 2.8 7.4 2.8s7.4-1.3 7.4-2.8"/>'
 };
@@ -8356,10 +8368,11 @@ function viewFinanceiro() {
     /* se houver mais de uma cobrança do mesmo aluno no mês, vale a mais recente */
     if (!pagamentosDoMes[p.studentId] || String(p.dueDate) > String(pagamentosDoMes[p.studentId].dueDate)) pagamentosDoMes[p.studentId] = p;
   });
+  /* a coluna Aluno é só o nome (com a turma e o plano embaixo): sem iniciais,
+     a coluna fica estreita e o nome encosta no começo da tabela */
   const alunoDaLinha = s => `<td>
       <button class="pay-who" type="button" data-act="open-payment" data-id="${s.id}"
         title="Abrir o histórico financeiro de ${esc(Stats.displayName(s))}">
-        ${avatarHTML(s)}
         <span class="pay-who-txt"><b>${esc(Stats.displayName(s))}</b><small class="t-xs">${esc(s.classGroup)} · ${s.bolsa ? 'bolsa' : esc(s.plan)}</small></span>
       </button></td>`;
   /* Uma linha por aluno ativo, já com a data de vencimento normalizada — a
@@ -9290,6 +9303,8 @@ function loadDB() {
     try {
       const parsed = JSON.parse(saved);
       if (parsed && Array.isArray(parsed.students)) {
+        /* vencimento sempre no dia do aluno: conserta a base guardada uma vez */
+        try { if (ajustarVencimentos(parsed) > 0) AranduStore.gravar('arandu.db', JSON.stringify(parsed)); } catch (_) {}
         /* base de antes do recorte de 23/11: refaz a partir do seed já recortado */
         if (!parsed.sentinel || parsed.sentinel.seededAt !== DB_CORTE) {
           const seed = seedDB();
@@ -9923,6 +9938,10 @@ const ACTIONS = {
   'pay': (el) => {
     const p = db.payments.find(x => x.id === el.dataset.id);
     if (!p) return;
+    /* o vencimento é do aluno: um lançamento antigo pode ter gravado a data do
+       pagamento — aqui ele volta para o dia que o aluno escolheu */
+    const dono = Stats.studentById(p.studentId);
+    if (dono && p.month) p.dueDate = `${p.month}-${pad(Math.min(Number(dono.dueDay) || 10, 31))}`;
     /* valor: o que está no campo da linha manda. Se o campo estiver vazio,
        vale o valor da cobrança. Zero é um valor válido (cortesia do mês). */
     const campo = el.closest('tr')?.querySelector('[data-campo="valor"]');
@@ -10053,6 +10072,8 @@ function readForm(root) {
   root.querySelectorAll('input[name], select[name], textarea[name]').forEach(el => {
     out[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
   });
+  /* o formulário de mensalidade conserta o próprio vencimento com isto */
+  out.__ultimoCampo = root.__ultimoCampo || '';
   return out;
 }
 
@@ -10173,7 +10194,7 @@ function formPayment() {
     ${fieldOf({ label: 'Aluno', name: 'studentId', options: actives.map(s => [s.id, `${Stats.displayName(s)} · ${money(s.fee)}`]), full: true })}
     ${fieldOf({ label: 'Mês de referência', name: 'month', type: 'month', value: UI.month || CUR_MONTH })}
     ${fieldOf({ label: 'Valor (R$)', name: 'amount', type: 'number', min: 0, step: '0.01', value: '', inputmode: 'decimal' })}
-    ${fieldOf({ label: 'Vencimento', name: 'dueDate', type: 'date', value: `${UI.month || CUR_MONTH}-10` })}
+    ${fieldOf({ label: 'Vencimento (dia do aluno)', name: 'dueDate', type: 'date', value: `${UI.month || CUR_MONTH}-10` })}
     ${fieldOf({ label: 'Status', name: 'status', options: [['Pago', 'Pago agora'], ['Pendente', 'Pendente']] })}
     ${fieldOf({ label: 'Forma de pagamento', name: 'method', options: METHODS })}
   </div>`;
@@ -10187,13 +10208,45 @@ function formPayment() {
       form.id = 'formPay';
       const sel = dlg.querySelector('#f_studentId');
       const amount = dlg.querySelector('#f_amount');
+      const venc = dlg.querySelector('#f_dueDate');
       const fill = () => { const s = Stats.studentById(sel.value); if (s && !amount.value) amount.value = s.fee; };
-      sel.addEventListener('change', () => { amount.value = ''; fill(); });
-      fill();
+      /* o vencimento é o dia que o aluno escolheu no cadastro (o mesmo que as
+         outras telas usam): o formulário já vem com ele */
+      const diaDoAluno = () => {
+        const s = Stats.studentById(sel.value);
+        if (!s || !venc) return;
+        const mes = (dlg.querySelector('#f_month')?.value || CUR_MONTH);
+        venc.value = `${mes}-${pad(Math.min(Number(s.dueDay) || 10, 28))}`;
+      };
+      const sincronizarMes = () => {
+        const s = Stats.studentById(sel.value);
+        const mes = dlg.querySelector('#f_month')?.value || CUR_MONTH;
+        if (!s || !venc) return;
+        const dia = Math.min(Number(s.dueDay) || 10, 28);
+        const certo = `${mes}-${pad(dia)}`;
+        /* só reescreve se o professor ainda não escolheu outra data na mão */
+        if (venc.dataset.tocado !== '1') venc.value = certo;
+      };
+      dlg.addEventListener('input', e => { if (e.target && e.target.name === 'dueDate') venc.dataset.tocado = '1'; }, true);
+      sel.addEventListener('change', () => { amount.value = ''; fill(); venc.dataset.tocado = ''; sincronizarMes(); });
+      dlg.querySelector('#f_month')?.addEventListener('change', () => { venc.dataset.tocado = ''; sincronizarMes(); });
+      fill(); sincronizarMes();
       form.addEventListener('submit', e => {
         e.preventDefault();
         const d = readForm(dlg);
         if (!(Number(d.amount) > 0)) { toast('Informe um valor válido.', { icon: 'alert' }); return; }
+        /* se o professor mexeu no vencimento, ele vale para o mês todo: a coluna
+           Vence é do aluno, não de um lançamento isolado */
+        const alunoDoMes = Stats.studentById(d.studentId);
+        const diaDigitado = d.dueDate ? Number(String(d.dueDate).slice(8, 10)) : 0;
+        if (alunoDoMes && diaDigitado && diaDigitado !== Number(alunoDoMes.dueDay || 10)) {
+          alunoDoMes.dueDay = Math.min(diaDigitado, 28);
+          db.payments.forEach(p => {
+            if (p.studentId === alunoDoMes.id && p.month === d.month) p.dueDate = `${d.month}-${pad(alunoDoMes.dueDay)}`;
+          });
+          toast(`Vencimento de ${Stats.displayName(alunoDoMes)} agora é dia ${alunoDoMes.dueDay}.`, { icon: 'calendar' });
+        }
+        d.dueDate = `${d.month}-${pad(Math.min(Number(alunoDoMes?.dueDay) || diaDigitado || 10, 28))}`;
         db.payments.push({
           id: uid('p'), studentId: d.studentId, month: d.month, dueDate: d.dueDate,
           amount: Number(d.amount), status: d.status,
@@ -10877,11 +10930,39 @@ function resumoDoMes(s, mes) {
   };
 }
 
+/* O vencimento é sempre o dia que o aluno escolheu no cadastro. Cobrança sem
+   vencimento — ou com vencimento que não é o dia dele (lançamento antigo que
+   gravou a data do pagamento, base que veio de outra versão) — é corrigida aqui,
+   na carga: é o que impedia o mês de dizer "vence dia 15" e mostrava "02/12". */
+function ajustarVencimentos(base) {
+  if (!base || !Array.isArray(base.payments) || !Array.isArray(base.students)) return 0;
+  const porId = {};
+  base.students.forEach(s => { porId[s.id] = s; });
+  let corrigidos = 0;
+  base.payments.forEach(p => {
+    const s = porId[p.studentId];
+    if (!s) return;
+    const mes = p.month || (p.dueDate ? String(p.dueDate).slice(0, 7) : '');
+    if (!/^\d{4}-\d{2}$/.test(mes)) return;
+    const dia = Math.min(Math.max(Number(s.dueDay) || 10, 1), 31);
+    const certo = `${mes}-${pad(dia)}`;
+    if (!p.month) { p.month = mes; corrigidos++; }
+    if (!p.dueDate || String(p.dueDate) !== certo) { p.dueDate = certo; corrigidos++; }
+  });
+  return corrigidos;
+}
+
 /* Pagamento adiantado = dinheiro entrou ANTES do dia do vencimento. Vale para
    qualquer mês: pagar dezembro no dia 2 com vencimento no dia 10 é adiantado. */
 function diasAdiantado(p) {
   if (!p || p.status !== 'Pago' || !p.paidAt || !p.dueDate) return 0;
-  const dias = daysBetween(p.paidAt, p.dueDate);      /* pago -> vence */
+  /* se o lançamento estiver com o vencimento torto, vale o dia do aluno */
+  let vencimento = p.dueDate;
+  try {
+    const s = Stats.studentById(p.studentId);
+    if (s && p.month && (s.dueDay || 10)) vencimento = `${p.month}-${pad(Math.min(Number(s.dueDay) || 10, 31))}`;
+  } catch (_) {}
+  const dias = daysBetween(p.paidAt, vencimento);      /* pago -> vence */
   return dias > 0 ? dias : 0;
 }
 function etiquetaAdiantada(p) {
@@ -10945,48 +11026,66 @@ function openPaymentHistory(id) {
     if (!r) {
       const quando = entrouQuando(mes);
       return `<tr class="hist-linha hist-linha--vazia">
-        <td class="hist-mes"><b>${mesPorExtenso(mes)}</b><small class="hist-vence">${quando ? `entrou no dojo em ${dateBR(s.joinDate)}` : 'nenhuma cobrança no mês'}</small></td>
-        <td class="num t-xs dim hist-valor" data-rotulo="valor">—</td>
-        <td class="hist-status" data-rotulo="status"><span class="badge">${(ehEquipe(s) || s.bolsa) ? 'isento' : 'sem cobrança'}</span></td>
-        <td class="num t-xs dim hist-venc" data-rotulo="vence" style="white-space:nowrap">—</td>
-        <td class="num hist-acao">${quando || ehEquipe(s) || s.bolsa ? '' : `<button class="btn btn--sm btn--accent" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${mes}" aria-label="Gerar a mensalidade de ${mesPorExtenso(mes)}" title="Gerar a mensalidade de ${mesPorExtenso(mes)}">${icon('plus', 12)}<span class="btn--rotulo">Gerar</span></button>`}</td>
+        <td class="hist-mes">
+          <b class="hist-mes-nome">${mesPorExtenso(mes)}</b>
+          <small class="hist-vence">${quando ? `entrou no dojo em ${dateBR(s.joinDate)}` : 'nenhuma cobrança no mês'}</small>
+        </td>
+        <td class="hist-topo">
+          <span class="hist-valor" data-rotulo="valor">—</span>
+          <span class="badge hist-selo">${(ehEquipe(s) || s.bolsa) ? 'isento' : 'sem cobrança'}</span>
+        </td>
+        <td class="hist-tempo" data-rotulo="datas"><span class="t-xs dim">sem data para mostrar</span></td>
+        <td class="hist-acao">${quando || ehEquipe(s) || s.bolsa ? '' : `<button class="btn btn--sm btn--accent hist-gerar" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${mes}" aria-label="Gerar a mensalidade de ${mesPorExtenso(mes)}" title="Gerar a mensalidade de ${mesPorExtenso(mes)}">${icon('plus', 12)}<span class="btn--rotulo">Gerar</span></button>`}</td>
       </tr>`;
     }
     const st = situacaoDoMes(r, mes);
     const detalhePago = r.pago && r.pagamento
       ? `pago em ${dateBR(r.pagamento.paidAt)}${r.pagamento.method ? ` · ${esc(r.pagamento.method)}` : ''}`
       : '';
-    const detalhe = r.pago ? `quitado${r.adiantado ? ' antes do vencimento' : ''}`
-      : r.pendente ? vencimentoPorExtenso(r.dueDate)
+    /* segunda linha do mês: o fato do mês, em duas ou três palavras */
+    const detalhe = r.pago ? (r.adiantado ? 'quitado antes do vencimento' : 'quitado')
+      : r.pendente ? 'mensalidade em aberto'
       : 'isento de cobrança';
     const valor = r.isento ? '<span class="badge">isento</span>' : money(r.valor);
+    /* a linha do tempo do mês, do vencimento ao pagamento: o que o professor
+       confere de relance é se o vencimento é o dia do aluno e quando o dinheiro
+       entrou. A conta do adiantamento fala em dias, não repete as duas datas. */
+    /* a forma de pagamento é o menos importante da linha: no celular ela sai
+       (o cartão fica com vencimento, pagamento e a conta do adiantamento) */
+    const metodoPago = r.pago && r.pagamento && r.pagamento.method
+      ? `<span class="hist-metodo"> · ${esc(r.pagamento.method)}</span>` : '';
+    const pagamentoEm = r.pago && r.pagamento && r.pagamento.paidAt
+      ? `pago ${dateBR(r.pagamento.paidAt)}${metodoPago}`
+      : r.pendente ? 'não recebido' : '';
+    const dias = r.adiantado;
+    const linhaTempo = `
+        <div class="hist-linha-tempo">
+          <span class="hist-chip-vence" title="Vencimento: dia ${Number(String(r.dueDate).slice(8, 10))} do mês, o dia que o aluno escolheu">${icon('calendar', 11)}vence ${dateBR(r.dueDate)}</span>
+          ${r.pago
+            ? `<span class="hist-seta" aria-hidden="true">→</span>
+               <span class="hist-chip-pago">${icon('check', 11)}${pagamentoEm}</span>
+               ${dias ? `<span class="hist-chip-adiantada" title="Pagamento feito ${dias} dia${dias === 1 ? '' : 's'} antes do vencimento">${dias} dia${dias === 1 ? '' : 's'} antes</span>` : ''}`
+            : r.pendente ? `<span class="hist-chip-aberto">${icon('clock', 11)}${pagamentoEm}</span>` : ''}
+        </div>`;
     const acao = r.pendente
       ? `<button class="btn btn--sm btn--accent hist-receber" type="button" data-act="pay-hist" data-id="${r.escolhido.id}" aria-label="Receber ${money(r.valor)} de ${mesPorExtenso(mes)}" title="Receber ${money(r.valor)} de ${mesPorExtenso(mes)}">${icon('check', 11)}<span class="btn--rotulo">Receber</span></button>`
       : r.pago ? `<button class="icon-btn" type="button" data-act="unpay-hist" data-id="${r.pagamento ? r.pagamento.id : r.escolhido.id}" aria-label="Desfazer o pagamento de ${mesPorExtenso(mes)}" title="Desfazer">${icon('refresh', 14)}</button>`
       : '';
-    /* a conta do adiantamento, escrita por inteiro embaixo da linha */
-    const notaAdiantada = r.pago && r.adiantado && r.pagamento
-      ? `<small class="hist-adiantada">vencia ${dateBR(r.pagamento.dueDate)} · ${r.adiantado}d antes</small>`
-      : '';
-    /* No celular a tabela do histórico não cabe: cada mês vira um cartão
-       (mês + status, vencimento e valor, data do pagamento e o botão). No
-       computador continuam as colunas. O mesmo HTML serve aos dois. */
-    const rotuloAdiantada = r.pago && r.pagamento && r.adiantado
-      ? `<small class="hist-adiantada">vencia ${dateBR(r.pagamento.dueDate)} · ${r.adiantado}d antes</small>`
-      : '';
+    /* Um mês = um cartão, no celular E no computador: o mês e o valor em cima,
+       o selo do status ao lado, a linha do tempo do vencimento ao pagamento
+       embaixo e o botão à direita. Nada de coluna espremida nem texto solto:
+       o mesmo desenho vale nas duas telas, mudando só a largura. */
     return `<tr class="hist-linha${mes === CUR_MONTH ? ' hist-linha--atual' : ''}">
       <td class="hist-mes">
-        <b>${mesPorExtenso(mes)}${mes === CUR_MONTH ? ' <span class="hist-agora">agora</span>' : ''}</b>
-        <small class="hist-vence">${esc(detalhe)}</small>
+        <b class="hist-mes-nome">${mesPorExtenso(mes)}${mes === CUR_MONTH ? ' <span class="hist-agora">agora</span>' : ''}</b>
+        <small class="hist-vence">${esc(detalhe)}${r.pendente && r.lancamentos > 1 ? ` · ${r.lancamentos} lançamentos` : ''}</small>
       </td>
-      <td class="num hist-valor" data-rotulo="valor">${valor}</td>
-      <td class="hist-status" data-rotulo="status">
-        <span class="${st.classe}">${st.rotulo}</span>
-        ${detalhePago ? `<small class="hist-when">${detalhePago}</small>` : r.pendente ? `<small class="hist-when">${r.lancamentos > 1 ? `${r.lancamentos} lançamentos` : 'em aberto'}</small>` : ''}
-        ${rotuloAdiantada}
+      <td class="hist-topo">
+        <span class="hist-valor" data-rotulo="valor">${valor}</span>
+        <span class="${st.classe} hist-selo">${st.rotulo}</span>
       </td>
-      <td class="num t-xs dim hist-venc" data-rotulo="vence">${dateBR(r.dueDate)}</td>
-      <td class="num hist-acao">${acao}</td>
+      <td class="hist-tempo" data-rotulo="datas">${linhaTempo}</td>
+      <td class="hist-acao">${acao}</td>
     </tr>`;
   };
 
@@ -11029,7 +11128,7 @@ function openPaymentHistory(id) {
       </div>
       <div class="table-wrap">
         <table class="table table--hist" style="font-size:12.5px">
-          <thead><tr><th>Mês</th><th class="num">Valor</th><th>Status</th><th class="num hist-venc-th">Venc.</th><th class="num"></th></tr></thead>
+          <thead><tr><th>Mês</th><th>Valor</th><th>Vencimento e pagamento</th><th></th></tr></thead>
           <tbody>${resumos.map(linha).join('')}</tbody>
         </table>
       </div>
