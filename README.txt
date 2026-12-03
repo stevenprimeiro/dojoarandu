@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.50
+versão 3.3.51
 
 ================================================================
 O QUE É
@@ -16,7 +16,7 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         787.8 KB
+  index.html                         796.2 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.1 KB
   assets/icon-192.png                  4.6 KB
@@ -63,22 +63,23 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.50)
+NESTA VERSÃO (3.3.51)
 ================================================================
 
-- Pagamento adiantado: O aluno pode pagar antes do vencimento — e o app diz isso com todas as letras.
-- Valor por linha, nas mensalidades: A coluna Valor virou campo: o professor digita o que o aluno está pagando — inclusive meio valor, valor combinado ou cortesia (zero) — e o botão Receber usa exatamente esse número.
-- Histórico que acompanha o mês: A lista de meses deixou de ser fixa em dois: entra o mês em curso, o anterior e todo mês com lançamento ou com o aluno já no dojo, do mais novo para o mais antigo.
+- Tela cheia no celular, desde a senha: O app instalado voltou a ocupar a tela inteira — e agora antes da senha: a porta de entrada já nasce sem a barra do sistema e sem a barra de gestos.
+- O campo que não aceitava digitação: Três causas foram fechadas: a busca de Alunos não redesenha mais o campo a cada tecla (redesenhava e o cursor morria no celular — agora o texto só é redesenhado quando muda, e o foco volta para o fim da linha); a troca de página não….
+- Histórico financeiro no celular: Cada mês virou um cartão de verdade: mês e situação em cima, vencimento e valor numa linha, o botão de receber à direita — nada mais escapa da diagramação, e a tabela não rola para o lado.
+- Fora o "pode adiantar": O texto solto abaixo do nome do aluno saiu do histórico: o subtítulo agora é só "mensalidade vence dia 10" e a possibilidade de pagar antes vive na própria linha do mês, com a conta do adiantamento.
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.51 · 2026-12-03
   3.3.50 · 2026-12-03
   3.3.49 · 2026-12-03
   3.3.48 · 2026-12-03
   3.3.47 · 2026-12-03
-  3.3.46 · 2026-12-02
 
 Histórico completo: CHANGELOG.md no repositório.
 

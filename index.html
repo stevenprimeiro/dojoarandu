@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.50" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.51" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.50 · Sistema do Dojo</title>
+<title>Arandu v3.3.51 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0e">
@@ -3760,25 +3760,80 @@ html[data-theme="light"] .porta-box{
 .hist-nota{
   margin: 10px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-3);
 }
-/* a tabela do histórico cabe inteira na largura do celular: nada de cortar
-   o botão da última coluna */
-.table--hist{ table-layout: fixed; width: 100%; }
-.table--hist th:nth-child(1), .table--hist td:nth-child(1){ width: 38%; }
-.table--hist th:nth-child(2), .table--hist td:nth-child(2){ width: 20%; }
-.table--hist th:nth-child(3), .table--hist td:nth-child(3){ width: 26%; }
-.table--hist th:nth-child(4), .table--hist td:nth-child(4){ width: 16%; }
-.table--hist th:nth-child(5), .table--hist td:nth-child(5){ width: 64px; }
+/* histórico financeiro · no computador são colunas; no celular cada mês vira
+   um cartão (nada de tabela espremida, nada de texto fora da diagramação) */
+.table--hist{ width: 100%; table-layout: fixed; }
+/* largura de coluna em table-layout:fixed só vale no PRIMEIRO cabeçalho — é
+   por isso que as regras abaixo pegam th (e td, para o celular). */
+.table--hist th:nth-child(1), .table--hist td:nth-child(1){ width: 22%; }
+.table--hist th:nth-child(2), .table--hist td:nth-child(2){ width: 15%; }
+.table--hist th:nth-child(3), .table--hist td:nth-child(3){ width: 27%; }
+.table--hist th:nth-child(4), .table--hist td:nth-child(4){ width: 14%; }
+.table--hist th:nth-child(5), .table--hist td:nth-child(5){ width: 92px; }
+.table--hist .hist-acao .btn{ white-space: nowrap; padding-left: 9px; padding-right: 10px; gap: 4px; }
+.table--hist .hist-venc-th{ white-space: nowrap; }
+/* no computador a coluna de ação é estreita: fica só o ✓, com a dica no title */
+@media(min-width: 621px){
+  .table--hist .hist-receber .btn--rotulo{ display: none; }
+  .table--hist .hist-receber{ padding: 8px; border-radius: 9px; }
+  .table--hist .hist-receber .ico{ width: 15px; height: 15px; }
+  /* datas em uma linha só: "10/11" quebrando ao meio engordava a linha */
+  .table--hist .hist-venc, .table--hist .hist-when, .table--hist .hist-valor{ white-space: nowrap; }
+  .table--hist .hist-adiantada{
+    display: block; margin-top: 2px; font-size: 10px; line-height: 1.25;
+    color: var(--pos); font-variant-numeric: tabular-nums;
+  }
+}
 .table--hist td{ overflow-wrap: anywhere; }
 .table--hist .hist-when{ white-space: normal; }
+.hist-mes b{ font-size: 12.5px; }
+
 @media(max-width: 620px){
   .table--hist .hist-agora{ display: none; }
   .hist-nota{ font-size: 11px; }
-  .table--hist th:nth-child(1), .table--hist td:nth-child(1){ width: 34%; min-width: 0; }
-  .table--hist th:nth-child(2), .table--hist td:nth-child(2){ width: 18%; }
-  .table--hist th:nth-child(3), .table--hist td:nth-child(3){ width: 26%; }
-  .table--hist th:nth-child(5), .table--hist td:nth-child(5){ width: 56px; }
-  .table--hist .badge{ font-size: 10px; padding: 2px 6px; }
-  .table--hist .btn--sm span.btn--rotulo{ display: none; }
+
+  /* ---- cartões ---- */
+  .table--hist thead{ display: none; }
+  .table--hist, .table--hist tbody{ display: block; width: 100%; }
+  .table--hist tr.hist-linha, .table--hist tr.hist-linha--vazia{
+    display: grid; width: 100%; box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "mes     acao"
+      "status  acao"
+      "vence   valor";
+    gap: 2px 10px; align-items: center;
+    padding: 9px 10px; margin-bottom: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-soft); border-radius: 11px;
+  }
+  .table--hist tr.hist-linha:last-child{ margin-bottom: 0; }
+  .table--hist tr.hist-linha--atual{
+    border-color: color-mix(in oklab, var(--accent) 34%, var(--line-soft));
+    background: color-mix(in oklab, var(--accent) 7%, var(--surface-2));
+  }
+  .table--hist tr.hist-linha > td, .table--hist tr.hist-linha--vazia > td{
+    display: block; width: auto; padding: 0; border: 0; background: none;
+    min-width: 0; overflow-wrap: anywhere;
+  }
+  .table--hist tr.hist-linha--atual > td{ background: none; }
+  .table--hist .hist-mes{ grid-area: mes; }
+  .table--hist .hist-mes b{ font-size: 13px; }
+  .table--hist .hist-vence{ display: block; font-size: 10.5px; color: var(--ink-3); }
+  .table--hist .hist-status{ grid-area: status; margin-top: 2px; }
+  .table--hist .hist-venc{
+    grid-area: vence; font-size: 10.5px; color: var(--ink-3); white-space: normal;
+  }
+  .table--hist .hist-venc::before{ content: "vence "; }
+  .table--hist .hist-valor{
+    grid-area: valor; font-size: 12.5px; text-align: right;
+    white-space: nowrap;
+  }
+  .table--hist .hist-acao{ grid-area: acao; align-self: center; text-align: right; }
+  .table--hist .hist-acao .btn--sm{ white-space: nowrap; padding-left: 9px; padding-right: 9px; }
+  .table--hist .hist-linha > td:last-child{ padding-right: 0; }
+  .table--hist .hist-acao .btn--rotulo{ display: inline; }
+  .table--hist .hist-linha--vazia .hist-valor{ color: var(--ink-3); }
 }
 
 /* ---------- pagamento adiantado ---------- */
@@ -3823,7 +3878,7 @@ html[data-theme="light"] .porta-box{
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.50 "" · build 2026-12-03 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.51 "" · build 2026-12-03 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -5043,7 +5098,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.50', build: 'no' };
+const APP = { version: '3.3.51', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -7374,7 +7429,9 @@ function viewAlunos() {
     <div class="row row-wrap" style="gap:10px">
       <div class="search" style="flex:1;min-width:200px">
         ${icon('search', 15)}
-        <input type="search" id="alunoSearch" value="${esc(UI.query)}" placeholder="Nome, apelido ou localidade" aria-label="Buscar aluno" autocomplete="off">
+        <!-- a busca é redesenhada a cada letra: guardar o foco/cursor evita que
+             o teclado do celular caia no meio da digitação -->
+        <input type="search" id="alunoSearch" value="${esc(UI.query)}" placeholder="Nome, apelido ou localidade" aria-label="Buscar aluno" autocomplete="off" data-foco="${UI.query ? 'fim' : ''}">
       </div>
       <div class="seg" role="group" aria-label="Ordenar">
         ${[['name', 'Nome'], ['belt', 'Faixa'], ['freq', 'Frequência'], ['join', 'Entrada']].map(([k, l]) => `
@@ -9472,6 +9529,14 @@ function renderPage(preserveFocus = true) {
     if (openCount) { b.textContent = openCount; b.hidden = false; } else { b.hidden = true; }
   });
 
+  /* Campo de busca de Alunos: se o teclado está aberto nele, volta para lá
+     depois do redesenho (o valor já está no HTML, o cursor vai para o fim). */
+  const busca = document.querySelector('[data-foco="fim"]');
+  if (busca && document.activeElement === document.body) {
+    busca.focus();
+    try { busca.setSelectionRange(busca.value.length, busca.value.length); } catch (_) {}
+  }
+
   if (focusId) {
     const el = document.getElementById(focusId);
     if (el) {
@@ -9517,7 +9582,12 @@ function go(page, opts = {}) {
   closeSheet();
   renderPage();
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-  document.getElementById('pageHost')?.focus({ preventScroll: true });
+  /* o foco vai para a página só quando ninguém está digitando: roubar o foco
+     com a ficha aberta deixava o campo surdo no celular */
+  const caixa = document.activeElement;
+  const digitando = caixa && (caixa.tagName === 'INPUT' || caixa.tagName === 'TEXTAREA' ||
+    caixa.tagName === 'SELECT' || caixa.isContentEditable || caixa.closest?.('dialog[open]'));
+  if (!digitando) document.getElementById('pageHost')?.focus({ preventScroll: true });
 }
 
 /* ============================================================
@@ -10089,7 +10159,9 @@ function formStudent(id) {
       };
       ['f_category', 'f_plan'].forEach(id => dlg.querySelector('#' + id)?.addEventListener('change', sincronizar));
       sincronizar();
-      dlg.querySelector('#f_name')?.focus();
+      /* o <form> já foi anexado acima: focar aqui é o que abre o teclado */
+      const primeiro = dlg.querySelector('#f_nickname') || dlg.querySelector('#f_name');
+      if (primeiro) { try { primeiro.focus({ preventScroll: true }); } catch (_) { primeiro.focus(); } }
     }
   });
 }
@@ -10873,36 +10945,48 @@ function openPaymentHistory(id) {
     if (!r) {
       const quando = entrouQuando(mes);
       return `<tr class="hist-linha hist-linha--vazia">
-        <td><b style="font-size:12.5px">${mesPorExtenso(mes)}</b><small class="hist-vence">${quando ? `entrou no dojo em ${dateBR(s.joinDate)}` : 'nenhuma cobrança no mês'}</small></td>
-        <td class="num t-xs dim">—</td>
-        <td><span class="badge">${(ehEquipe(s) || s.bolsa) ? 'isento' : 'sem cobrança'}</span></td>
-        <td class="num t-xs dim" style="white-space:nowrap">—</td>
-        <td class="num">${quando || ehEquipe(s) || s.bolsa ? '' : `<button class="btn btn--sm btn--accent" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${mes}" aria-label="Gerar a mensalidade de ${mesPorExtenso(mes)}" title="Gerar a mensalidade de ${mesPorExtenso(mes)}">${icon('plus', 12)}<span class="btn--rotulo">Gerar</span></button>`}</td>
+        <td class="hist-mes"><b>${mesPorExtenso(mes)}</b><small class="hist-vence">${quando ? `entrou no dojo em ${dateBR(s.joinDate)}` : 'nenhuma cobrança no mês'}</small></td>
+        <td class="num t-xs dim hist-valor" data-rotulo="valor">—</td>
+        <td class="hist-status" data-rotulo="status"><span class="badge">${(ehEquipe(s) || s.bolsa) ? 'isento' : 'sem cobrança'}</span></td>
+        <td class="num t-xs dim hist-venc" data-rotulo="vence" style="white-space:nowrap">—</td>
+        <td class="num hist-acao">${quando || ehEquipe(s) || s.bolsa ? '' : `<button class="btn btn--sm btn--accent" type="button" data-act="gerar-mensalidade" data-id="${s.id}" data-mes="${mes}" aria-label="Gerar a mensalidade de ${mesPorExtenso(mes)}" title="Gerar a mensalidade de ${mesPorExtenso(mes)}">${icon('plus', 12)}<span class="btn--rotulo">Gerar</span></button>`}</td>
       </tr>`;
     }
     const st = situacaoDoMes(r, mes);
-    const podeAdiantar = r.pendente && r.dueDate > TODAY_ISO;
     const detalhePago = r.pago && r.pagamento
       ? `pago em ${dateBR(r.pagamento.paidAt)}${r.pagamento.method ? ` · ${esc(r.pagamento.method)}` : ''}`
       : '';
     const detalhe = r.pago ? `quitado${r.adiantado ? ' antes do vencimento' : ''}`
-      : r.pendente ? `${vencimentoPorExtenso(r.dueDate)}${podeAdiantar ? ' · pode adiantar' : ''}`
+      : r.pendente ? vencimentoPorExtenso(r.dueDate)
       : 'isento de cobrança';
     const valor = r.isento ? '<span class="badge">isento</span>' : money(r.valor);
     const acao = r.pendente
-      ? `<button class="btn btn--sm btn--accent" type="button" data-act="pay-hist" data-id="${r.escolhido.id}" aria-label="Receber ${money(r.valor)} de ${mesPorExtenso(mes)}">${icon('check', 11)}<span class="btn--rotulo">Receber</span></button>`
+      ? `<button class="btn btn--sm btn--accent hist-receber" type="button" data-act="pay-hist" data-id="${r.escolhido.id}" aria-label="Receber ${money(r.valor)} de ${mesPorExtenso(mes)}" title="Receber ${money(r.valor)} de ${mesPorExtenso(mes)}">${icon('check', 11)}<span class="btn--rotulo">Receber</span></button>`
       : r.pago ? `<button class="icon-btn" type="button" data-act="unpay-hist" data-id="${r.pagamento ? r.pagamento.id : r.escolhido.id}" aria-label="Desfazer o pagamento de ${mesPorExtenso(mes)}" title="Desfazer">${icon('refresh', 14)}</button>`
       : '';
     /* a conta do adiantamento, escrita por inteiro embaixo da linha */
     const notaAdiantada = r.pago && r.adiantado && r.pagamento
-      ? `<small class="hist-adiantada">vencia ${dateBR(r.pagamento.dueDate)} · pago ${dateBR(r.pagamento.paidAt)} (${r.adiantado}d antes)</small>`
+      ? `<small class="hist-adiantada">vencia ${dateBR(r.pagamento.dueDate)} · ${r.adiantado}d antes</small>`
+      : '';
+    /* No celular a tabela do histórico não cabe: cada mês vira um cartão
+       (mês + status, vencimento e valor, data do pagamento e o botão). No
+       computador continuam as colunas. O mesmo HTML serve aos dois. */
+    const rotuloAdiantada = r.pago && r.pagamento && r.adiantado
+      ? `<small class="hist-adiantada">vencia ${dateBR(r.pagamento.dueDate)} · ${r.adiantado}d antes</small>`
       : '';
     return `<tr class="hist-linha${mes === CUR_MONTH ? ' hist-linha--atual' : ''}">
-      <td><b style="font-size:12.5px">${mesPorExtenso(mes)}${mes === CUR_MONTH ? ' <span class="hist-agora">agora</span>' : ''}</b><small class="hist-vence">${esc(detalhe)}</small></td>
-      <td class="num">${valor}</td>
-      <td><span class="${st.classe}">${st.rotulo}</span>${detalhePago ? `<small class="hist-when">${detalhePago}</small>` : r.pendente ? `<small class="hist-when">${r.lancamentos > 1 ? `${r.lancamentos} lançamentos` : 'em aberto'}</small>` : ''}${notaAdiantada}</td>
-      <td class="num t-xs dim" style="white-space:nowrap">${dateBR(r.dueDate)}</td>
-      <td class="num">${acao}</td>
+      <td class="hist-mes">
+        <b>${mesPorExtenso(mes)}${mes === CUR_MONTH ? ' <span class="hist-agora">agora</span>' : ''}</b>
+        <small class="hist-vence">${esc(detalhe)}</small>
+      </td>
+      <td class="num hist-valor" data-rotulo="valor">${valor}</td>
+      <td class="hist-status" data-rotulo="status">
+        <span class="${st.classe}">${st.rotulo}</span>
+        ${detalhePago ? `<small class="hist-when">${detalhePago}</small>` : r.pendente ? `<small class="hist-when">${r.lancamentos > 1 ? `${r.lancamentos} lançamentos` : 'em aberto'}</small>` : ''}
+        ${rotuloAdiantada}
+      </td>
+      <td class="num t-xs dim hist-venc" data-rotulo="vence">${dateBR(r.dueDate)}</td>
+      <td class="num hist-acao">${acao}</td>
     </tr>`;
   };
 
@@ -10945,7 +11029,7 @@ function openPaymentHistory(id) {
       </div>
       <div class="table-wrap">
         <table class="table table--hist" style="font-size:12.5px">
-          <thead><tr><th>Mês</th><th class="num">Valor</th><th>Status</th><th class="num">Vencimento</th><th class="num"></th></tr></thead>
+          <thead><tr><th>Mês</th><th class="num">Valor</th><th>Status</th><th class="num hist-venc-th">Venc.</th><th class="num"></th></tr></thead>
           <tbody>${resumos.map(linha).join('')}</tbody>
         </table>
       </div>
@@ -10955,14 +11039,14 @@ function openPaymentHistory(id) {
           : atualEmAberto && atualEmAberto.pago
             ? `Em dia.${atualEmAberto.adiantado ? ` A mensalidade de ${mesPorExtenso(CUR_MONTH)} foi paga adiantada.` : ''}`
           : atualEmAberto
-            ? `Em dia. A mensalidade de ${mesPorExtenso(CUR_MONTH)} ${vencimentoPorExtenso(atualEmAberto.dueDate)} — pode ser paga antes, e aí entra como adiantada.`
+            ? `Em dia. A mensalidade de ${mesPorExtenso(CUR_MONTH)} ${vencimentoPorExtenso(atualEmAberto.dueDate)}.`
             : `Em dia. A mensalidade de ${mesPorExtenso(CUR_MONTH)} está quitada.`
       }</p>` : ''}
     </div>`;
 
   openSheet({
     title: esc(Stats.displayName(s)),
-    sub: `mensalidade vence dia ${s.dueDay} · dá para pagar adiantado`,
+    sub: `mensalidade vence dia ${s.dueDay}`,
     size: 'sheet--hist',
     body: `<div class="row" style="gap:12px;align-items:center;margin-bottom:16px">
         ${avatarHTML(s, 'mini-avatar--lg')}
@@ -11100,8 +11184,17 @@ function registrarEventos() {
       document.getElementById('globalSearch')?.focus();
     }
     if (e.target.id === 'alunoSearch') {
-      UI.query = e.target.value;
+      /* redesenhar a cada letra tirava o campo do DOM embaixo do dedo: no
+         celular a digitação parava. Redesenha só quando o texto muda mesmo. */
+      const agora = e.target.value;
+      if (agora === UI.query) return;
+      UI.query = agora;
       renderPage();
+      const campo = document.getElementById('alunoSearch');
+      if (campo) {
+        campo.focus();
+        try { campo.setSelectionRange(campo.value.length, campo.value.length); } catch (_) {}
+      }
     }
   });
   document.addEventListener('change', e => {
@@ -11259,20 +11352,51 @@ function montarShell() {
 }
 
 /* ---------- tela cheia ----------
-   A tela cheia é do SISTEMA, não do JavaScript. Pedir requestFullscreen no
-   celular faz o Android mostrar o aviso "para sair da tela cheia, arraste de
-   cima para baixo" — que é justamente o que não se quer no tatame. O app
-   instalado já abre sem barra nenhuma pelo próprio manifesto
-   (display_override: fullscreen/standalone); no navegador ele usa a área da
-   janela e pronto. Aqui só se impede o banner de "instale o app". */
+   O app instalado tem de abrir SEM barra do sistema e SEM barra de gestos.
+
+   Dois caminhos, um de reserva do outro:
+   1. o manifesto declara display "fullscreen": o app instalado já nasce em
+      tela cheia, sem aviso nenhum (é a janela do próprio programa);
+   2. a API de tela cheia entra quando o manifesto não basta (navegador,
+      instalação antiga): pede no boot, no primeiro toque e sempre que o app
+      volta a ficar visível — minimizar, abrir outro app e voltar cai aqui. */
 const AranduTela = {
   ligado: false,
+  pedindo: false,
   instalado() {
     return window.matchMedia('(display-mode: standalone)').matches ||
       window.matchMedia('(display-mode: fullscreen)').matches ||
       window.navigator.standalone === true;
   },
-  tentar() { return false; },                 /* não existe mais pedido de tela cheia */
+  noCelular() {
+    return AranduTela.instalado() ||
+      (window.matchMedia('(pointer: coarse)').matches && innerWidth < 1100);
+  },
+  tentar() {
+    if (document.fullscreenElement) { AranduTela.ligado = true; return true; }
+    if (!AranduTela.noCelular() || AranduTela.pedindo) return false;
+    const raiz = document.documentElement;
+    const pedir = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
+    if (!pedir) return false;
+    AranduTela.pedindo = true;
+    let r;
+    try { r = pedir.call(raiz, { navigationUI: 'hide' }); } catch (_) { r = null; }
+    if (!r || !r.then) { AranduTela.pedindo = false; return false; }
+    r.then(() => {
+      AranduTela.ligado = true;
+      AranduTela.travarRetrato();
+    }).catch(() => {
+      /* sem gesto do usuário o navegador recusa: tenta de novo no próximo toque */
+    }).finally(() => { AranduTela.pedindo = false; });
+    return true;
+  },
+  /* retrato: o painel foi desenhado na vertical. Se o aparelho recusar, segue. */
+  travarRetrato() {
+    try { screen.orientation?.lock?.('portrait').catch(() => {}); } catch (_) {}
+  },
+  sair() {
+    try { document.exitFullscreen?.(); } catch (_) {}
+  },
   silenciar() {
     if (window.__aranduSilencio) return;
     window.__aranduSilencio = true;
@@ -11281,7 +11405,57 @@ const AranduTela = {
       window.__instalarAdiado = ev;
     });
   },
-  armar() { AranduTela.silenciar(); }
+  /* a tela cheia do celular não é um evento único: o sistema derruba a tela
+     cheia quando o app sai para segundo plano, quando outro aplicativo abre e
+     quando a orientação muda. Por isso o gatilho fica armado para sempre — a
+     cada toque, se a tela cheia caiu, ela é pedida de novo. */
+  armar() {
+    AranduTela.silenciar();
+    /* 1) já no boot: vale para o app instalado que nasce em tela cheia */
+    AranduTela.tentar();
+
+    /* 2) todo toque/tecla é um gesto válido: se a tela cheia não está de pé,
+          pede outra vez. Fica ligado a vida inteira do app — antes o ouvinte
+          era removido no primeiro sucesso e, quando o sistema derrubava a tela
+          cheia ao minimizar, ninguém pedia de volta. */
+    const disparar = () => {
+      if (!document.fullscreenElement) AranduTela.tentar();
+    };
+    window.addEventListener('pointerdown', disparar, { capture: true, passive: true });
+    window.addEventListener('touchstart', disparar, { capture: true, passive: true });
+    window.addEventListener('click', disparar, true);
+    window.addEventListener('keydown', disparar, true);
+
+    /* 3) voltou ao app (minimizou, abriu outro programa): entra de novo.
+          O toque que traz o app de volta é o gesto que a API exige — por isso
+          tentamos aqui (pode falhar, sem gesto) e marcamos que está pendente,
+          para o próximo toque resolver. */
+    /* nunca com o teclado aberto: reentrar em tela cheia redimensiona a tela e
+       derruba a digitação no meio (o campo fica surdo no celular) */
+    const digitando = () => {
+      const el = document.activeElement;
+      return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' ||
+        el.tagName === 'SELECT' || el.isContentEditable);
+    };
+    const reentrar = (espera = 120) => {
+      if (document.fullscreenElement) return;
+      setTimeout(() => { if (!digitando()) AranduTela.tentar(); }, espera);
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reentrar(60);
+    });
+    window.addEventListener('focus', () => reentrar());
+    window.addEventListener('pageshow', () => reentrar(60));
+    window.addEventListener('resize', () => {
+      /* a barra do sistema some e volta e o navegador devolve o tamanho: se a
+         tela cheia caiu junto, é sinal de que precisa pedir de novo */
+      if (!document.fullscreenElement) reentrar(400);
+    });
+    window.addEventListener('orientationchange', () => setTimeout(() => AranduTela.tentar(), 400));
+    document.addEventListener('fullscreenchange', () => {
+      AranduTela.ligado = Boolean(document.fullscreenElement);
+    });
+  }
 };
 
 function bootApp() {
@@ -11305,6 +11479,9 @@ function bootApp() {
   const splash = document.getElementById('splash');
   if (splash) { splash.classList.add('is-done'); setTimeout(() => splash.remove(), 320); }
   window.__aranduBootOk = true;
+
+  /* tela cheia ANTES da senha: a porta de entrada já aparece sem barra */
+  AranduTela.tentar();
 
   /* sem sessão válida não existe painel: a porta de entrada aparece primeiro */
   if (!sessaoValida()) {
