@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.52" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.53" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.52 · Sistema do Dojo</title>
+<title>Arandu v3.3.53 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b0c0e">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
+<style>html{background:#000}body{background:#000}</style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3323,8 +3325,11 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
   letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3);
 }
 .pin-key--fn span{ display: inline; }
-/* teclado sem as teclas de função: o 0 fecha a última linha no meio */
+/* última linha: 0 no meio e "limpar" à direita, para apagar o que foi digitado
+   sem trocar de usuário nem recarregar */
 .pin-pad .pin-key[data-pin="0"]{ grid-column: 2; }
+.pin-pad .pin-limpar{ grid-column: 3; gap: 4px; }
+.pin-pad .pin-limpar .ico{ width: 12px; height: 12px; opacity: .8; }
 .pin-pad.is-full .pin-key[data-pin]{ opacity: .55; }
 .pin-pad.is-enviando{ opacity: .6; pointer-events: none; }
 .porta-box .pin-bullets + .pin-pad{ margin-top: 8px; }
@@ -3886,7 +3891,7 @@ html[data-theme="light"] .porta-box{
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.52 "" · build 2026-12-03 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.53 "" · build 2026-12-03 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4524,6 +4529,8 @@ function montarPorta(motivo = '') {
         <div class="pin-pad" id="portaPad" role="group" aria-label="Teclado numérico">
           ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="pin-key" type="button" data-pin="${n}">${n}</button>`).join('')}
           <button class="pin-key" type="button" data-pin="0">0</button>
+          <button class="pin-key pin-key--fn pin-limpar" type="button" data-limpar="1"
+                  aria-label="Limpar a senha digitada" title="Limpar a senha digitada">${icon('close', 14)}<span>limpar</span></button>
         </div>
         <p class="porta-erro" id="portaErro" role="alert" hidden></p>
         <p class="porta-nota" id="portaNota">${motivo ? esc(motivo) : ''}</p>
@@ -4590,6 +4597,12 @@ function montarPorta(motivo = '') {
   };
 
   pad.addEventListener('click', e => {
+    if (e.target.closest('[data-limpar]')) {
+      if (enviando) return;
+      erro.hidden = true;
+      limpar();
+      return;
+    }
     const tecla = e.target.closest('[data-pin]');
     if (tecla) digitar(tecla.dataset.pin);
   });
@@ -5109,7 +5122,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.52', build: 'no' };
+const APP = { version: '3.3.53', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -6371,8 +6384,9 @@ function applyTheme(t) {
   /* a textura das barras é uma imagem: refazer com a cor do tema novo */
   if (typeof applyBarsTexture === 'function') applyBarsTexture();
   AranduStore.gravar('arandu.theme', t);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', t === 'dark' ? '#0b0c0e' : '#efece4');
+  /* a barra do sistema é preta nos dois temas: trocar de tema não pode mais
+     acender uma faixa clara no topo do app instalado */
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', '#000000'));
   /* o menu de páginas é montado no shell: sem piscar assim a casca, o item
      "Tema claro/escuro" ficaria com o rótulo antigo depois da troca */
   montarShellCardapio();
@@ -9078,7 +9092,6 @@ function viewRelatorios() {
       <p class="ph-sub">Retenção, frequência, caixa e comportamento dos alunos em ${monthBR(m)} — com coortes reais, projeção estatística e diagnóstico em texto claro.</p>
     </div>
     <div class="page-actions">
-      <button class="btn btn--ghost" type="button" data-act="cards-reset" title="Devolver os cartões à ordem original">${icon('refresh', 15)} Ordem dos cartões</button>
       ${monthNav}
       <span class="acoes-relatorio acoes-relatorio--topo">
         <button class="btn btn--ghost" type="button" data-act="export-report">${icon('download', 15)} Exportar CSV</button>
@@ -9697,11 +9710,6 @@ const ACTIONS = {
     }
     renderPage();
     toast('Posição dos cartões reiniciada em todas as páginas.');
-  },
-  'cards-reset': () => {
-    if (window.CardDrag) CardDrag.reset();
-    renderPage();
-    toast('Ordem dos cartões restaurada.');
   },
   'cols-reset': () => {
     /* volta ao padrão de fábrica: ordem original e só as colunas essenciais visíveis */
@@ -11471,8 +11479,13 @@ const AranduTela = {
     return AranduTela.instalado() ||
       (window.matchMedia('(pointer: coarse)').matches && innerWidth < 1100);
   },
+  /* app instalado já abre sem as barras do sistema: pedir fullscreen nele é o
+     que fazia aparecer o aviso "para sair da tela cheia, arraste de cima para
+     baixo" — o manifesto (display: fullscreen) já resolve, e o aviso sai do
+     próprio sistema porque o app está em "modo aplicativo". */
   tentar() {
     if (document.fullscreenElement) { AranduTela.ligado = true; return true; }
+    if (AranduTela.instalado()) { AranduTela.ligado = true; return true; }
     if (!AranduTela.noCelular() || AranduTela.pedindo) return false;
     const raiz = document.documentElement;
     const pedir = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
@@ -11518,7 +11531,7 @@ const AranduTela = {
           era removido no primeiro sucesso e, quando o sistema derrubava a tela
           cheia ao minimizar, ninguém pedia de volta. */
     const disparar = () => {
-      if (!document.fullscreenElement) AranduTela.tentar();
+      if (!document.fullscreenElement && !AranduTela.instalado()) AranduTela.tentar();
     };
     window.addEventListener('pointerdown', disparar, { capture: true, passive: true });
     window.addEventListener('touchstart', disparar, { capture: true, passive: true });
@@ -11537,7 +11550,7 @@ const AranduTela = {
         el.tagName === 'SELECT' || el.isContentEditable);
     };
     const reentrar = (espera = 120) => {
-      if (document.fullscreenElement) return;
+      if (document.fullscreenElement || AranduTela.instalado()) return;
       setTimeout(() => { if (!digitando()) AranduTela.tentar(); }, espera);
     };
     document.addEventListener('visibilitychange', () => {

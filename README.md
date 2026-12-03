@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.52` · zero dependências · funciona offline
+`v3.3.53` · zero dependências · funciona offline
 
 </div>
 
@@ -25,7 +25,7 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.52 |
+| **Versão** | 3.3.53 |
 | **App** | `index.html` — 787,8 KB, tudo embutido (CSS, JS, SVG, ícones) |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
@@ -181,6 +181,7 @@ semântica, viewport e acessibilidade do HTML.
 
 | Versão | O que trouxe |
 | :--- | :--- |
+| **3.3.53** | app instalado abre em tela cheia sem o aviso do sistema, abertura preta e animada (sem a tela branca do ícone), botão **Limpar** ao lado do zero no login e sem o botão "Ordem dos cartões" em Relatórios |
 | **3.3.52** | vencimento é sempre o dia que o aluno escolheu (o pagamento adiantado não muda mais a data), histórico financeiro redesenhado em cartões com a linha do tempo "vence → pago" e a coluna Aluno das mensalidades só com o nome, mais estreita |
 | **3.3.51** | tela cheia no celular desde a senha e de volta ao reabrir o app, campo de cadastro que aceita digitação sempre (busca, troca de página e foco do formulário), histórico financeiro em cartões no celular e fora o "pode adiantar" |
 | **3.3.50** | pagamento adiantado com a conta do vencimento no histórico, valor por linha nas mensalidades (recebe o quanto o aluno pagou) e histórico que acompanha a virada do mês |
