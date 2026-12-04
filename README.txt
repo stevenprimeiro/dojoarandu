@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.68
+versão 3.3.69
 
 ================================================================
 O QUE É
@@ -16,7 +16,7 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         659.9 KB
+  index.html                         661.5 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.5 KB
   assets/icon-192.png                  4.6 KB
@@ -93,20 +93,21 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.68)
+NESTA VERSÃO (3.3.69)
 ================================================================
 
-- O tigre entra no lugar do dragão: O terceiro retrato deixa de ser o dragão e passa a ser um tigre, de frente, na mesma pintura de tinta: orelhas redondas, testa marcada, focinho largo com bigodes, crina em pinceladas que afinam e as listras sugeridas pelas falhas….
+- O retrato de quem está logado aparece no menu: Faltava justamente onde a pergunta "quem está usando?" é feita.
+- Os retratos da entrada 40% maiores: A tela de entrada é a primeira coisa que o professor vê no tatame, e os três nomes estavam com retratos pequenos demais para escolher sem olhar duas vezes.
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.69 · 2026-12-04
   3.3.68 · 2026-12-04
   3.3.67 · 2026-12-04
   3.3.66 · 2026-12-04
   3.3.65 · 2026-12-04
-  3.3.64 · 2026-12-04
 
 Histórico completo, versão por versão: com o autor do projeto.
 

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.68" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.69" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.68 · Sistema do Dojo</title>
+<title>Arandu v3.3.69 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -3276,11 +3276,11 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
    segue o alfa da imagem) e pelo nome em cor cheia. Retrato de 53 px. */
 .porta-users{
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px; margin-top: 14px;
+  gap: 8px; margin-top: 14px;
 }
 .porta-user{
   display: flex; flex-direction: column; align-items: center; gap: 8px;
-  padding: 4px 2px 8px; min-height: 112px; justify-content: flex-end;
+  padding: 4px 2px 8px; min-height: 148px; justify-content: flex-end;
   border: 0; border-radius: var(--r-s);
   background: transparent; color: var(--ink-3);
   font: inherit; cursor: pointer; min-width: 0;
@@ -3289,7 +3289,7 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
 }
 .porta-user-avatar{
   display: grid; place-items: center; position: relative;
-  width: 74px; height: 74px; border-radius: 0; overflow: visible;   /* +20% */
+  width: 104px; height: 104px; border-radius: 0; overflow: visible;   /* +40% sobre 74 */
   background: transparent; border: 0;
   font-family: var(--font-display); font-size: 18px; color: var(--ink-3);
   transition: transform .16s var(--ease), filter .16s var(--ease);
@@ -3300,6 +3300,21 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
 .rt--light{ display: none; }
 html[data-theme="light"] .rt--dark{ display: none; }
 html[data-theme="light"] .rt--light{ display: block; }
+
+/* O retrato dentro de qualquer caixa de perfil (menu de páginas, chip do topo,
+   cartão da barra lateral, folha "Quem está usando"): sem fundo, sem anel, sem
+   corte. A caixa só define o tamanho; a arte preenche. */
+.rt-caixa{ position: relative; background: transparent !important; border-radius: 0 !important; }
+.rt-caixa > .rt{ width: 100%; height: 100%; object-fit: contain; display: block; }
+.rt-caixa > .rt--light{ display: none; }
+html[data-theme="light"] .rt-caixa > .rt--dark{ display: none; }
+html[data-theme="light"] .rt-caixa > .rt--light{ display: block; }
+/* as iniciais existem, mas ficam escondidas: só aparecem se a arte não carregar */
+.rt-fim{ display: none; }
+.rt-caixa.sem-arte > .rt-fim{ display: block; }
+.user-card .avatar.rt-caixa{ width: 34px; height: 34px; }
+.user-chip .avatar.rt-caixa{ width: 30px; height: 30px; }
+.nav-pop-user .avatar.rt-caixa{ width: 34px; height: 34px; }
 
 .porta-user-avatar img{
   width: 100%; height: 100%; object-fit: contain;
@@ -3941,7 +3956,7 @@ html[data-theme="light"] .quem-avatar img{ filter: none; }
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.68 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.69 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4612,13 +4627,14 @@ function montarPorta(motivo = '') {
         <div class="porta-users" id="portaUsers" role="radiogroup" aria-label="Usuário do painel">
           ${USUARIOS.map((u, i) => `<button class="porta-user ${i === 0 ? 'is-on' : ''}" type="button" role="radio"
               aria-checked="${i === 0}" data-usuario="${u.id}">
-              <span class="porta-user-avatar" aria-hidden="true">
+              <span class="porta-user-avatar rt-caixa" aria-hidden="true">
                 <img class="rt rt--dark" src="assets/equipe/${esc(u.id)}-tinta-branca.png" alt=""
-                     width="74" height="74" loading="eager"
-                     onerror="this.remove();this.parentNode.textContent='${esc(u.nome[0] || '?')}'">
+                     width="104" height="104" loading="eager" decoding="async"
+                     onerror="this.remove();this.parentNode.classList.add('sem-arte')">
                 <img class="rt rt--light" src="assets/equipe/${esc(u.id)}-tinta-preta.png" alt=""
-                     width="74" height="74" loading="eager"
-                     onerror="this.remove();this.parentNode.textContent='${esc(u.nome[0] || '?')}'">
+                     width="104" height="104" loading="eager" decoding="async"
+                     onerror="this.remove();this.parentNode.classList.add('sem-arte')">
+                <span class="rt-fim">${esc(u.nome[0] || '?')}</span>
               </span>
               <b>${esc(u.nome)}</b>
             </button>`).join('')}
@@ -5273,7 +5289,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.68', build: 'no' };
+const APP = { version: '3.3.69', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -6378,6 +6394,21 @@ const USUARIOS = [
 ];
 const usuarioAtual = () => USUARIOS.find(u => u.id === UI.usuario) || USUARIOS[0];
 
+/* Retrato do perfil logado, nos dois temas: um desenho, duas tintas.
+   As duas chapas entram sempre; quem escolhe é o CSS (.rt--dark / .rt--light).
+   `iniciais` é só a rede de segurança: se a arte não carregar, a classe .sem-arte
+   no pai revela as iniciais no lugar da imagem em falta.
+   A página de entrada usa 40% a mais: 104 px (era 74). */
+function retratoQuem(lado = 30, iniciais = '') {
+  const id = esc(usuarioAtual().id);
+  const falha = "this.remove();this.parentNode.classList.add('sem-arte')";
+  return `<img class="rt rt--dark" src="assets/equipe/${id}-tinta-branca.png" alt="" aria-hidden="true"
+               width="${lado}" height="${lado}" loading="eager" decoding="async" onerror="${falha}">
+          <img class="rt rt--light" src="assets/equipe/${id}-tinta-preta.png" alt="" aria-hidden="true"
+               width="${lado}" height="${lado}" loading="eager" decoding="async" onerror="${falha}">
+          ${iniciais ? `<span class="rt-fim" aria-hidden="true">${esc(iniciais)}</span>` : ''}`;
+}
+
 /* ---------- menu · quem está usando ----------
    O menu não oferece login: mostra QUEM está no painel e deixa só duas portas —
    voltar para o app ou trocar de login (que leva à tela de entrada). */
@@ -6396,14 +6427,7 @@ function formLogin() {
     size: 'sheet--sm login-sheet',
     body: `<div class="quem-usa">
       <div class="quem-card">
-        <span class="quem-avatar" aria-hidden="true">
-          <img class="rt rt--dark" src="assets/equipe/${esc(atual.id)}-tinta-branca.png" alt=""
-               width="52" height="52"
-               onerror="this.remove();this.parentNode.textContent='${esc(iniciais)}'">
-          <img class="rt rt--light" src="assets/equipe/${esc(atual.id)}-tinta-preta.png" alt=""
-               width="52" height="52"
-               onerror="this.remove();this.parentNode.textContent='${esc(iniciais)}'">
-        </span>
+        <span class="quem-avatar rt-caixa" aria-hidden="true">${retratoQuem(52, iniciais)}</span>
         <span class="quem-txt">
           <b>${esc(atual.nome)}</b>
           <small>${esc(atual.papel || 'Equipe do dojo')}</small>
@@ -7097,7 +7121,7 @@ function shellHTML() {
         </button>
         <button class="user-card" type="button" data-act="open-menu"
                 aria-haspopup="dialog" title="Trocar de usuário">
-          <span class="avatar">${esc(initials(usuarioAtual().nome))}</span>
+          <span class="avatar rt-caixa">${retratoQuem(34, initials(usuarioAtual().nome))}</span>
           <span class="who"><b>${esc(usuarioAtual().nome)}</b><small>${esc(usuarioAtual().papel)}</small></span>
           ${icon('more', 15)}
         </button>
@@ -7118,7 +7142,7 @@ function shellHTML() {
             <button class="icon-btn desk-only-tema" type="button" data-act="toggle-theme" aria-label="Alternar tema (${UI.theme === 'dark' ? 'claro' : 'escuro'})" title="Alternar tema">${icon(UI.theme === 'dark' ? 'sun' : 'moon', 17)}</button>
             <button class="user-chip" type="button" data-act="open-menu"
                     aria-haspopup="dialog" title="Trocar de usuário">
-              <span class="avatar">${esc(initials(usuarioAtual().nome))}</span>
+              <span class="avatar rt-caixa">${retratoQuem(30, initials(usuarioAtual().nome))}</span>
               <span class="who"><b>${esc(usuarioAtual().nome)}</b><small>${esc(usuarioAtual().papel)}</small></span>
               ${icon('more', 14)}
             </button>
@@ -7147,7 +7171,7 @@ function shellHTML() {
       <span class="nav-pop-sep"></span>
       <div class="nav-pop-list">
       <button class="nav-pop-user" type="button" data-act="open-menu">
-        <span class="avatar">${esc(initials(usuarioAtual().nome))}</span>
+        <span class="avatar rt-caixa">${retratoQuem(34, initials(usuarioAtual().nome))}</span>
         <span class="who"><b>${esc(usuarioAtual().nome)}</b><small>${esc(usuarioAtual().papel)}</small></span>
       </button>
       </div>
