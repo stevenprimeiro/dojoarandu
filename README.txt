@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.63
+versão 3.3.68
 
 ================================================================
 O QUE É
@@ -16,16 +16,19 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         658.9 KB
+  index.html                         659.9 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.5 KB
   assets/icon-192.png                  4.6 KB
   assets/icon-512.png                 12.4 KB
   assets/icon-maskable-512.png        10.6 KB
   assets/apple-touch-icon.png          4.3 KB
-  assets/equipe/anderson.png          23.0 KB
-  assets/equipe/nicholas.png          22.4 KB
-  assets/equipe/steven.png            26.9 KB
+  assets/equipe/anderson-tinta-branca.png    23.2 KB
+  assets/equipe/anderson-tinta-preta.png    19.4 KB
+  assets/equipe/nicholas-tinta-branca.png    24.4 KB
+  assets/equipe/nicholas-tinta-preta.png    20.9 KB
+  assets/equipe/steven-tinta-branca.png    24.5 KB
+  assets/equipe/steven-tinta-preta.png    21.1 KB
   README.md                          (esta página, em Markdown)
   README.txt                         (a mesma, em texto puro)
 
@@ -90,20 +93,20 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.63)
+NESTA VERSÃO (3.3.68)
 ================================================================
 
-- O retrato da equipe chegou também ao menu: A porta de entrada já mostrava lobo, águia e dragão, mas o cartão Quem está usando (menu) continuava com o disco de acento e a inicial do nome.
+- O tigre entra no lugar do dragão: O terceiro retrato deixa de ser o dragão e passa a ser um tigre, de frente, na mesma pintura de tinta: orelhas redondas, testa marcada, focinho largo com bigodes, crina em pinceladas que afinam e as listras sugeridas pelas falhas….
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
-  3.3.63 · 2026-12-04
-  3.3.62 · 2026-12-04
-  3.3.61 · 2026-12-04
-  3.3.60 · 2026-12-04
-  3.3.59 · 2026-12-04
+  3.3.68 · 2026-12-04
+  3.3.67 · 2026-12-04
+  3.3.66 · 2026-12-04
+  3.3.65 · 2026-12-04
+  3.3.64 · 2026-12-04
 
 Histórico completo, versão por versão: com o autor do projeto.
 

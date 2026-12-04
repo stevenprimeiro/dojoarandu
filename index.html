@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.63" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.68" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.63 · Sistema do Dojo</title>
+<title>Arandu v3.3.68 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -3294,23 +3294,30 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
   font-family: var(--font-display); font-size: 18px; color: var(--ink-3);
   transition: transform .16s var(--ease), filter .16s var(--ease);
 }
+/* retratos em tinta (sumi-ê): o tema escuro usa a tinta branca, o claro a preta.
+   As duas imagens estão no HTML; o CSS mostra só a do tema em vigor — assim a
+   troca de tema não pede recarga nem JavaScript. */
+.rt--light{ display: none; }
+html[data-theme="light"] .rt--dark{ display: none; }
+html[data-theme="light"] .rt--light{ display: block; }
+
 .porta-user-avatar img{
-  width: 100%; height: 100%; object-fit: contain; display: block;
-  filter: saturate(.82) brightness(.86);   /* apagado = não escolhido */
-  transition: filter .16s var(--ease);
+  width: 100%; height: 100%; object-fit: contain;
+  opacity: .62;                            /* apagado = não escolhido */
+  transition: opacity .16s var(--ease), filter .16s var(--ease);
 }
 .porta-user b{
   font-size: 12px; font-weight: 600; letter-spacing: -.01em;
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.porta-user:hover .porta-user-avatar img{ filter: saturate(.95) brightness(.96); }
+.porta-user:hover .porta-user-avatar img{ opacity: .82; }
 /* escolhido: a arte acende inteira, com brilho acompanhando o contorno da cabeça */
 .porta-user.is-on{ color: var(--ink); }
 .porta-user.is-on .porta-user-avatar{ transform: scale(1.06); }
 .porta-user.is-on .porta-user-avatar img{
-  filter: saturate(1) brightness(1)
-          drop-shadow(0 0 7px var(--accent-soft))
-          drop-shadow(0 3px 10px rgba(0,0,0,.45));
+  opacity: 1;
+  filter: drop-shadow(0 0 6px var(--accent-soft))
+          drop-shadow(0 3px 10px rgba(0,0,0,.35));
 }
 .porta-user.is-on b{ font-weight: 700; }
 .porta-user:focus-visible{ outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
@@ -3694,9 +3701,10 @@ html[data-theme="light"] .porta-box{
   font-family: var(--font-display); font-size: 15px; letter-spacing: .02em;
 }
 .quem-avatar img{
-  width: 100%; height: 100%; object-fit: contain; display: block;
+  width: 100%; height: 100%; object-fit: contain;
   filter: drop-shadow(0 2px 6px rgba(0,0,0,.35));
 }
+html[data-theme="light"] .quem-avatar img{ filter: none; }
 .quem-txt{ flex: 1; min-width: 0; }
 .quem-txt b{ display: block; font-size: 15px; color: var(--ink); line-height: 1.2; }
 .quem-txt small{ display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
@@ -3933,7 +3941,7 @@ html[data-theme="light"] .porta-box{
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.63 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.68 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4605,7 +4613,11 @@ function montarPorta(motivo = '') {
           ${USUARIOS.map((u, i) => `<button class="porta-user ${i === 0 ? 'is-on' : ''}" type="button" role="radio"
               aria-checked="${i === 0}" data-usuario="${u.id}">
               <span class="porta-user-avatar" aria-hidden="true">
-                <img src="assets/equipe/${esc(u.id)}.png" alt="" width="74" height="74"
+                <img class="rt rt--dark" src="assets/equipe/${esc(u.id)}-tinta-branca.png" alt=""
+                     width="74" height="74" loading="eager"
+                     onerror="this.remove();this.parentNode.textContent='${esc(u.nome[0] || '?')}'">
+                <img class="rt rt--light" src="assets/equipe/${esc(u.id)}-tinta-preta.png" alt=""
+                     width="74" height="74" loading="eager"
                      onerror="this.remove();this.parentNode.textContent='${esc(u.nome[0] || '?')}'">
               </span>
               <b>${esc(u.nome)}</b>
@@ -5261,7 +5273,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.63', build: 'no' };
+const APP = { version: '3.3.68', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -6385,7 +6397,11 @@ function formLogin() {
     body: `<div class="quem-usa">
       <div class="quem-card">
         <span class="quem-avatar" aria-hidden="true">
-          <img src="assets/equipe/${esc(atual.id)}.png" alt="" width="44" height="44"
+          <img class="rt rt--dark" src="assets/equipe/${esc(atual.id)}-tinta-branca.png" alt=""
+               width="52" height="52"
+               onerror="this.remove();this.parentNode.textContent='${esc(iniciais)}'">
+          <img class="rt rt--light" src="assets/equipe/${esc(atual.id)}-tinta-preta.png" alt=""
+               width="52" height="52"
                onerror="this.remove();this.parentNode.textContent='${esc(iniciais)}'">
         </span>
         <span class="quem-txt">

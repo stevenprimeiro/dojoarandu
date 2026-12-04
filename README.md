@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.63` · zero dependências · base no Supabase · abre offline
+`v3.3.68` · zero dependências · base no Supabase · abre offline
 
 </div>
 
@@ -25,7 +25,7 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.63 |
+| **Versão** | 3.3.68 |
 | **App** | `index.html` — 658 KB, tudo embutido (CSS, JS, SVG, ícones) · **sem base de dados dentro** |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
@@ -152,6 +152,11 @@ semântica, viewport e acessibilidade do HTML.
 
 | Versão | O que trouxe |
 | :--- | :--- |
+| **3.3.68** | o terceiro retrato da equipe passa de dragão para tigre, na mesma pintura de tinta |
+| **3.3.67** | dragão de volta à posição frontal e os respingos de tinta fora das três artes |
+| **3.3.66** | dragão refeito na referência de pincel: cabeça em três quartos, bigodes em espiral, sem chifres |
+| **3.3.65** | a versão clara dos retratos passa a ser o negativo da escura (um desenho só) e o dragão perde os chifres |
+| **3.3.64** | retratos da equipe em pintura de tinta (sumi-ê): tinta branca no tema escuro e preta no claro, trocando pelo CSS |
 | **3.3.63** | o cartão Quem está usando passa a mostrar o retrato da equipe no lugar da inicial, com o papel embaixo do nome |
 | **3.3.62** | a mensagem de leitura negada mostra o motivo cru do banco e manda verificar, em vez de adivinhar o conserto; requisição negada passa a aparecer no console |
 | **3.3.61** | a mensagem de leitura negada aponta o arquivo de conserto do 3b (`docs/supabase-conserto-3b.sql`) em vez do passo 4 inteiro |
