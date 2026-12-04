@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.58" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.62" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.58 · Sistema do Dojo</title>
+<title>Arandu v3.3.62 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -3270,16 +3270,17 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
   transform: scale(1.08);
 }
 /* cartões de usuário: três, lado a lado, o escolhido fica aceso */
-/* Cartões de usuário sem moldura: o escolhido se distingue pelo círculo aceso em
-   volta do retrato (anel no fundo do cartão), nunca por borda no cartão ou na
-   foto. Área de toque grande, retrato de 44 px. */
+/* Cartões de usuário sem moldura nem círculo: a arte aparece inteira, com o fundo
+   transparente à mostra — o retrato não é recortado por recipiente nenhum. O
+   escolhido se distingue pelo brilho em volta da própria silhueta (drop-shadow
+   segue o alfa da imagem) e pelo nome em cor cheia. Retrato de 53 px. */
 .porta-users{
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px; margin-top: 14px;
 }
 .porta-user{
   display: flex; flex-direction: column; align-items: center; gap: 8px;
-  padding: 6px 4px 8px;
+  padding: 4px 2px 8px; min-height: 112px; justify-content: flex-end;
   border: 0; border-radius: var(--r-s);
   background: transparent; color: var(--ink-3);
   font: inherit; cursor: pointer; min-width: 0;
@@ -3287,31 +3288,33 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
   -webkit-tap-highlight-color: transparent;
 }
 .porta-user-avatar{
-  display: grid; place-items: center; position: relative; overflow: hidden;
-  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; position: relative;
+  width: 74px; height: 74px; border-radius: 0; overflow: visible;   /* +20% */
   background: transparent; border: 0;
-  font-family: var(--font-display); font-size: 15px; color: var(--ink-3);
-  transition: box-shadow .16s var(--ease), background .16s var(--ease);
+  font-family: var(--font-display); font-size: 18px; color: var(--ink-3);
+  transition: transform .16s var(--ease), filter .16s var(--ease);
 }
 .porta-user-avatar img{
   width: 100%; height: 100%; object-fit: contain; display: block;
-  transform: scale(1.08);          /* a arte já vem com respiro: come 4% sem cortar */
+  filter: saturate(.82) brightness(.86);   /* apagado = não escolhido */
+  transition: filter .16s var(--ease);
 }
 .porta-user b{
   font-size: 12px; font-weight: 600; letter-spacing: -.01em;
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.porta-user:hover{ color: var(--ink-2); }
-.porta-user:hover .porta-user-avatar{ background: var(--surface-2); }
-/* escolhido: disco de acento atrás do retrato, sem contorno */
+.porta-user:hover .porta-user-avatar img{ filter: saturate(.95) brightness(.96); }
+/* escolhido: a arte acende inteira, com brilho acompanhando o contorno da cabeça */
 .porta-user.is-on{ color: var(--ink); }
-.porta-user.is-on .porta-user-avatar{
-  background: var(--accent-soft);
-  box-shadow: 0 0 0 6px var(--accent-soft);
+.porta-user.is-on .porta-user-avatar{ transform: scale(1.06); }
+.porta-user.is-on .porta-user-avatar img{
+  filter: saturate(1) brightness(1)
+          drop-shadow(0 0 7px var(--accent-soft))
+          drop-shadow(0 3px 10px rgba(0,0,0,.45));
 }
 .porta-user.is-on b{ font-weight: 700; }
-.porta-user:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
-.porta-user:active .porta-user-avatar{ transform: scale(.97); }
+.porta-user:focus-visible{ outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.porta-user:active .porta-user-avatar{ transform: scale(.98); }
 
 /* falha ao abrir o painel: fica na porta, quebra linha e deixa copiar o erro */
 .porta-erro{
@@ -3923,7 +3926,7 @@ html[data-theme="light"] .porta-box{
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.58 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.62 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4595,7 +4598,7 @@ function montarPorta(motivo = '') {
           ${USUARIOS.map((u, i) => `<button class="porta-user ${i === 0 ? 'is-on' : ''}" type="button" role="radio"
               aria-checked="${i === 0}" data-usuario="${u.id}">
               <span class="porta-user-avatar" aria-hidden="true">
-                <img src="assets/equipe/${esc(u.id)}.png" alt="" width="44" height="44"
+                <img src="assets/equipe/${esc(u.id)}.png" alt="" width="74" height="74"
                      onerror="this.remove();this.parentNode.textContent='${esc(u.nome[0] || '?')}'">
               </span>
               <b>${esc(u.nome)}</b>
@@ -4736,7 +4739,7 @@ function mostrarFalhaDeAbertura(err) {
   let titulo, dica;
   if (/arandu_dojo/i.test(detalhe)) {
     titulo = 'O banco negou a leitura: a função da política está sem permissão.';
-    dica = 'Rode o passo 3b do docs/supabase-passo4-rls-por-usuario.sql (grant execute on public.arandu_dojo) e entre de novo.';
+    dica = 'Rode docs/supabase-veredito.sql no SQL Editor: ele diz em uma célula se falta o grant e resolve com uma linha.';
   } else if (/permission denied for table/i.test(detalhe)) {
     titulo = 'O banco negou a leitura: falta permissão na tabela.';
     dica = 'Rode o passo 2 do docs/supabase-passo2.sql (grant nas seis tabelas) e entre de novo.';
@@ -4865,7 +4868,11 @@ async function lerTudoDoBanco() {
          public.arandu_dojo" (política sem GRANT), "permission denied for table"
          (GRANT faltando), "JWT expired", coluna inexistente… */
       let detalhe = '';
-      try { detalhe = (await r.json())?.message || ''; } catch (_) {}
+      try {
+        const corpo = await r.json();
+        detalhe = corpo?.message || corpo?.msg || corpo?.hint || JSON.stringify(corpo).slice(0, 120);
+      } catch (_) { detalhe = r.statusText || ''; }
+      console.error(`[Arandu] ${t} respondeu ${r.status}`, detalhe);
       throw new Error(`[${t} ${r.status}] ${detalhe}`.trim());
     }
     return r.json();
@@ -5247,7 +5254,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.58', build: 'no' };
+const APP = { version: '3.3.62', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');

@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.58
+versão 3.3.62
 
 ================================================================
 O QUE É
@@ -16,16 +16,16 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         657.8 KB
+  index.html                         658.3 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.5 KB
   assets/icon-192.png                  4.6 KB
   assets/icon-512.png                 12.4 KB
   assets/icon-maskable-512.png        10.6 KB
   assets/apple-touch-icon.png          4.3 KB
-  assets/equipe/anderson.png          44.8 KB
-  assets/equipe/nicholas.png          44.3 KB
-  assets/equipe/steven.png            51.6 KB
+  assets/equipe/anderson.png          23.0 KB
+  assets/equipe/nicholas.png          22.4 KB
+  assets/equipe/steven.png            26.9 KB
   README.md                          (esta página, em Markdown)
   README.txt                         (a mesma, em texto puro)
 
@@ -90,21 +90,20 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.58)
+NESTA VERSÃO (3.3.62)
 ================================================================
 
-- Tela de entrada mais limpa: Saíram a frase "Sistema do dojo · entre para abrir o painel" e o rótulo "Quem está entrando" — o título, os três retratos e o teclado já dizem o que fazer.
-- Seleção sem borda: Antes, escolher a pessoa acendia duas molduras: uma no cartão e um anel fino em volta do retrato.
+- Diagnóstico sem chute: o app para de adivinhar o conserto: A mensagem de leitura negada dizia "rode o passo 3b", mas o dono do app comprovou no banco que a função já estava liberada ({postgres=X/postgres,authenticated=X/postgres}).
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.62 · 2026-12-04
+  3.3.61 · 2026-12-04
+  3.3.60 · 2026-12-04
+  3.3.59 · 2026-12-04
   3.3.58 · 2026-12-04
-  3.3.57 · 2026-12-04
-  3.3.56 · 2026-12-04
-  3.3.55 · 2026-12-04
-  3.3.54 · 2026-12-04
 
 Histórico completo, versão por versão: com o autor do projeto.
 
