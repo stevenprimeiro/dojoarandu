@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.56` · zero dependências · base no Supabase · abre offline
+`v3.3.58` · zero dependências · base no Supabase · abre offline
 
 </div>
 
@@ -25,8 +25,8 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.56 |
-| **App** | `index.html` — 652 KB, tudo embutido (CSS, JS, SVG, ícones) · **sem base de dados dentro** |
+| **Versão** | 3.3.58 |
+| **App** | `index.html` — 658 KB, tudo embutido (CSS, JS, SVG, ícones) · **sem base de dados dentro** |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
 | **Base** | Supabase · projeto `dojoarandu` · Postgres + RLS fechado |
@@ -106,79 +106,45 @@ do menu; o botão **Sair da conta** encerra a sessão e volta para a porta.
 
 ## Estrutura deste repositório
 
+O repositório publicado tem **cinco arquivos e uma pasta** — é tudo o que a página lê
+para abrir. Os outros arquivos deste projeto (código-fonte em `app/src/`, script de
+build, documentação, SQL do Supabase) **não vão para o repositório publicado**: ficam
+só na pasta de trabalho, para gerar e versionar o app.
+
 ```
 /
-├── index.html                  ← O APP (gerado; não editar à mão)
-├── manifest.webmanifest        ← instalação como app
+├── index.html                  ← O APP. Um arquivo, tudo dentro. É o que sobe.
+├── manifest.webmanifest        ← instalação como app (nome, ícone, tela cheia)
 ├── sw.js                       ← cache/offline (o nome do cache carrega a versão)
-├── assets/                     ← ícones do PWA
-├── app/
-│   ├── src/                    ← CÓDIGO-FONTE: 16 arquivos (CSS, JS, textura)
-│   ├── build.py                ← gera o index.html único a partir de src/
-│   └── release-meta.json       ← versão e canal
-├── docs/
-│   ├── CHANGELOG.md            ← histórico versão por versão
-│   ├── README.md               ← guia técnico (design system, motor de dados, faixa)
-│   ├── sincronia-supabase.md   ← como a base compartilhada funciona
-│   └── supabase-*.sql          ← scripts de provisionamento (tabelas, RLS, autoria)
-├── release/                    ← o pacote da versão atual (index.html, manifest, sw, assets, READMEs)
-├── scripts/                    ← sweep de UI (168 combinações) e auditoria de acessibilidade
-└── tools/                      ← empacotador de release, capturas, teste de realtime
+├── assets/
+│   ├── icon-192.png            ← ícone do PWA
+│   ├── icon-512.png            ← ícone do PWA em alta
+│   ├── icon-maskable-512.png   ← ícone para Android (recorte do sistema)
+│   ├── apple-touch-icon.png    ← ícone no iOS
+│   └── equipe/                 ← retrato de cada professor na tela de entrada
+│       ├── nicholas.png
+│       ├── anderson.png
+│       └── steven.png
+├── README.md                   ← esta página (Markdown)
+└── README.txt                  ← a mesma página em texto puro
 ```
+
+Nada aqui é editado à mão no repositório: `index.html` é gerado por `app/build.py` a
+partir de `app/src/`, e o pacote inteiro sai de `tools/make_release.py` em um ZIP
+(12 arquivos, 398 KB) com prefixo `arandu-v<versão>/`.
 
 ---
 
 ## Como é feito
 
 Um único arquivo, gerado a partir de `app/src/` (CSS, JS e a textura em data-URI)
-por `app/build.py`. O pacote de release carrega só o que a página lê: o
-`index.html`, o manifesto, o service worker e quatro ícones.
+por `app/build.py`: nada é editado à mão no `index.html` publicado. O que sobe para
+o repositório é só o pacote de release — os seis itens da árvore acima, sem
+documentação interna, sem SQL e sem base de dados.
 
-O código é verificado por dois scripts antes de fechar versão: um percorre 168
+Antes de fechar versão, o código passa por dois scripts: um percorre 168
 combinações de tela × tema × paleta conferindo o console, o outro audita
 semântica, viewport e acessibilidade do HTML.
-
----
-
-## Decisões de design
-
-- **A marca é um torii**, fundo preto, detalhe no acento. A abertura é preta e
-  caprichada — a primeira impressão é do dojo, não de um formulário.
-- **Seis acentos** (Brasa, Maré, Mata, Noite, Ouro, Sereia), todos com o mesmo
-  matiz preservado em tema claro e escuro.
-- **Cores financeiras e de turma são fixas:** receita verde, despesa azul,
-  Adulto vermelho, Kids azul. Cor aqui é informação, não enfeite.
-- **Textura de kimono** na diagonal, com slider de 0 a 100 (padrão no máximo,
-  "Suave" no meio, 0 = liso). A onda da lateral é a arte enviada, recortada e
-  emendada por espelhamento.
-- **No escuro, neon discreto:** acende em 3s, só no brilho de fundo, nunca muda a
-  cor da borda. No claro, sombra preta a 45° que escurece no hover.
-- **A faixa é desenhada**, não é emoji: ponteira à esquerda, graus como fitas
-  brancas de largura fixa, e a ponteira é que se alarga com o número de graus.
-- **Cartões arrastáveis** (só na web), com a ordem salva por página.
-- **Zero número inventado na interface:** todo valor sai de um registro do banco.
-  Recém-matriculado nunca aparece como risco alto — ele ainda não teve chance.
-
----
-
-## Limites conhecidos
-
-- **Realtime depende de WebSocket.** Em rede ruim ele cai e volta; durante a queda
-  o app segue funcionando na base local e enfileirando as mudanças.
-- **Sem sinal desde a primeira abertura**, o app não tem o que mostrar: ele precisa
-  de uma sessão ao menos uma vez para baixar a base.
-- **O ponto da nuvem diz o estado real**, não um rótulo fixo: verde é base
-  compartilhada ao vivo, âmbar é fila/reconexão, vermelho é sem sinal.
-- **Três usuários fixos.** Criar ou remover professor é feito no painel do Supabase
-  (o cadastro público está desligado de propósito).
-- **Repositório público, dados privados.** O código é aberto; a base com nome,
-  telefone e mensalidade de aluno vive só no Supabase.
-- **Três categorias de cadastro, duas naturezas de gente.** *Aluno* (mensal ou bolsista)
-  conta nas estatísticas e pode gerar cobrança; *professor* e *parceiro* fazem parte da
-  equipe — treinam, entram na chamada, mas não geram mensalidade nem entram em número
-  de aluno. O parceiro é a equipe que treina de vez em quando: aparece em visita ocasional.
-- **Bolsista fica fora do caixa, não da frequência.** Sem mensalidade e fora dos
-  balanços, mas presente na chamada e nos relatórios de assiduidade.
 
 ---
 
@@ -186,6 +152,8 @@ semântica, viewport e acessibilidade do HTML.
 
 | Versão | O que trouxe |
 | :--- | :--- |
+| **3.3.58** | tela de entrada sem as duas frases de instrução, retratos 30% maiores e seleção sem borda — a escolha aparece só no disco atrás do retrato |
+| **3.3.57** | login não entra mais em laço quando o banco recusa a leitura — a mensagem fica na tela com o motivo exato e botão de copiar — e a porta de entrada ganha os avatares da equipe (lobo, águia e dragão de frente) |
 | **3.3.56** | espelho local só vale para o mesmo usuário que o gravou, sincronia sem gravar a base duas vezes na abertura e um único ouvinte de foco para a fila |
 | **3.3.55** | login com aviso próprio de limite de tentativas e espera crescente depois de PIN errado, e sessão que não cai mais quando o celular fica sem sinal |
 | **3.3.54** | revisão de segurança: o app não carrega mais a base de alunos (tudo vem do Supabase), modo de verificação fora da URL, planilha exportada não executa fórmula, sem senhas antigas no código e sem ficar preso no cache antigo |
@@ -217,13 +185,14 @@ semântica, viewport e acessibilidade do HTML.
 | 3.3.28 | documento de atualização de cadastro e matrícula pelo app |
 | 3.3.20–27 | calendário, cartões arrastáveis, sombras, menu central, alinhamentos mobile |
 
-O histórico completo, versão por versão, está em **[`README.txt`](README.txt)**.
+O histórico completo, versão por versão, fica com o autor do projeto (fora do repositório publicado).
 
 ---
 
 ## Licença
 
-Uso do Dojo Arandu. Detalhes em [`LICENSE`](LICENSE).
+Uso do Dojo Arandu. O repositório publicado não inclui o arquivo de licença;
+pedidos de uso vão para o autor do projeto.
 
 <div align="center">
 

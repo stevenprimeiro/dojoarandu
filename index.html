@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.56" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.58" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.56 · Sistema do Dojo</title>
+<title>Arandu v3.3.58 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -3242,7 +3242,7 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
 }
 .porta-mark{ display: flex; justify-content: center; margin-bottom: 6px; }
 .porta-titulo{
-  margin: 0; text-align: center;
+  margin: 0 0 6px; text-align: center;
   font-family: var(--font-display);
   font-size: 30px; letter-spacing: -.02em; color: var(--ink);
 }
@@ -3270,36 +3270,68 @@ html[data-theme="light"] .week-day.is-on .wd-team i{ box-shadow: 0 0 0 1px rgba(
   transform: scale(1.08);
 }
 /* cartões de usuário: três, lado a lado, o escolhido fica aceso */
+/* Cartões de usuário sem moldura: o escolhido se distingue pelo círculo aceso em
+   volta do retrato (anel no fundo do cartão), nunca por borda no cartão ou na
+   foto. Área de toque grande, retrato de 44 px. */
 .porta-users{
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px; margin-top: 8px;
+  gap: 6px; margin-top: 14px;
 }
 .porta-user{
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 10px 6px 9px;
-  border: 1px solid var(--line-soft); border-radius: var(--r-s);
-  background: var(--surface-2); color: var(--ink-2);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 6px 4px 8px;
+  border: 0; border-radius: var(--r-s);
+  background: transparent; color: var(--ink-3);
   font: inherit; cursor: pointer; min-width: 0;
-  transition: border-color .14s var(--ease), background .14s var(--ease), color .14s var(--ease);
+  transition: color .14s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-.porta-user:hover{ border-color: var(--line); background: var(--surface); }
 .porta-user-avatar{
-  display: grid; place-items: center;
-  width: 28px; height: 28px; border-radius: 50%;
-  background: var(--surface); border: 1px solid var(--line-soft);
-  font-family: var(--font-display); font-size: 13px; color: var(--ink-2);
+  display: grid; place-items: center; position: relative; overflow: hidden;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: transparent; border: 0;
+  font-family: var(--font-display); font-size: 15px; color: var(--ink-3);
+  transition: box-shadow .16s var(--ease), background .16s var(--ease);
+}
+.porta-user-avatar img{
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  transform: scale(1.08);          /* a arte já vem com respiro: come 4% sem cortar */
 }
 .porta-user b{
-  font-size: 12px; font-weight: 650; letter-spacing: -.01em;
+  font-size: 12px; font-weight: 600; letter-spacing: -.01em;
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.porta-user.is-on{
-  border-color: var(--accent); background: var(--accent-soft); color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--accent);
+.porta-user:hover{ color: var(--ink-2); }
+.porta-user:hover .porta-user-avatar{ background: var(--surface-2); }
+/* escolhido: disco de acento atrás do retrato, sem contorno */
+.porta-user.is-on{ color: var(--ink); }
+.porta-user.is-on .porta-user-avatar{
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 6px var(--accent-soft);
 }
-.porta-user.is-on .porta-user-avatar{ background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+.porta-user.is-on b{ font-weight: 700; }
 .porta-user:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.porta-user:active .porta-user-avatar{ transform: scale(.97); }
+
+/* falha ao abrir o painel: fica na porta, quebra linha e deixa copiar o erro */
+.porta-erro{
+  margin: 12px 0 0; padding: 11px 13px; border-radius: 10px;
+  background: rgba(207, 74, 48, .10); border: 1px solid rgba(207, 74, 48, .42);
+  color: var(--ink); font-size: 12.5px; line-height: 1.5; text-align: left;
+  max-height: 34vh; overflow: auto; white-space: normal; word-break: break-word;
+}
+.porta-erro b{ display: block; margin-bottom: 4px; font-size: 13px; }
+.porta-detalhe{
+  display: block; margin-top: 5px; padding: 6px 8px; border-radius: 6px;
+  background: rgba(0, 0, 0, .35); font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px; color: var(--ink-2); white-space: pre-wrap; word-break: break-word;
+}
+.porta-copiar{
+  margin-left: 4px; padding: 2px 8px; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px solid var(--line-soft); color: var(--ink-2);
+  font: inherit; font-size: 11px; text-decoration: underline;
+}
+.porta-copiar:hover{ color: var(--ink); border-color: var(--accent); }
 
 .pin-pad{
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3891,7 +3923,7 @@ html[data-theme="light"] .porta-box{
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.56 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.58 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4429,7 +4461,11 @@ async function nuvemFetch(caminho, opts = {}) {
     ...(opts.headers || {})
   };
   const r = await fetch(`${NUVEM.url}${caminho}`, { ...opts, headers });
-  if (r.status === 401) {
+  /* 401 logo depois de entrar (ou de renovar) não é sessão vencida: é o Postgres
+     recusando o token — token emitido antes de uma troca de chave, política nova,
+     usuário removido. Tratar isso como "sessão expirou" apagava a sessão e mandava
+     de volta para a porta COM o PIN certo, em laço. */
+  if (r.status === 401 && !sessaoAcabouDeSerRenovada()) {
     /* token vencido: tenta renovar uma vez e repete */
     const renovado = await renovarToken();
     if (renovado && typeof renovado === 'object') {
@@ -4479,14 +4515,24 @@ async function renovarToken() {
       refresh_token: d.refresh_token,
       expira_em: Date.now() + (Number(d.expires_in || 3600) * 1000)
     });
+    marcarTokenNovo();
     return d.access_token;
   } catch (_) { return { negado: false }; }   /* sem rede: mantém a sessão como está */
 }
 
 /* 401/403 depois de renovar = o servidor recusou o token (usuário removido, sessão
    revogada, política nova). Aí sim a porta de entrada volta. */
+/* quando o token atual foi obtido. Token com menos de 2 minutos é novo demais
+   para estar vencido — se o servidor negar, o problema é a permissão, não a sessão. */
+let tokenObtidoEm = 0;
+const marcarTokenNovo = () => { tokenObtidoEm = Date.now(); };
+const sessaoAcabouDeSerRenovada = () => tokenObtidoEm > 0 && Date.now() - tokenObtidoEm < 120_000;
+
+/* 401/403 depois de renovar = o servidor recusou o token (sessão revogada, usuário
+   removido). Só aí a porta de entrada volta. Quando o token é novo, quem trata é
+   quem fez a chamada — com a mensagem certa, na tela certa. */
 function tratarNegado(status) {
-  if ((status === 401 || status === 403) && sessaoValida() && !MODO_TESTE) {
+  if ((status === 401 || status === 403) && sessaoValida() && !MODO_TESTE && !sessaoAcabouDeSerRenovada()) {
     sairDoPainel('A sessão expirou. Entre de novo.');
   }
 }
@@ -4517,6 +4563,7 @@ async function entrarNaNuvem(usuario, senha) {
     email,
     nome: String(usuario).toLowerCase()
   });
+  marcarTokenNovo();
   return { ok: true, nome };
 }
 
@@ -4544,12 +4591,13 @@ function montarPorta(motivo = '') {
       <form class="porta-box" id="portaForm" autocomplete="off" novalidate>
         <span class="porta-mark">${brandMark(46)}</span>
         <h1 class="porta-titulo">Arandu</h1>
-        <p class="porta-sub">Sistema do dojo · entre para abrir o painel</p>
-        <span class="t-micro">Quem está entrando</span>
         <div class="porta-users" id="portaUsers" role="radiogroup" aria-label="Usuário do painel">
           ${USUARIOS.map((u, i) => `<button class="porta-user ${i === 0 ? 'is-on' : ''}" type="button" role="radio"
               aria-checked="${i === 0}" data-usuario="${u.id}">
-              <span class="porta-user-avatar">${esc(u.nome[0] || '?')}</span>
+              <span class="porta-user-avatar" aria-hidden="true">
+                <img src="assets/equipe/${esc(u.id)}.png" alt="" width="44" height="44"
+                     onerror="this.remove();this.parentNode.textContent='${esc(u.nome[0] || '?')}'">
+              </span>
               <b>${esc(u.nome)}</b>
             </button>`).join('')}
         </div>
@@ -4676,6 +4724,72 @@ function montarPorta(motivo = '') {
   pintar();
 }
 
+/* Falha ao abrir o painel: a mensagem fica na porta de entrada (não é toast, que
+   some em 4 s), diz o que o banco respondeu e deixa copiar o texto para mandar
+   a quem for consertar. */
+function mostrarFalhaDeAbertura(err) {
+  const msg = String(err && err.message || err || 'erro desconhecido');
+  const codigo = (msg.match(/\[(\w+) (\d{3})\]/) || []);
+  const status = Number(codigo[2] || 0);
+  const detalhe = msg.replace(/^\[\w+ \d{3}\]\s*/, '');
+
+  let titulo, dica;
+  if (/arandu_dojo/i.test(detalhe)) {
+    titulo = 'O banco negou a leitura: a função da política está sem permissão.';
+    dica = 'Rode o passo 3b do docs/supabase-passo4-rls-por-usuario.sql (grant execute on public.arandu_dojo) e entre de novo.';
+  } else if (/permission denied for table/i.test(detalhe)) {
+    titulo = 'O banco negou a leitura: falta permissão na tabela.';
+    dica = 'Rode o passo 2 do docs/supabase-passo2.sql (grant nas seis tabelas) e entre de novo.';
+  } else if (/JWT|token|jwt/i.test(detalhe)) {
+    titulo = 'O banco recusou o token de acesso.';
+    dica = 'O token foi emitido antes de alguma troca no projeto. Saia e entre de novo; se repetir, confira as chaves em Authentication → Settings.';
+  } else if (status === 403 || status === 401) {
+    titulo = 'O banco negou a leitura das tabelas.';
+    dica = 'Confira no SQL Editor se a política do dojo e o GRANT da função estão no lugar (docs/supabase-verificacao-final.sql).';
+  } else if (!status) {
+    titulo = 'Não consegui falar com o servidor.';
+    dica = 'Verifique a internet e tente de novo. O que já estava salvo continua no servidor.';
+  } else {
+    titulo = `O servidor respondeu ${status} e a base não abriu.`;
+    dica = 'Tente de novo em instantes; se continuar, copie a mensagem e mande para quem mantém o app.';
+  }
+
+  /* a porta é remontada: garante que as duas mensagens não se sobreponham */
+  montarPorta();
+  const erro = document.getElementById('portaErro');
+  const nota = document.getElementById('portaNota');
+  if (erro) {
+    erro.textContent = '';
+    const forte = document.createElement('b');
+    forte.textContent = titulo;
+    erro.appendChild(forte);
+    if (detalhe) {
+      const det = document.createElement('code');
+      det.className = 'porta-detalhe';
+      det.textContent = detalhe;
+      erro.appendChild(det);
+    }
+    erro.hidden = false;
+  }
+  if (nota) {
+    nota.textContent = dica;
+    const copiar = document.createElement('button');
+    copiar.type = 'button';
+    copiar.className = 'porta-copiar';
+    copiar.textContent = 'copiar o erro';
+    copiar.addEventListener('click', () => {
+      const texto = `${titulo} — ${detalhe || 'sem detalhe'} (Arandu v${APP.version}, ${new Date().toISOString()})`;
+      (navigator.clipboard?.writeText(texto) || Promise.reject()).then(
+        () => { copiar.textContent = 'copiado'; },
+        () => { copiar.textContent = 'não deu para copiar'; });
+    });
+    nota.appendChild(document.createTextNode(' '));
+    nota.appendChild(copiar);
+  }
+  /* registra no console também: quem abrir o DevTools vê o erro inteiro */
+  console.error('[Arandu] falha ao abrir o painel:', msg);
+}
+
 /* ---------- mapeamento app ↔ banco ---------- */
 const CAMEL = s => s.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
 const SNAKE = s => s.replace(/[A-Z]/g, c => '_' + c.toLowerCase());
@@ -4746,7 +4860,14 @@ async function descobrirColunas() {
 async function lerTudoDoBanco() {
   const pega = async t => {
     const r = await nuvemFetch(`/rest/v1/${t}?select=*`);
-    if (!r.ok) throw new Error(`${t}: ${r.status}`);
+    if (!r.ok) {
+      /* o corpo do PostgREST diz o motivo exato: "permission denied for function
+         public.arandu_dojo" (política sem GRANT), "permission denied for table"
+         (GRANT faltando), "JWT expired", coluna inexistente… */
+      let detalhe = '';
+      try { detalhe = (await r.json())?.message || ''; } catch (_) {}
+      throw new Error(`[${t} ${r.status}] ${detalhe}`.trim());
+    }
     return r.json();
   };
   await descobrirColunas();
@@ -4983,18 +5104,7 @@ async function abrirPainelLogado() {
        abertura do painel empilhava mais um. */
     vigiarFoco();
   } catch (err) {
-    const nota = document.getElementById('portaNota');
-    const erro = document.getElementById('portaErro');
-    const msg = String(err && err.message || err);
-    if (erro) {
-      erro.textContent = /401|403/.test(msg)
-        ? 'O servidor abriu a sessão mas negou a leitura das tabelas. Rode o SQL do passo 2 de novo.'
-        : `Não consegui carregar a base (${msg.slice(0, 60)}). Verifique a internet e tente de novo.`;
-      erro.hidden = false;
-    }
-    if (nota) nota.textContent = 'Nada foi perdido: o que já estava salvo continua no servidor.';
-    const botao = document.getElementById('portaEntrar');
-    if (botao) { botao.disabled = false; botao.textContent = 'Tentar de novo'; }
+    mostrarFalhaDeAbertura(err);
   }
 }
 
@@ -5137,7 +5247,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.56', build: 'no' };
+const APP = { version: '3.3.58', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -6186,7 +6296,9 @@ function toast(message, opts = {}) {
     setTimeout(() => el.remove(), 200);
   };
   if (opts.action) el.querySelector('[data-toast-act]').onclick = () => { opts.onAction?.(); close(); };
-  setTimeout(close, opts.duration || 3600);
+  /* mensagem longa precisa de tempo de leitura; erro fica mais tempo que "salvo" */
+  const padrao = opts.duration || Math.min(9000, 2200 + String(message).length * 55);
+  setTimeout(close, padrao);
 }
 
 /* ---------- modal nativo <dialog> ---------- */

@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.56
+versão 3.3.58
 
 ================================================================
 O QUE É
@@ -16,18 +16,45 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         652.3 KB
+  index.html                         657.8 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.5 KB
   assets/icon-192.png                  4.6 KB
   assets/icon-512.png                 12.4 KB
   assets/icon-maskable-512.png        10.6 KB
   assets/apple-touch-icon.png          4.3 KB
+  assets/equipe/anderson.png          44.8 KB
+  assets/equipe/nicholas.png          44.3 KB
+  assets/equipe/steven.png            51.6 KB
   README.md                          (esta página, em Markdown)
   README.txt                         (a mesma, em texto puro)
 
 O app é um arquivo só (index.html): o manifesto, o service worker e os
 ícones existem para a instalação como app e o funcionamento offline.
+
+================================================================
+ESTRUTURA DO REPOSITÓRIO PUBLICADO
+================================================================
+
+  /
+  |-- index.html                O APP. Um arquivo, tudo dentro. É o que sobe.
+  |-- manifest.webmanifest      instalação como app (nome, ícone, tela cheia)
+  |-- sw.js                     cache/offline (o nome do cache tem a versão)
+  |-- assets/
+  |   |-- icon-192.png          ícone do PWA
+  |   |-- icon-512.png          ícone do PWA em alta
+  |   |-- icon-maskable-512.png ícone para Android (recorte do sistema)
+  |   |-- apple-touch-icon.png  ícone no iOS
+  |   `-- equipe/               retrato de cada professor na tela de entrada
+  |       |-- nicholas.png
+  |       |-- anderson.png
+  |       `-- steven.png
+  |-- README.md                 esta página (Markdown)
+  `-- README.txt                a mesma página em texto puro
+
+Cinco arquivos e uma pasta: é tudo o que a página lê para abrir. O
+código-fonte (app/src/), o script de build, a documentação interna e o
+SQL do Supabase ficam na pasta de trabalho, fora do repositório.
 
 ================================================================
 AS SETE PÁGINAS
@@ -63,23 +90,22 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.56)
+NESTA VERSÃO (3.3.58)
 ================================================================
 
-- O espelho local não é fonte de verdade: Depois que a base saiu do arquivo, quem olhasse a tela "Alunos" desenhada antes da troca de página veria a base de outra sessão guardada no aparelho — um celular usado por dois professores mostrava nome e telefone do aluno do outro até….
-- Sincronia sem trabalho dobrado: abrirPainelLogado() gerava as mensalidades do mês chamando saveDB() — que já refaz a fila e já grava o espelho — e logo em seguida gravava o espelho de novo.
-- Um ouvinte de foco, não um por abertura: O visibilitychange que sobe a fila quando o app volta ao primeiro plano era registrado dentro de abrirPainelLogado().
+- Tela de entrada mais limpa: Saíram a frase "Sistema do dojo · entre para abrir o painel" e o rótulo "Quem está entrando" — o título, os três retratos e o teclado já dizem o que fazer.
+- Seleção sem borda: Antes, escolher a pessoa acendia duas molduras: uma no cartão e um anel fino em volta do retrato.
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.58 · 2026-12-04
+  3.3.57 · 2026-12-04
   3.3.56 · 2026-12-04
   3.3.55 · 2026-12-04
   3.3.54 · 2026-12-04
-  3.3.53 · 2026-12-03
-  3.3.52 · 2026-12-03
 
-Histórico completo: CHANGELOG.md no repositório.
+Histórico completo, versão por versão: com o autor do projeto.
 
 Uso do Dojo Arandu.
