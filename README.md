@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.53` · zero dependências · funciona offline
+`v3.3.56` · zero dependências · base no Supabase · abre offline
 
 </div>
 
@@ -25,12 +25,13 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.53 |
-| **App** | `index.html` — 787,8 KB, tudo embutido (CSS, JS, SVG, ícones) |
+| **Versão** | 3.3.56 |
+| **App** | `index.html` — 652 KB, tudo embutido (CSS, JS, SVG, ícones) · **sem base de dados dentro** |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
 | **Base** | Supabase · projeto `dojoarandu` · Postgres + RLS fechado |
-| **Offline** | abre e opera; as mudanças entram numa fila e sobem quando o sinal volta |
+| **Offline** | o app abre e a tela que já estava carregada continua funcionando; as mudanças entram numa fila e sobem quando o sinal volta |
+| **Privacidade** | o arquivo publicado não leva nome, telefone nem responsável de aluno — a base só existe no servidor |
 
 ---
 
@@ -40,6 +41,10 @@ O app roda no navegador, sem instalação e sem build: abre na tela de entrada,
 pede a senha de um dos três professores e já está na base compartilhada do dojo.
 No celular pode ser adicionado à tela inicial como app (PWA), com ícone e
 funcionamento offline.
+
+O `index.html` publicado **não carrega dado de aluno nenhum**: sem a senha, o que
+existe é a tela de entrada. É por isso que o arquivo é pequeno — e é o que evita
+que a lista do dojo vá junto com o app para quem baixar o ZIP.
 
 ---
 
@@ -181,6 +186,9 @@ semântica, viewport e acessibilidade do HTML.
 
 | Versão | O que trouxe |
 | :--- | :--- |
+| **3.3.56** | espelho local só vale para o mesmo usuário que o gravou, sincronia sem gravar a base duas vezes na abertura e um único ouvinte de foco para a fila |
+| **3.3.55** | login com aviso próprio de limite de tentativas e espera crescente depois de PIN errado, e sessão que não cai mais quando o celular fica sem sinal |
+| **3.3.54** | revisão de segurança: o app não carrega mais a base de alunos (tudo vem do Supabase), modo de verificação fora da URL, planilha exportada não executa fórmula, sem senhas antigas no código e sem ficar preso no cache antigo |
 | **3.3.53** | app instalado abre em tela cheia sem o aviso do sistema, abertura preta e animada (sem a tela branca do ícone), botão **Limpar** ao lado do zero no login e sem o botão "Ordem dos cartões" em Relatórios |
 | **3.3.52** | vencimento é sempre o dia que o aluno escolheu (o pagamento adiantado não muda mais a data), histórico financeiro redesenhado em cartões com a linha do tempo "vence → pago" e a coluna Aluno das mensalidades só com o nome, mais estreita |
 | **3.3.51** | tela cheia no celular desde a senha e de volta ao reabrir o app, campo de cadastro que aceita digitação sempre (busca, troca de página e foco do formulário), histórico financeiro em cartões no celular e fora o "pode adiantar" |

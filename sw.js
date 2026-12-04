@@ -1,7 +1,12 @@
 /* Arandu · service worker
    Estratégia: network-first para o app, com cache de fallback
    (o app precisa da versão mais nova; usar offline é um bônus). */
-const CACHE = 'arandu-v3.3.53';
+/* A versão entra no nome do cache: com o cache fixo em 'arandu-v3' o
+   service worker servia o index.html antigo do cache em qualquer falha de
+   rede, e quem abrisse o app depois de uma atualização continuava na versão
+   velha — inclusive numa versão com falha de segurança já corrigida. */
+const VERSAO = new URL(self.location.href).searchParams.get('v') || '3.3.56';
+const CACHE = 'arandu-' + VERSAO;
 const ASSETS = ['./index.html', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', e => {

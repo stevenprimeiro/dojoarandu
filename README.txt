@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.53
+versão 3.3.56
 
 ================================================================
 O QUE É
@@ -16,9 +16,9 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         802.5 KB
+  index.html                         652.3 KB
   manifest.webmanifest                 1.3 KB
-  sw.js                                1.1 KB
+  sw.js                                1.5 KB
   assets/icon-192.png                  4.6 KB
   assets/icon-512.png                 12.4 KB
   assets/icon-maskable-512.png        10.6 KB
@@ -63,23 +63,22 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.53)
+NESTA VERSÃO (3.3.56)
 ================================================================
 
-- O aviso de tela cheia, fora: O app instalado já abre sem as barras do sistema pelo próprio manifesto — quem pedia a tela cheia pela API era o app, e o sistema respondia com o aviso "para sair da tela cheia, arraste de cima para baixo" no rodapé. Agora, quando o app….
-- Abertura preta, com animação: A tela branca do ícone era o splash do próprio Android, pintado com o background_color do manifesto, que estava claro (#efece4).
-- Limpar no teclado da senha: A última linha do teclado de entrada ganhou o botão Limpar ao lado do zero: apaga o que foi digitado sem trocar de usuário nem esperar o sexto dígito (o aviso de PIN errado também some ao limpar).
-- Relatórios sem "Ordem dos cartões": O botão saiu do cabeçalho de Relatórios. Arrastar os cartões continua valendo, e a volta ao padrão segue disponível em Ajustes → Posição dos cartões.
+- O espelho local não é fonte de verdade: Depois que a base saiu do arquivo, quem olhasse a tela "Alunos" desenhada antes da troca de página veria a base de outra sessão guardada no aparelho — um celular usado por dois professores mostrava nome e telefone do aluno do outro até….
+- Sincronia sem trabalho dobrado: abrirPainelLogado() gerava as mensalidades do mês chamando saveDB() — que já refaz a fila e já grava o espelho — e logo em seguida gravava o espelho de novo.
+- Um ouvinte de foco, não um por abertura: O visibilitychange que sobe a fila quando o app volta ao primeiro plano era registrado dentro de abrirPainelLogado().
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.56 · 2026-12-04
+  3.3.55 · 2026-12-04
+  3.3.54 · 2026-12-04
   3.3.53 · 2026-12-03
   3.3.52 · 2026-12-03
-  3.3.51 · 2026-12-03
-  3.3.50 · 2026-12-03
-  3.3.49 · 2026-12-03
 
 Histórico completo: CHANGELOG.md no repositório.
 
