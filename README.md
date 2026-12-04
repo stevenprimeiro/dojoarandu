@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.62` · zero dependências · base no Supabase · abre offline
+`v3.3.63` · zero dependências · base no Supabase · abre offline
 
 </div>
 
@@ -25,7 +25,7 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.62 |
+| **Versão** | 3.3.63 |
 | **App** | `index.html` — 658 KB, tudo embutido (CSS, JS, SVG, ícones) · **sem base de dados dentro** |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
@@ -152,6 +152,7 @@ semântica, viewport e acessibilidade do HTML.
 
 | Versão | O que trouxe |
 | :--- | :--- |
+| **3.3.63** | o cartão Quem está usando passa a mostrar o retrato da equipe no lugar da inicial, com o papel embaixo do nome |
 | **3.3.62** | a mensagem de leitura negada mostra o motivo cru do banco e manda verificar, em vez de adivinhar o conserto; requisição negada passa a aparecer no console |
 | **3.3.61** | a mensagem de leitura negada aponta o arquivo de conserto do 3b (`docs/supabase-conserto-3b.sql`) em vez do passo 4 inteiro |
 | **3.3.60** | cabeça da águia refeita sem o leque de penas — o retrato parou de sair achatado ao lado do lobo e do dragão |

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.62" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.63" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.62 · Sistema do Dojo</title>
+<title>Arandu v3.3.63 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -3681,14 +3681,21 @@ html[data-theme="light"] .porta-box{
 /* ---------- menu · cartão de quem está usando ---------- */
 .quem-usa{ display: flex; flex-direction: column; gap: 12px; }
 .quem-card{
-  display: flex; align-items: center; gap: 11px;
-  padding: 12px 13px; border-radius: var(--r-s);
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 12px 14px; border-radius: var(--r-s);
   border: 1px solid var(--line-soft); background: var(--surface-2);
 }
+/* retrato de quem está no painel: mesma arte da porta de entrada, solta —
+   sem disco de acento, sem borda e sem recorte circular. A inicial do nome
+   fica só como reserva, se a imagem não carregar. */
 .quem-avatar{
-  display: grid; place-items: center; width: 40px; height: 40px; flex: none;
-  border-radius: 50%; background: var(--accent); color: var(--on-accent, #fff);
+  display: grid; place-items: center; width: 52px; height: 52px; flex: none;
+  border-radius: 0; overflow: visible; background: transparent; color: var(--ink-3);
   font-family: var(--font-display); font-size: 15px; letter-spacing: .02em;
+}
+.quem-avatar img{
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.35));
 }
 .quem-txt{ flex: 1; min-width: 0; }
 .quem-txt b{ display: block; font-size: 15px; color: var(--ink); line-height: 1.2; }
@@ -3926,7 +3933,7 @@ html[data-theme="light"] .porta-box{
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.62 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.63 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -5254,7 +5261,7 @@ function aplicarRemoto(tabela, tipo, record, old) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.62', build: 'no' };
+const APP = { version: '3.3.63', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -6377,9 +6384,13 @@ function formLogin() {
     size: 'sheet--sm login-sheet',
     body: `<div class="quem-usa">
       <div class="quem-card">
-        <span class="quem-avatar">${esc(iniciais)}</span>
+        <span class="quem-avatar" aria-hidden="true">
+          <img src="assets/equipe/${esc(atual.id)}.png" alt="" width="44" height="44"
+               onerror="this.remove();this.parentNode.textContent='${esc(iniciais)}'">
+        </span>
         <span class="quem-txt">
           <b>${esc(atual.nome)}</b>
+          <small>${esc(atual.papel || 'Equipe do dojo')}</small>
         </span>
       </div>
       <div class="quem-lista">

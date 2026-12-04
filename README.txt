@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.62
+versão 3.3.63
 
 ================================================================
 O QUE É
@@ -16,7 +16,7 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         658.3 KB
+  index.html                         658.9 KB
   manifest.webmanifest                 1.3 KB
   sw.js                                1.5 KB
   assets/icon-192.png                  4.6 KB
@@ -90,20 +90,20 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.62)
+NESTA VERSÃO (3.3.63)
 ================================================================
 
-- Diagnóstico sem chute: o app para de adivinhar o conserto: A mensagem de leitura negada dizia "rode o passo 3b", mas o dono do app comprovou no banco que a função já estava liberada ({postgres=X/postgres,authenticated=X/postgres}).
+- O retrato da equipe chegou também ao menu: A porta de entrada já mostrava lobo, águia e dragão, mas o cartão Quem está usando (menu) continuava com o disco de acento e a inicial do nome.
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.63 · 2026-12-04
   3.3.62 · 2026-12-04
   3.3.61 · 2026-12-04
   3.3.60 · 2026-12-04
   3.3.59 · 2026-12-04
-  3.3.58 · 2026-12-04
 
 Histórico completo, versão por versão: com o autor do projeto.
 
