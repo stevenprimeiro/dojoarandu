@@ -5,7 +5,7 @@
    service worker servia o index.html antigo do cache em qualquer falha de
    rede, e quem abrisse o app depois de uma atualização continuava na versão
    velha — inclusive numa versão com falha de segurança já corrigida. */
-const VERSAO = new URL(self.location.href).searchParams.get('v') || '3.3.69';
+const VERSAO = new URL(self.location.href).searchParams.get('v') || '3.3.70';
 const CACHE = 'arandu-' + VERSAO;
 const ASSETS = ['./index.html', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png'];
 
@@ -20,7 +20,36 @@ self.addEventListener('activate', e => {
   );
 });
 
+/* ---------- compartilhar de outro app (WhatsApp → Arandu) ----------
+   O sistema operacional faz POST multipart em ./compartilhar com a imagem e o
+   texto. O service worker precisa responder ALGO (senão o Android mostra erro),
+   então: guarda a imagem e a legenda no cache e devolve um 303 para o app, que
+   recolhe tudo ao abrir e mostra a folha "Novo comprovante". */
 self.addEventListener('fetch', e => {
+  const alvo = new URL(e.request.url);
+  if (e.request.method === 'POST' && alvo.pathname.endsWith('/compartilhar')) {
+    e.respondWith((async () => {
+      try {
+        const dados = await e.request.formData();
+        const arquivo = dados.get('arquivo');
+        const texto = String(dados.get('texto') || dados.get('titulo') || '');
+        const c = await caches.open('arandu-share');
+        await c.delete('/__comprovante/meta');
+        await c.delete('/__comprovante/arquivo');
+        if (arquivo && arquivo.size) {
+          await c.put('/__comprovante/arquivo', new Response(arquivo, {
+            headers: { 'content-type': arquivo.type || 'image/jpeg' }
+          }));
+        }
+        await c.put('/__comprovante/meta', new Response(JSON.stringify({
+          texto, tipo: arquivo && arquivo.type || '', quando: new Date().toISOString()
+        }), { headers: { 'content-type': 'application/json' } }));
+      } catch (_) { /* sem imagem: o app abre o formulário em branco */ }
+      /* 303 leva o navegador para o app; o parâmetro só serve de sinal */
+      return Response.redirect('./index.html?comprovante=1', 303);
+    })());
+    return;
+  }
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; /* Supabase e WhatsApp passam direto */

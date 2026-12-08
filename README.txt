@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.69
+versão 3.3.70
 
 ================================================================
 O QUE É
@@ -16,9 +16,9 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         661.5 KB
-  manifest.webmanifest                 1.3 KB
-  sw.js                                1.5 KB
+  index.html                         676.0 KB
+  manifest.webmanifest                 1.7 KB
+  sw.js                                3.0 KB
   assets/icon-192.png                  4.6 KB
   assets/icon-512.png                 12.4 KB
   assets/icon-maskable-512.png        10.6 KB
@@ -93,21 +93,23 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.69)
+NESTA VERSÃO (3.3.70)
 ================================================================
 
-- O retrato de quem está logado aparece no menu: Faltava justamente onde a pergunta "quem está usando?" é feita.
-- Os retratos da entrada 40% maiores: A tela de entrada é a primeira coisa que o professor vê no tatame, e os três nomes estavam com retratos pequenos demais para escolher sem olhar duas vezes.
+- Comprovante do WhatsApp entra no caixa pelo Compartilhar: O professor não precisa mais abrir o app para registrar quem pagou: no grupo, ele segura o comprovante, toca em Compartilhar e escolhe Arandu.
+- Financeiro ganha a aba Comprovantes: Quinto item na barra do financeiro: os comprovantes confirmados neste aparelho, com aluno, mês, valor e a mensagem original.
+- Defeito antigo corrigido: 401 sem rede derrubava a sessão: Quando o servidor respondia 401 e o aparelho não tinha refresh_token guardado (ou estava sem sinal), o app tratava como "sessão expirou" e voltava para a porta de entrada — obrigando a digitar o PIN no meio do treino.
+- Cinco abas cabem no celular: A barra de abas do financeiro rolava, mas a última aparecia cortada.
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.70 · 2026-12-04
   3.3.69 · 2026-12-04
   3.3.68 · 2026-12-04
   3.3.67 · 2026-12-04
   3.3.66 · 2026-12-04
-  3.3.65 · 2026-12-04
 
 Histórico completo, versão por versão: com o autor do projeto.
 

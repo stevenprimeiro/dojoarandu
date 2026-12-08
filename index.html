@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-version="3.3.69" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-version="3.3.70" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.69 · Sistema do Dojo</title>
+<title>Arandu v3.3.70 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -739,6 +739,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
   margin-bottom: var(--s-5);
   overflow-x: auto;
   scrollbar-width: none;
+  /* com cinco abas no celular a última ficava cortada: a barra rola, mas
+     começa e termina com respiro, e o toque não "vaza" para a página */
+  scroll-padding-inline: 14px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 .tabs::-webkit-scrollbar{ display: none; }
 .tabs button{
@@ -3952,11 +3957,35 @@ html[data-theme="light"] .quem-avatar img{ filter: none; }
   .tag-adiantada{ font-size: 8.5px; padding: 1px 4px; }
 }
 
+/* ---------- comprovante compartilhado do WhatsApp ----------
+   A imagem é a prova: aparece grande, com borda de papel e sem cortar.
+   O resto é o mesmo formulário do app. */
+.comp-img{
+  margin: 0; display: grid; gap: 8px; justify-items: center;
+  padding: 10px; border: 1px solid var(--line-soft); border-radius: var(--r-s);
+  background: var(--surface-2);
+}
+.comp-img img{
+  max-width: 100%; max-height: 44vh; width: auto; height: auto;
+  border-radius: 6px; object-fit: contain;
+  box-shadow: 0 2px 10px -4px rgba(0,0,0,.5);
+  background: #fff;                              /* print de banco costuma ser claro */
+}
+.comp-img figcaption{
+  font-size: 12px; color: var(--ink-3); text-align: center;
+  max-width: 46ch; line-height: 1.45; word-break: break-word;
+}
+.comp-sem-img{
+  display: flex; align-items: center; gap: 9px;
+  padding: 12px 13px; border-radius: var(--r-s);
+  border: 1px dashed var(--line); color: var(--ink-3); font-size: 12.5px;
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.69 "" · build 2026-12-04 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.70 "" · build 2026-12-08 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -4517,8 +4546,13 @@ async function nuvemFetch(caminho, opts = {}) {
       tratarNegado(r2.status);
       return r2;
     }
-    sairDoPainel('A sessão expirou. Entre de novo.');
-    throw new Error('sessão expirada');
+    /* sem refresh_token guardado não há como renovar — mas isso NÃO prova que a
+       sessão morreu. Sem rede, o `fetch` de renovação falha antes de qualquer
+       resposta; derrubar o professor para a porta por causa de um soluço de
+       sinal obrigava a digitar o PIN no meio do treino. A sessão fica; a
+       mudança fica na fila e sobe quando o sinal voltar. Quem realmente foi
+       recusado pelo servidor cai no ramo acima (renovado.negado). */
+    throw new Error('renovação adiada');
   }
   tratarNegado(r.status);
   return r;
@@ -5284,12 +5318,279 @@ function aplicarRemoto(tabela, tipo, record, old) {
 }
 
 /* ============================================================
+   COMPROVANTES · rota A (compartilhar do WhatsApp para o Arandu)
+
+   O professor segura o comprovante no WhatsApp, toca em Compartilhar e
+   escolhe o Arandu. O sistema operacional faz um POST multipart neste app;
+   o service worker intercepta, guarda a imagem e manda a página abrir a
+   folha "Novo comprovante" já com a imagem anexada.
+
+   Regra da casa: a imagem e o que foi digitado ficam NO APARELHO
+   (arandu.comprovantes). Nada sobe para o servidor por aqui — quem sobe é a
+   fila de sincronia, quando existir tabela para isso (ver docs/COMPROVANTES.md).
+   ============================================================ */
+
+const CHAVE_COMPROVANTES = 'arandu.comprovantes';
+
+function lerComprovantes() {
+  try {
+    const v = JSON.parse(AranduStore.ler(CHAVE_COMPROVANTES) || '[]');
+    return Array.isArray(v) ? v.filter(c => c && c.id) : [];
+  } catch (_) { return []; }
+}
+function gravarComprovantes(lista) {
+  try { AranduStore.gravar(CHAVE_COMPROVANTES, JSON.stringify(lista.slice(-80))); } catch (_) { return false; }
+  return true;
+}
+
+/* o service worker deixa a imagem pronta aqui; o app recolhe ao abrir */
+async function recolherDoCompartilhamento() {
+  if (!('caches' in window)) return null;
+  try {
+    const c = await caches.open('arandu-share');
+    const meta = await c.match('/__comprovante/meta');
+    if (!meta) return null;
+    const info = await meta.json();               /* {texto, tipo, quando} */
+    const img = await c.match('/__comprovante/arquivo');
+    let dataUrl = '';
+    if (img) {
+      const blob = await img.blob();
+      if (blob.size > 4.5 * 1024 * 1024) {        /* print de celular não chega perto disso */
+        await c.delete('/__comprovante/meta'); await c.delete('/__comprovante/arquivo');
+        return { erro: 'A imagem é grande demais (mais de 4,5 MB).' };
+      }
+      dataUrl = await new Promise(res => {
+        const fr = new FileReader();
+        fr.onload = () => res(String(fr.result || ''));
+        fr.onerror = () => res('');
+        fr.readAsDataURL(blob);
+      });
+    }
+    await c.delete('/__comprovante/meta');
+    await c.delete('/__comprovante/arquivo');
+    if (!dataUrl) return null;
+    return { imagem: dataUrl, texto: String(info && info.texto || '').slice(0, 500), quando: info && info.quando };
+  } catch (_) { return null; }
+}
+
+/* o texto que vem junto ("João pagou novembro, 180") já sugere aluno, mês e valor */
+function palpiteDoTexto(texto) {
+  const t = String(texto || '').toLowerCase();
+  const out = { valor: '', aluno: '', mes: '' };
+
+  /* valor: R$ 180,00 · 180,00 · 180 · 1.234,56 */
+  const mv = t.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?/g);
+  if (mv) {
+    const valores = mv.map(s => {
+      const limpo = s.replace(/r\$\s*/g, '').trim();
+      const n = Number(limpo.replace(/\./g, '').replace(',', '.'));
+      return { bruto: limpo, n };
+    }).filter(v => Number.isFinite(v.n) && v.n >= 5 && v.n <= 5000);
+    if (valores.length) out.valor = valores[0].n.toFixed(2).replace('.', ',');
+  }
+
+  /* mês: nome do mês, "nov/26", "11/2026", "11-2026" */
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+    'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const ano = String(new Date().getFullYear());
+  for (let i = 0; i < MESES.length; i++) {
+    const nome = MESES[i];
+    const raiz = nome.length > 4 ? nome.slice(0, 4) : nome;   /* novembro → nove */
+    if (t.includes(nome) || (raiz.length >= 4 && t.includes(raiz))) {
+      out.mes = `${ano}-${pad(i + 1)}`;
+      break;
+    }
+  }
+  if (!out.mes) {
+    const mn = t.match(/\b(0?[1-9]|1[0-2])[\/\-.](20\d{2}|\d{2})\b/);
+    if (mn) {
+      const a = mn[2].length === 2 ? '20' + mn[2] : mn[2];
+      out.mes = `${a}-${pad(Number(mn[1]))}`;
+    }
+  }
+
+  /* aluno: primeiro nome conhecido que aparece no texto */
+  const alunos = (db && db.students || []).filter(s => s && s.name);
+  const achado = alunos.find(s => {
+    const nome = String(Stats.displayName(s) || '').toLowerCase();
+    const inteiro = String(s.name || '').toLowerCase();
+    return nome && (t.includes(nome) || (inteiro && t.includes(inteiro)));
+  });
+  if (achado) out.aluno = achado.id;
+  return out;
+}
+
+/* folha de novo comprovante: imagem + aluno + mês + valor */
+function formComprovante(entrada = {}) {
+  const alunos = Stats.activeStudents()
+    .sort((a, b) => Stats.displayName(a).localeCompare(Stats.displayName(b), 'pt-BR'));
+  if (!alunos.length) {
+    toast('A base ainda não chegou do servidor. Tente de novo em instantes.', { icon: 'alert' });
+    return;
+  }
+  const palpite = entrada.texto ? palpiteDoTexto(entrada.texto) : { valor: '', aluno: '', mes: '' };
+  /* sem palpite, a lista abre em "escolha o aluno": o bot nunca chuta quem pagou */
+  const alunoInicial = entrada.studentId || palpite.aluno || '';
+  const fee = Number(Stats.studentById(alunoInicial)?.fee) || 0;
+  const valorInicial = entrada.valor != null ? Number(entrada.valor)
+    : (palpite.valor ? Number(String(palpite.valor).replace('.', '').replace(',', '.')) : fee);
+  const mesInicial = entrada.mes || palpite.mes || UI.month || CUR_MONTH;
+
+  const body = `<div class="stack-3">
+    ${entrada.imagem ? `<figure class="comp-img"><img src="${entrada.imagem}" alt="Imagem do comprovante">
+      <figcaption>${entrada.texto ? esc(entrada.texto) : 'Comprovante compartilhado'}</figcaption></figure>`
+      : `<div class="comp-sem-img">${icon('receipt', 20)} <span>Sem imagem anexada — dá para registrar só o valor.</span></div>`}
+    <div class="form-grid">
+      ${fieldOf({ label: 'Aluno', name: 'studentId', full: true, value: alunoInicial,
+        options: [['', '— escolha o aluno —'], ...alunos.map(s => [s.id, `${Stats.displayName(s)} · ${money(s.fee)}`])] })}
+      ${fieldOf({ label: 'Mês de referência', name: 'month', type: 'month', value: mesInicial })}
+      ${fieldOf({ label: 'Valor (R$)', name: 'amount', type: 'number', min: 0, step: '0.01', value: valorInicial || '', inputmode: 'decimal' })}
+      ${fieldOf({ label: 'Forma', name: 'method', options: METHODS, value: 'Pix' })}
+    </div>
+  </div>`;
+
+  openSheet({
+    title: 'Novo comprovante',
+    sub: 'Compartilhado do WhatsApp — confira e confirme',
+    body,
+    footer: `<span class="spacer"></span>
+      <button class="btn btn--ghost" type="button" data-sheet-close>Cancelar</button>
+      <button class="btn btn--primary" type="submit" form="formComp">${icon('check', 14)} Confirmar</button>`,
+    onMount: dlg => {
+      const form = document.createElement('form');
+      form.id = 'formComp';
+      const sel = dlg.querySelector('#f_studentId');
+      const amount = dlg.querySelector('#f_amount');
+      /* trocar de aluno sugere a mensalidade dele, sem apagar o que foi digitado */
+      sel.addEventListener('change', () => {
+        const s = Stats.studentById(sel.value);
+        if (s && s.fee) amount.value = Number(s.fee).toFixed(2);
+      });
+      const marcar = (ok, msg) => { if (!ok) toast(msg, { icon: 'alert' }); return ok; };
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const d = readForm(dlg);
+        if (!marcar(d.studentId, 'Escolha o aluno.')) return;
+        if (!marcar(d.month, 'Escolha o mês.')) return;
+        if (!marcar(Number(String(d.amount).replace(',', '.')) > 0, 'Informe um valor válido.')) return;
+        comprovanteConfirmar({
+          entrada,
+          studentId: d.studentId,
+          mes: d.month,
+          valor: Number(String(d.amount).replace(',', '.')),
+          forma: d.method || 'Pix'
+        });
+        closeSheet();
+      });
+      dlg.querySelector('.sheet-body').appendChild(form);
+    }
+  });
+}
+
+/* confirma: lança a mensalidade como paga (a regra de adiantamento é a mesma
+   do botão "Receber") e guarda o comprovante no aparelho, ligado ao pagamento. */
+function comprovanteConfirmar({ entrada = {}, studentId, mes, valor, forma = 'Pix' }) {
+  const s = Stats.studentById(studentId);
+  if (!s) { toast('Aluno não encontrado.', { icon: 'alert' }); return; }
+  const dia = Math.min(Number(s.dueDay) || 10, 28);
+  const dueDate = `${mes}-${pad(dia)}`;
+
+  /* mesmo mês do mesmo aluno: aproveita a cobrança em aberto em vez de duplicar */
+  let pag = (db.payments || []).find(p => p.studentId === studentId && p.month === mes && p.status !== 'Pago');
+  if (!pag) {
+    pag = { id: uid('p'), studentId, month: mes, dueDate, amount: valor, status: 'Pago', paidAt: TODAY_ISO, method: forma };
+    db.payments.push(pag);
+  } else {
+    pag.amount = valor;
+    pag.status = 'Pago';
+    pag.paidAt = TODAY_ISO;
+    pag.method = forma;
+  }
+
+  const comp = {
+    id: uid('c'),
+    studentId,
+    month: mes,
+    amount: valor,
+    pagamentoId: pag.id,
+    origem: 'share',
+    texto: String(entrada.texto || '').slice(0, 500),
+    imagem: entrada.quando ? '' : '',      /* a imagem não fica no espelho local */
+    imagemGuardada: !!entrada.imagem,
+    quando: entrada.quando || new Date().toISOString(),
+    registradoEm: new Date().toISOString(),
+    registradoPor: UI.usuario || ''
+  };
+  const lista = lerComprovantes();
+  lista.push(comp);
+  const guardou = gravarComprovantes(lista);
+
+  saveDB();
+  renderPage();
+  const dias = typeof diasAdiantado === 'function' ? diasAdiantado(pag) : 0;
+  toast(`${money(valor)} recebido de ${Stats.displayName(s)} (${monthBR(mes)}).${dias ? ` ADIANTADA: vencia ${dateBR(dueDate)}.` : ''}`,
+    { icon: 'check', action: 'Desfazer', onAction: () => {
+      db.payments = (db.payments || []).filter(x => x.id !== pag.id || x.status !== 'Pago');
+      const idx = (db.payments || []).findIndex(x => x.id === pag.id);
+      if (idx >= 0) { db.payments[idx].status = 'Pendente'; db.payments[idx].paidAt = ''; }
+      gravarComprovantes(lerComprovantes().filter(c => c.id !== comp.id));
+      saveDB(); renderPage();
+    } });
+  if (!guardou) toast('O comprovante não coube no armazenamento do aparelho, mas a mensalidade foi registrada.', { icon: 'alert' });
+  return comp;
+}
+
+/* ---------- tela: Financeiro › Comprovantes ---------- */
+function tabComprovantes(m) {
+  const lista = lerComprovantes().slice().reverse();
+  /* o total é do mês da tela; a lista mostra os últimos de qualquer mês — por
+     isso cada linha diz o próprio mês (senão o resumo e a tabela discordam) */
+  const doMes = lista.filter(c => c.month === m);
+  const total = sum(doMes, c => Number(c.amount) || 0);
+  const recentes = lista.slice(0, 40);
+
+  const linhaDe = c => {
+    const s = Stats.studentById(c.studentId);
+    const nome = s ? Stats.displayName(s) : 'aluno removido';
+    return `<tr>
+      <td><b style="font-size:13px">${esc(nome)}</b><div class="t-xs dim">${c.origem === 'share' ? 'compartilhado do WhatsApp' : esc(c.origem || '—')}</div></td>
+      <td class="num t-small dim">${esc(monthBR(c.month))}</td>
+      <td class="num">${money(c.amount)}</td>
+      <td class="num t-xs dim">${esc(dateBR(String(c.registradoEm || '').slice(0, 10)) || '—')}</td>
+      <td class="num t-xs dim">${esc(c.texto || '—')}</td>
+    </tr>`;
+  };
+
+  return `
+    <section class="card card--flush">
+      <div class="card-head" style="padding:16px 18px 0;margin-bottom:12px">
+        <div class="ch-txt"><h2 class="t-h3">Comprovantes recebidos</h2>
+          <div class="sub">${doMes.length} em ${monthBR(m)} · ${money(total)} · ${recentes.length} no histórico do aparelho</div></div>
+        <div class="tail"><button class="btn btn--sm" type="button" data-act="novo-comprovante">${icon('plus', 13)} Novo</button></div>
+      </div>
+      ${recentes.length ? `<div class="table-wrap table-wrap--fixa">
+        <table class="table">
+          <thead><tr><th>Aluno</th><th class="num">Mês</th><th class="num">Valor</th><th class="num">Registrado</th><th class="num">Mensagem</th></tr></thead>
+          <tbody>${recentes.map(linhaDe).join('')}</tbody>
+        </table></div>`
+      : `<div class="empty" style="padding:34px 18px">
+          <b>Nenhum comprovante ainda</b>
+          <p class="t-small dim" style="max-width:44ch;margin:6px auto 0">
+            No WhatsApp, segure o comprovante, toque em <b>Compartilhar</b> e escolha <b>Arandu</b>.
+            O app abre com a imagem e você só confirma o aluno e o mês.
+            Enquanto isso, dá para registrar à mão pelo botão <b>Novo</b>.
+          </p>
+        </div>`}
+    </section>`;
+}
+
+/* ============================================================
    DADOS · base de demonstração determinística (modo demo)
    + motor de estatística: coortes, retenção, risco, projeção.
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.69', build: 'no' };
+const APP = { version: '3.3.70', build: 'no' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -8570,7 +8871,7 @@ function viewFinanceiro() {
       <button class="icon-btn" type="button" data-act="month" data-val="1" aria-label="Próximo mês" ${m >= CUR_MONTH ? 'disabled' : ''}>${icon('chevronRight', 16)}</button>
     </div>`;
 
-  const tabs = [['mensalidades', 'Mensalidades'], ['despesas', 'Despesas'], ['parcelas', 'Parcelamentos'], ['lucros', 'Lucros']];
+  const tabs = [['mensalidades', 'Mensalidades'], ['despesas', 'Despesas'], ['parcelas', 'Parcelamentos'], ['lucros', 'Lucros'], ['comprovantes', 'Comprovantes']];
 
   /* A aba Mensalidades lista TODO aluno ativo da turma, mesmo quem ainda não
      tem cobrança gerada no mês — nesse caso a linha oferece "Gerar". */
@@ -8887,7 +9188,7 @@ function viewFinanceiro() {
           </div>
         </section>`;
       }).join('') : emptyHTML({ title: 'Nenhum parcelamento', text: 'Compras no cartão divididas em parcelas aparecem aqui para confirmação mês a mês.' })}
-    </div>` : lucro}`;
+    </div>` : tab === 'comprovantes' ? tabComprovantes(m) : lucro}`;
 }
 
 /* ============================================================
@@ -10168,6 +10469,8 @@ const ACTIONS = {
     saveDB(); renderPage(); toast('Pagamento revertido para pendente.', { icon: 'refresh' });
   },
   'new-payment': () => formPayment(),
+  /* comprovante: pela aba do financeiro ou pelo compartilhamento do WhatsApp */
+  'novo-comprovante': () => formComprovante(),
   'new-expense': () => formTipoDespesa(),
   'nova-despesa-agua': () => formAgua(),
   'nova-despesa-outra': () => formExpense(),
@@ -11741,6 +12044,16 @@ function bootApp() {
   const sess = lerSessao();
   if (sess?.nome) UI.usuario = sess.nome;
   abrirPainelLogado();
+  /* comprovante compartilhado de outro app (WhatsApp): a imagem ficou guardada
+     pelo service worker e é recolhida aqui, depois que a base existe — sem base
+     não há aluno para escolher */
+  setTimeout(async () => {
+    try {
+      const recebido = await recolherDoCompartilhamento();
+      if (recebido && recebido.imagem) formComprovante(recebido);
+      else if (recebido && recebido.erro) toast(recebido.erro, { icon: 'alert' });
+    } catch (_) { /* compartilhar é conveniência: nunca trava a abertura */ }
+  }, 400);
   /* a cobrança do mês é gerada DEPOIS que a base existe (no boot logado ela
      ainda não tinha sido carregada — e o mês virava sem cobrança nenhuma) */
   setTimeout(() => {
