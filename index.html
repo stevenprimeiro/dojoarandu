@@ -5343,12 +5343,21 @@ function gravarComprovantes(lista) {
   return true;
 }
 
-/* o service worker deixa a imagem pronta aqui; o app recolhe ao abrir */
-async function recolherDoCompartilhamento() {
+/* o service worker deixa a imagem pronta aqui; o app recolhe ao abrir.
+   Ele pode rodar ANTES de o service worker terminar de gravar (o 303 volta na
+   hora): por isso espera até 6 s, conferindo a cada 250 ms. */
+const espera = ms => new Promise(r => setTimeout(r, ms));
+async function recolherDoCompartilhamento({ esperarAte = 6000 } = {}) {
   if (!('caches' in window)) return null;
   try {
-    const c = await caches.open('arandu-share');
-    const meta = await c.match('/__comprovante/meta');
+    let c = await caches.open('arandu-share');
+    let meta = await c.match('/__comprovante/meta');
+    const limite = Date.now() + esperarAte;
+    while (!meta && Date.now() < limite) {
+      await espera(250);
+      c = await caches.open('arandu-share');
+      meta = await c.match('/__comprovante/meta');
+    }
     if (!meta) return null;
     const info = await meta.json();               /* {texto, tipo, quando} */
     const img = await c.match('/__comprovante/arquivo');
@@ -5371,6 +5380,21 @@ async function recolherDoCompartilhamento() {
     if (!dataUrl) return null;
     return { imagem: dataUrl, texto: String(info && info.texto || '').slice(0, 500), quando: info && info.quando };
   } catch (_) { return null; }
+}
+
+/* O 303 do service worker chega como ?comprovante=1. Se o cache ainda não tem a
+   imagem, isso já prova que o compartilhamento veio: a tela avisa em vez de
+   ficar muda na página inicial (era o sintoma relatado). */
+function veioCompartilhamento() {
+  try { return new URLSearchParams(location.search).get('comprovante') === '1'; } catch (_) { return false; }
+}
+function limparSinalDaUrl() {
+  try {
+    const u = new URL(location.href);
+    if (!u.searchParams.has('comprovante')) return;
+    u.searchParams.delete('comprovante');
+    history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams : '') + u.hash);
+  } catch (_) {}
 }
 
 /* o texto que vem junto ("João pagou novembro, 180") já sugere aluno, mês e valor */
@@ -5421,7 +5445,8 @@ function palpiteDoTexto(texto) {
 }
 
 /* folha de novo comprovante: imagem + aluno + mês + valor */
-function formComprovante(entrada = {}) {
+function formComprovante(entrada) {
+  entrada = entrada || {};                 /* nunca quebra por chamada sem argumento */
   const alunos = Stats.activeStudents()
     .sort((a, b) => Stats.displayName(a).localeCompare(Stats.displayName(b), 'pt-BR'));
   if (!alunos.length) {
@@ -5439,6 +5464,8 @@ function formComprovante(entrada = {}) {
   const body = `<div class="stack-3">
     ${entrada.imagem ? `<figure class="comp-img"><img src="${entrada.imagem}" alt="Imagem do comprovante">
       <figcaption>${entrada.texto ? esc(entrada.texto) : 'Comprovante compartilhado'}</figcaption></figure>`
+      : entrada.aguardandoImagem
+      ? `<div class="comp-sem-img" id="compEsperando">${icon('refresh', 18)} <span>Recebi o compartilhamento. Abrindo a imagem…</span></div>`
       : `<div class="comp-sem-img">${icon('receipt', 20)} <span>Sem imagem anexada — dá para registrar só o valor.</span></div>`}
     <div class="form-grid">
       ${fieldOf({ label: 'Aluno', name: 'studentId', full: true, value: alunoInicial,
@@ -12044,16 +12071,49 @@ function bootApp() {
   const sess = lerSessao();
   if (sess?.nome) UI.usuario = sess.nome;
   abrirPainelLogado();
-  /* comprovante compartilhado de outro app (WhatsApp): a imagem ficou guardada
-     pelo service worker e é recolhida aqui, depois que a base existe — sem base
-     não há aluno para escolher */
+  /* comprovante compartilhado de outro app (WhatsApp).
+     Três casos, e todos têm de dar sinal de vida na tela:
+       a) a imagem já está no cache → abre a folha preenchida;
+       b) veio ?comprovante=1 mas a imagem ainda não apareceu → abre a folha
+          avisando que está abrindo e completa quando chegar (antes, este caso
+          ficava MUDO na página inicial — foi o bug de 08/12);
+       c) nada veio → não faz nada. */
   setTimeout(async () => {
-    try {
-      const recebido = await recolherDoCompartilhamento();
-      if (recebido && recebido.imagem) formComprovante(recebido);
-      else if (recebido && recebido.erro) toast(recebido.erro, { icon: 'alert' });
-    } catch (_) { /* compartilhar é conveniência: nunca trava a abertura */ }
-  }, 400);
+    const sinal = veioCompartilhamento();
+    limparSinalDaUrl();
+
+    /* COM o sinal na URL: a folha abre JÁ, com o aviso de "abrindo a imagem".
+       Antes esta função esperava até 6 s a imagem aparecer no cache antes de
+       abrir qualquer coisa — e o professor, olhando a tela, via exatamente o
+       bug: o app abria na página inicial e nada acontecia. */
+    if (sinal) {
+      formComprovante({ aguardandoImagem: true });
+      const recebido = await recolherDoCompartilhamento({ esperarAte: 9000 }).catch(() => null);
+      const caixa = document.getElementById('compEsperando');
+      if (recebido && recebido.erro) {
+        if (caixa) caixa.innerHTML = icon('alert', 18) + ' <span>' + esc(recebido.erro) + '</span>';
+        return;
+      }
+      if (recebido && recebido.imagem) {
+        const figura = `<figure class="comp-img"><img src="${recebido.imagem}" alt="Imagem do comprovante">
+            <figcaption>${recebido.texto ? esc(recebido.texto) : 'Comprovante compartilhado'}</figcaption></figure>`;
+        if (caixa) caixa.outerHTML = figura;
+        else { closeSheet(); formComprovante(recebido); }
+        return;
+      }
+      if (caixa) {
+        caixa.innerHTML = icon('alert', 18) + ' <span>Não consegui abrir a imagem que veio do WhatsApp. ' +
+          'Dá para registrar o valor à mão aqui — ou compartilhe de novo.</span>';
+      }
+      return;
+    }
+
+    /* SEM sinal: pode ser um compartilhamento antigo que ficou no cache
+       (acontece se a página abriu antes do 303). Recolhe sem esperar muito. */
+    const recebido = await recolherDoCompartilhamento({ esperarAte: 1200 }).catch(() => null);
+    if (recebido && recebido.erro) { toast(recebido.erro, { icon: 'alert' }); return; }
+    if (recebido && recebido.imagem) { formComprovante(recebido); }
+  }, 200);
   /* a cobrança do mês é gerada DEPOIS que a base existe (no boot logado ela
      ainda não tinha sido carregada — e o mês virava sem cobrança nenhuma) */
   setTimeout(() => {
@@ -12070,7 +12130,12 @@ function registrarServiceWorker() {
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
   /* a versão no endereço do sw.js é o que troca o cache: build novo, cache
      novo, e o app não fica preso no arquivo antigo */
-  navigator.serviceWorker.register(`sw.js?v=${encodeURIComponent(APP.version)}`).catch(() => {});
+  /* updateViaCache:'none' — o próprio sw.js não pode vir do cache HTTP, senão o
+     celular continua rodando o service worker antigo (sem o gancho do
+     compartilhamento) por dias. Foi o que aconteceu depois da 3.3.70. */
+  navigator.serviceWorker.register(`sw.js?v=${encodeURIComponent(APP.version)}`, { updateViaCache: 'none' })
+    .then(reg => { try { reg.update(); } catch (_) {} })
+    .catch(() => {});
   /* quando o service worker novo assume, o app recarrega no arquivo novo.
      Isto roda antes da porta de entrada: sem sessão não há o que perder, e a
      sessão gravada no aparelho continua valendo. */

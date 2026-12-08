@@ -5,11 +5,14 @@
    service worker servia o index.html antigo do cache em qualquer falha de
    rede, e quem abrisse o app depois de uma atualização continuava na versão
    velha — inclusive numa versão com falha de segurança já corrigida. */
-const VERSAO = new URL(self.location.href).searchParams.get('v') || '3.3.70';
+const VERSAO = new URL(self.location.href).searchParams.get('v') || '3.3.71';
 const CACHE = 'arandu-' + VERSAO;
 const ASSETS = ['./index.html', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', e => {
+  /* skipWaiting: assume já. O app instalado no celular raramente é fechado por
+     completo, e sem isto o service worker novo ficava "esperando" — era por isso
+     que o compartilhamento não funcionava mesmo com a versão publicada. */
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(() => {})).then(() => self.skipWaiting()));
 });
 
@@ -19,6 +22,13 @@ self.addEventListener('activate', e => {
       .then(() => self.clients.claim())
   );
 });
+
+/* endereço do app dentro do escopo deste service worker. Com o app em
+   /dojoarandu/index.html o 303 tem de voltar para /dojoarandu/index.html —
+   um caminho relativo errado devolvia /compartilhar de novo e o Chrome ficava
+   na tela inicial sem abrir nada (o bug relatado em 08/12). */
+const RAIZ = new URL('./', self.location.href);
+const APP_URL = new URL('index.html?comprovante=1', RAIZ).href;
 
 /* ---------- compartilhar de outro app (WhatsApp → Arandu) ----------
    O sistema operacional faz POST multipart em ./compartilhar com a imagem e o
@@ -46,7 +56,7 @@ self.addEventListener('fetch', e => {
         }), { headers: { 'content-type': 'application/json' } }));
       } catch (_) { /* sem imagem: o app abre o formulário em branco */ }
       /* 303 leva o navegador para o app; o parâmetro só serve de sinal */
-      return Response.redirect('./index.html?comprovante=1', 303);
+      return Response.redirect(APP_URL, 303);
     })());
     return;
   }

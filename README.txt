@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.70
+versão 3.3.71
 
 ================================================================
 O QUE É
@@ -16,9 +16,9 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         676.0 KB
+  index.html                         679.4 KB
   manifest.webmanifest                 1.7 KB
-  sw.js                                3.0 KB
+  sw.js                                3.6 KB
   assets/icon-192.png                  4.6 KB
   assets/icon-512.png                 12.4 KB
   assets/icon-maskable-512.png        10.6 KB
@@ -93,7 +93,7 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.70)
+NESTA VERSÃO (3.3.71)
 ================================================================
 
 - Comprovante do WhatsApp entra no caixa pelo Compartilhar: O professor não precisa mais abrir o app para registrar quem pagou: no grupo, ele segura o comprovante, toca em Compartilhar e escolhe Arandu.
