@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-family="neon" data-palette="verde" data-version="3.3.91" data-codename="">
+<html lang="pt-BR" data-theme="dark" data-family="neon" data-palette="verde" data-version="3.3.92" data-codename="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arandu v3.3.91 · Sistema do Dojo</title>
+<title>Arandu v3.3.92 · Sistema do Dojo</title>
 <meta name="description" content="Arandu — gestão de dojo de jiu-jitsu: alunos, chamada, frequência, caixa e relatórios com retenção, coortes e projeção.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -983,6 +983,62 @@ select.input{ appearance: none; background-image: none; padding-right: 30px; cur
   font-variant-numeric: tabular-nums;
 }
 .kpi-value small{ font-size: 13px; color: var(--ink-3); font-family: var(--font-ui); font-weight: 600; letter-spacing: 0; }
+/* ---------- contador rolante dos indicadores (RollingCounter) ----------
+   O componente do Superdesign (React + Framer Motion) reescrito em CSS/JS
+   puro, sem dependência: cada dígito é uma janela de uma linha com a fita
+   0–9 repetida três vezes (posição sempre no miolo da fita, entre as
+   células 5 e 25 — a rolagem nunca toca a borda). A fita desliza pela
+   variável --y (em células). O véu em cima e embaixo é o gradiente do
+   odômetro original, partindo da cor do cartão (--surface) — vale nos dois
+   temas. A janela é uma camada absoluta com overflow:hidden; o texto em
+   fluxo (.rc-anc, invisível) é quem dá a linha de base, senão o inline-block
+   recortado alinharia pela borda de baixo e o número subiria em relação à
+   unidade ao lado. Quem anima é o JS (mola crítica, forma fechada); sem JS,
+   --y já nasce no dígito certo. Com prefers-reduced-motion o JS vai direto
+   ao valor e os véus somem. */
+.rc{
+  display: inline-block; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  --rc-lh: 1.05;               /* acompanha o line-height de .kpi-value */
+  --rc-veil: var(--surface);   /* cor do cartão atrás do número (véu do rolo) */
+}
+.rc-v{ display: inline; -webkit-user-select: none; user-select: none; }
+.rc-k{ white-space: pre; }     /* "R$", ".", ",", "%" ficam parados */
+.rc-d{
+  display: inline-block; vertical-align: baseline;
+  position: relative;
+  width: 1ch; height: calc(var(--rc-lh) * 1em);
+  line-height: var(--rc-lh);
+}
+.rc-anc{ visibility: hidden; }
+.rc-jan{
+  position: absolute; inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rc-s{ display: block; will-change: transform; transform: translateY(calc(var(--y, 0) * var(--rc-lh) * -1em)); }
+.rc-s i{
+  display: block; font-style: normal; text-align: center;
+  width: 1ch; white-space: normal; word-break: break-all;
+  height: calc(var(--rc-lh) * 1em); line-height: var(--rc-lh);
+}
+/* 0–9 três vezes, escrita pelo CSS: a fita é só desenho — não entra em
+   copiar/colar, no innerText, na impressão nem no leitor de tela */
+.rc-s i::before{ content: "012345678901234567890123456789"; }
+.rc-d::before, .rc-d::after{
+  content: ""; position: absolute; left: 0; right: 0; height: .24em;
+  pointer-events: none; z-index: 2; user-select: none;
+}
+.rc-d::before{ top: 0; background: linear-gradient(to bottom, var(--rc-veil) 10%, transparent); }
+.rc-d::after{ bottom: 0; background: linear-gradient(to top, var(--rc-veil) 10%, transparent); }
+/* números grandes fora dos KPIs: o line-height e o fundo são os do cartão */
+.ut-num .rc{ --rc-lh: 1.1; }
+.ultimo-turma .rc, .turma-faixa .rc, .card--inset .rc{ --rc-veil: var(--surface-2); }
+.turma-faixa:hover .rc{ --rc-veil: var(--surface); }   /* o cartão clareia no hover */
+.t-h2 .rc{ --rc-lh: 1.15; }
+@media (prefers-reduced-motion: reduce){
+  .rc-d::before, .rc-d::after{ display: none; }
+}
 .kpi-foot{
   display: flex; align-items: center; gap: 6px;
   margin-top: 8px; font-size: 11.5px; color: var(--ink-3); line-height: 1.35;
@@ -4561,7 +4617,7 @@ dialog.sheet.tatame-dlg{
 </head>
 <body>
 <a class="skip" href="#pageHost">Ir para o conteúdo</a>
-<!-- Arandu v3.3.91 "" · build 2026-11-28 · arquivo único, sem dependências externas -->
+<!-- Arandu v3.3.92 "" · build 2026-12-15 · arquivo único, sem dependências externas -->
 <div id="app">
   <main class="main" aria-busy="true">
     <h1 class="sr-only">Arandu — sistema do dojo</h1>
@@ -6732,7 +6788,7 @@ function tabComprovantes(m) {
    No modo conectado, `db` é substituído pela base do Supabase
    e o motor continua o mesmo (só lê `db`).
    ============================================================ */
-const APP = { version: '3.3.91' };
+const APP = { version: '3.3.92' };
 
 /* ---------- utilidades ---------- */
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -7886,6 +7942,8 @@ function openSheet({ title, sub, body, footer, size = '', onMount, onClose }) {
   });
   dlg.showModal();
   onMount?.(dlg);
+  /* os números grandes do corpo da ficha rolam do zero, como os da página */
+  if (typeof RC !== 'undefined') RC.animarTodos(dlg, true);
   return dlg;
 }
 /* Fechar a folha sempre devolve o foco para a página.
@@ -8212,16 +8270,196 @@ const etiquetaCategoria = (s) => {
   return `<span class="badge ${cls}">${esc(posto)}</span>`;
 };
 
-const kpiHTML = ({ label, value, unit, foot, icon: ico, delta, spark, accent }) => `
+/* ============================================================
+   CONTADOR ROLANTE (RollingCounter) · estilo Superdesign, sem dependência
+   Um texto já formatado ("R$ 1.234", "87,5%", "12") vira janelas de
+   dígito; cada janela tem a fita 0–9 repetida três vezes (o dígito d mora
+   na célula do meio, 10+d, então a volta 9→0 nunca tem emenda). A fita é
+   desenhada pelo CSS (.rc-s i::before) e rola até o dígito certo com a mola de
+   origem (Framer Motion: damping 20, stiffness 100, mass 1 → ω = 10
+   rad/s, ζ = 1). A solução da mola crítica é usada em forma fechada,
+   y(t) = alvo + (A + B·t)·e^(−ω·t), o que dá o mesmo resultado em
+   qualquer taxa de quadros — e nada de subpassos.
+   "R$", ponto, vírgula e "%" ficam parados. O texto soletrado mora num
+   .sr-only para leitor de tela; a fita visual é aria-hidden.
+   Comportamento:
+     · ao abrir uma página (ou no primeiro desenho), cada número rola de
+       0 até o valor;
+     · quando só o valor muda na mesma página (mês, aba, filtro), rola do
+       dígito anterior até o novo, pelo caminho mais curto do círculo;
+     · o mesmo valor redesenhado (salvar, fechar folha) não se mexe.
+   Texto que não é valor numérico (data, travessão, palavra) sai como
+   sempre foi, sem contador. Com prefers-reduced-motion não há rolagem:
+   o valor aparece direto.
+   ============================================================ */
+const RC = (() => {
+  const BASE = 10;                 /* dígito d mora na célula BASE + d */
+  const OMEGA = 10;                /* sqrt(stiffness/mass) = sqrt(100/1); ζ = 1 (crítica) */
+  const VAZIO = /^\s*[—–-]\s*$/;   /* travessão puro é "sem dado", não é número */
+  const DATA = /^\s*\d{2}\/\d{2}/; /* data dd/mm fica como texto, não vira odômetro */
+  const memoria = new Map();       /* chave do cartão -> { alvo, ys[] } */
+  const emVoo = new WeakMap();     /* nó .rc -> { fitas[], chave } */
+  let rodando = 0;
+
+  const semMovimento = () => {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; }
+  };
+  /* "R$ 1.234" -> "R$\u00a01.234": o cifrão não pode quebrar linha longe do número */
+  const grupos = t => t.replace(/^(\s*[-−–—]?\s*)((?:R\$|US\$|€|£)\s+)/,
+    (_, s, m) => s + m.replace(/\s+$/, '') + '\u00a0');
+
+  /* texto -> HTML do contador; data, '—' e palavra saem como texto comum.
+     O --y inline já põe a fita no dígito certo mesmo sem JS. */
+  const paraHTML = (txt, chave) => {
+    const t = String(txt ?? '').trim();
+    if (VAZIO.test(t) || DATA.test(t)) return esc(t);
+    const g = grupos(t);
+    let html = '', n = 0;
+    for (const ch of g) {
+      if (ch >= '0' && ch <= '9') {
+        html += `<span class="rc-d" aria-hidden="true"><span class="rc-anc">0</span>` +
+          `<span class="rc-jan"><span class="rc-s" style="--y:${BASE + Number(ch)}"><i></i></span></span></span>`;
+        n++;
+      } else {
+        html += `<span class="rc-k">${esc(ch)}</span>`;
+      }
+    }
+    if (!n) return esc(t);
+    const alvos = [...g].filter(c => c >= '0' && c <= '9').join('');
+    return `<span class="rc" data-rc="${alvos}" data-rc-chave="${esc(chave || '')}">` +
+      `<span class="rc-v" aria-hidden="true">${html}</span>` +
+      `<span class="sr-only">${esc(g)}</span></span>`;
+  };
+
+  /* o inteiro do círculo de 10 mais perto de y (para rolar pelo lado curto) */
+  const alvoPerto = (y, d) => {
+    let z = BASE + d;
+    while (z - y > 5) z -= 10;
+    while (y - z > 5) z += 10;
+    return z;
+  };
+  const pintar = f => { f.s.style.setProperty('--y', f.y.toFixed(4)); };
+
+  const pedirQuadro = () => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(quadro) : 0);
+  function quadro(t) {
+    rodando = 0;
+    let algum = false;
+    document.querySelectorAll('.rc').forEach(el => {
+      const voo = emVoo.get(el);
+      if (!voo) return;
+      let mexeu = false;
+      for (const f of voo.fitas) {
+        if (!f.ativo) continue;
+        if (!f.t0) { f.t0 = t; pintar(f); algum = true; continue; }
+        const dt = Math.max(0, (t - f.t0) / 1000);
+        /* mola crítica em forma fechada:
+           y(t) = alvo + (A + B·t)e^(−ωt);  A = y0 − alvo;  B = v0 + ω·A */
+        const e = Math.exp(-OMEGA * dt);
+        const A = f.y0 - f.alvo, B = f.v0 + OMEGA * A;
+        f.y = f.alvo + (A + B * dt) * e;
+        f.v = (B - OMEGA * (A + B * dt)) * e;
+        if (dt > 0.8 && Math.abs(f.y - f.alvo) < 0.002 && Math.abs(f.v) < 0.02) {
+          f.y = f.alvo; f.v = 0; f.ativo = false;
+        } else {
+          algum = true;
+        }
+        pintar(f);
+        mexeu = true;
+      }
+      if (mexeu) {
+        const memo = memoria.get(voo.chave);
+        if (memo && memo.alvo === el.dataset.rc) {
+          memo.ys = voo.fitas.map(f => f.y);          /* onde a fita está agora */
+          memo.voando = voo.fitas.some(f => f.ativo);
+        }
+      }
+    });
+    if (algum) rodando = pedirQuadro();
+  }
+  const acordar = () => { if (!rodando) rodando = pedirQuadro(); };
+
+  /* Prepara as fitas de um nó .rc.
+     deZero = true  → a página abriu: todas as fitas partem de 0.
+     deZero = false → parte de onde o mesmo cartão estava (memoria):
+                      · valor igual e já assentado → fica parado;
+                      · valor igual e ainda rolando (redesenho no meio do
+                        caminho) → continua de onde está;
+                      · valor novo → rola do dígito anterior para o novo,
+                        pelo caminho mais curto do círculo;
+                      · cartão nunca visto → parte de 0. */
+  function preparar(el, deZero) {
+    const janelas = [...el.querySelectorAll('.rc-d')];
+    const alvo = String(el.dataset.rc || '');
+    if (!janelas.length || !/^\d+$/.test(alvo) || alvo.length !== janelas.length) return;
+    const chave = el.dataset.rcChave || alvo;
+    const memo = memoria.get(chave);
+    const sem = semMovimento();
+    const n = alvo.length;
+    const mesmoAlvo = Boolean(memo && memo.alvo === alvo);
+    const retomar = !deZero && mesmoAlvo && memo.voando;
+    const parado = !deZero && mesmoAlvo && !memo.voando;
+    const antes = (!deZero && memo && (!mesmoAlvo || retomar)) ? (memo.ys || null) : null;
+    const fitas = janelas.map((d, k) => {
+      const dest = Number(alvo[k]);
+      let y0 = BASE;              /* célula do 0: posição de partida */
+      if (parado) {
+        y0 = BASE + dest;
+      } else if (antes && antes.length) {
+        const kk = k - (n - antes.length);
+        if (kk >= 0 && kk < antes.length && Number.isFinite(antes[kk])) {
+          /* posição fracionária da fita (0..29) — fica na mesma célula do círculo */
+          y0 = retomar ? antes[kk] : BASE + (((Math.round(antes[kk]) % 10) + 10) % 10);
+        }
+      }
+      /* repouso SEMPRE na célula do miolo (BASE + d): é lá que a fita tem
+         vizinhos dos dois lados. Parar na célula d (topo) deixaria a próxima
+         rolagem procurando uma célula que não existe. */
+      const repouso = BASE + dest;
+      /* de zero (página abriu / cartão novo) a fita sempre sobe: é um odômetro
+         contando 0→1→…→d. Só quando o valor muda no mesmo cartão vale o
+         caminho mais curto do círculo (9→0 passa por baixo, por exemplo). */
+      const deZeroAqui = !antes || !antes.length;
+      const alvoY = sem || parado ? repouso : deZeroAqui ? repouso : alvoPerto(y0, dest);
+      const ativo = !sem && !parado && Math.abs(y0 - alvoY) > 0.002;
+      const f = {
+        s: d.querySelector('.rc-s'), alvo: alvoY,
+        y0: ativo ? y0 : alvoY, v0: 0,
+        y: ativo ? y0 : repouso, v: 0, ativo, t0: 0
+      };
+      pintar(f);
+      return f;
+    });
+    emVoo.set(el, { fitas, chave });
+    memoria.set(chave, { alvo, ys: fitas.map(f => f.y), voando: fitas.some(f => f.ativo) });
+    if (fitas.some(f => f.ativo)) acordar();
+  }
+
+  /* todos os contadores de `raiz` (ou do documento); deZero = página abriu */
+  function animarTodos(raiz, deZero) {
+    const nos = (raiz || document).querySelectorAll('.rc');
+    for (const el of nos) preparar(el, Boolean(deZero));
+  }
+
+  return { paraHTML, animarTodos };
+})();
+
+const kpiHTML = ({ label, value, unit, foot, icon: ico, delta, spark, accent }) => {
+  /* chave estável do cartão: página · rótulo (a aba não entra: o topo do
+     Financeiro é o mesmo nas cinco abas e não deve rolar de novo ao trocar
+     de aba). O contador usa a chave para distinguir "a mesma tela
+     redesenhada" de "um valor novo" */
+  const chave = `${(typeof UI !== 'undefined' && UI.page) || ''}:${kpiId(label)}`;
+  return `
   <div class="kpi" data-card="${kpiId(label)}">
     <div class="kpi-top">
       <span class="kpi-label">${label}</span>
       <span class="tail">${ico ? icon(ico, 15) : ''}</span>
     </div>
-    <div class="kpi-value" ${accent ? `style="color:${accent}"` : ''}>${value}${unit ? `<small>${unit}</small>` : ''}</div>
+    <div class="kpi-value" ${accent ? `style="color:${accent}"` : ''}>${RC.paraHTML(value, chave)}${unit ? `<small>${unit}</small>` : ''}</div>
     <div class="kpi-foot">${delta || ''}<span>${foot}</span></div>
     ${spark || ''}
   </div>`;
+};
 
 const deltaHTML = (value, { invert = false, suffix = '%' } = {}) => {
   if (!Number.isFinite(value) || value === 0) return `<span class="delta">—</span>`;
@@ -8823,12 +9061,12 @@ function viewHoje() {
     ${treinoAnterior ? `<div class="ultimo-grid">
       ${treinoAnterior.porTurma.map(t => `<div class="ultimo-turma ultimo-turma--${t.g.toLowerCase()} ${t.confirmado ? '' : 'is-sem-treino'}">
         <span class="ut-top"><i></i>${esc(t.g)}</span>
-        <b class="ut-num">${t.n}<small>/${t.total}</small></b>
+        <b class="ut-num">${RC.paraHTML(String(t.n), `hoje:ut-${t.g.toLowerCase()}`)}<small>/${esc(String(t.total))}</small></b>
         <span class="ut-foot">${t.confirmado ? `${pct(t.total ? t.n / t.total : 0)} da turma` : 'não treinou'}</span>
       </div>`).join('')}
       <div class="ultimo-turma ultimo-turma--geral ultimo-turma--adulto">
         <span class="ut-top"><i></i>No tatame</span>
-        <b class="ut-num">${pct(treinoAnterior.taxa)}</b>
+        <b class="ut-num">${RC.paraHTML(pct(treinoAnterior.taxa), 'hoje:ut-geral')}</b>
         <span class="ut-foot">${treinoAnterior.presentes} de ${treinoAnterior.ativosTotal} ativos</span>
       </div>
       ${treinoAnterior.variacao ? (() => {
@@ -8838,7 +9076,7 @@ function viewHoje() {
         const cls = parado ? 'is-flat' : subiu ? 'is-up' : 'is-down';
         return `<div class="ultimo-turma ultimo-turma--variacao ${cls}">
           <span class="ut-top"><i></i>Vs. treino anterior</span>
-          <b class="ut-num">${v.pct === null ? (parado ? '0%' : '—') : `${subiu ? '+' : ''}${pct(Math.abs(v.pct))}${subiu ? '' : ''}`}</b>
+          <b class="ut-num">${RC.paraHTML(v.pct === null ? (parado ? '0%' : '—') : `${subiu ? '+' : ''}${pct(Math.abs(v.pct))}`, 'hoje:ut-variacao')}</b>
           <span class="ut-foot">${parado ? 'mesmo número de alunos' : `${Math.abs(v.dif)} aluno${Math.abs(v.dif) === 1 ? '' : 's'} ${subiu ? 'a mais' : 'a menos'}`} · antes ${v.base}</span>
         </div>`;
       })() : ''}
@@ -8961,7 +9199,7 @@ function viewHoje() {
           </div>
           <div style="flex:1;min-width:150px">
             <div class="t-micro" style="margin-bottom:6px">Resultado do mês</div>
-            <div class="t-h2 ${monthRow.net >= 0 ? 'pos' : 'neg'}" style="font-family:var(--font-display)">${money(monthRow.net)}</div>
+            <div class="t-h2 ${monthRow.net >= 0 ? 'pos' : 'neg'}" style="font-family:var(--font-display)">${RC.paraHTML(money(monthRow.net), 'hoje:resultado-mes')}</div>
             <div class="t-small dim">receita ${money(monthRow.rev)} − despesa ${money(monthRow.exp)}</div>
           </div>
         </div>
@@ -9257,19 +9495,19 @@ function viewAlunos() {
       <div class="turma-split">
         <button class="turma-faixa turma-faixa--total" type="button" data-act="filter" data-key="turma" data-val="">
           <span class="turma-ponto turma-ponto--total"></span>
-          <b class="turma-num">${ativosBase.length}</b>
+          <b class="turma-num">${RC.paraHTML(String(ativosBase.length), 'alunos:turma-total')}</b>
           <span class="turma-nome">Total</span>
           <small>alunos ativos</small>
         </button>
         <button class="turma-faixa ${flt.group === 'Adulto' ? 'is-on' : ''}" type="button" data-act="filter" data-key="turma" data-val="Adulto" aria-pressed="${flt.group === 'Adulto'}">
           <span class="turma-ponto turma-ponto--adulto"></span>
-          <b class="turma-num">${adultoAtivos.length}</b>
+          <b class="turma-num">${RC.paraHTML(String(adultoAtivos.length), 'alunos:turma-adulto')}</b>
           <span class="turma-nome">Adulto</span>
           <small>${adultoAtivos.length ? `${pct(adultoAtivos.length / Math.max(1, ativosBase.length))} dos ativos` : 'sem ativos'}</small>
         </button>
         <button class="turma-faixa ${flt.group === 'Kids' ? 'is-on' : ''}" type="button" data-act="filter" data-key="turma" data-val="Kids" aria-pressed="${flt.group === 'Kids'}">
           <span class="turma-ponto turma-ponto--kids"></span>
-          <b class="turma-num">${kidsAtivos.length}</b>
+          <b class="turma-num">${RC.paraHTML(String(kidsAtivos.length), 'alunos:turma-kids')}</b>
           <span class="turma-nome">Kids</span>
           <small>${kidsAtivos.length ? `${pct(kidsAtivos.length / Math.max(1, ativosBase.length))} dos ativos` : 'sem ativos'}</small>
         </button>
@@ -9408,7 +9646,7 @@ function openVisit(id) {
     <div class="mini-kpis" style="margin-bottom:16px">
       <div class="card card--inset" style="padding:12px">
         <div class="t-micro">Visitas</div>
-        <div class="t-h2" style="font-family:var(--font-display)">${irmaos.length}</div>
+        <div class="t-h2" style="font-family:var(--font-display)">${RC.paraHTML(String(irmaos.length), 'visita:visitas')}</div>
         <div class="t-xs dim">${irmaos.length > 1 ? 'voltou a treinar' : 'primeira vez'}</div>
       </div>
       <div class="card card--inset" style="padding:12px">
@@ -9774,21 +10012,21 @@ function openStudent(id) {
     <div class="mini-kpis" style="margin-bottom:16px">
       <div class="card card--inset" style="padding:12px">
         <div class="t-micro">Frequência · 90d</div>
-        <div class="t-h2" style="font-family:var(--font-display);color:${f.rate >= 0.6 ? 'var(--pos)' : f.rate >= 0.35 ? 'var(--warn)' : 'var(--neg)'}">${pct(f.rate)}</div>
+        <div class="t-h2" style="font-family:var(--font-display);color:${f.rate >= 0.6 ? 'var(--pos)' : f.rate >= 0.35 ? 'var(--warn)' : 'var(--neg)'}">${RC.paraHTML(pct(f.rate), 'ficha:freq')}</div>
         <div class="t-xs dim">${f.present} de ${f.possible} aulas</div>
       </div>
       <div class="card card--inset" style="padding:12px">
         <div class="t-micro">Tempo de casa</div>
-        <div class="t-h2" style="font-family:var(--font-display)">${tenure}<small style="font-size:12px;color:var(--ink-3)"> meses</small></div>
+        <div class="t-h2" style="font-family:var(--font-display)">${RC.paraHTML(String(tenure), 'ficha:tempo')}<small style="font-size:12px;color:var(--ink-3)"> meses</small></div>
         <div class="t-xs dim">desde ${dateBRfull(s.joinDate)}</div>
       </div>
       <div class="card card--inset" style="padding:12px">
         ${ehEquipe(s) ? `
         <div class="t-micro">Presenças no total</div>
-        <div class="t-h2" style="font-family:var(--font-display)">${Stats.studentFreq(s, 1200).present}</div>
+        <div class="t-h2" style="font-family:var(--font-display)">${RC.paraHTML(String(Stats.studentFreq(s, 1200).present), 'ficha:presencas')}</div>
         <div class="t-xs dim">equipe · sem cobrança</div>` : `
         <div class="t-micro">Total pago</div>
-        <div class="t-h2" style="font-family:var(--font-display)">${money(paidTotal)}</div>
+        <div class="t-h2" style="font-family:var(--font-display)">${RC.paraHTML(money(paidTotal), 'ficha:pago')}</div>
         <div class="t-xs dim">${pays.filter(p => p.status === 'Pago').length} mensalidades</div>`}
       </div>
     </div>
@@ -12982,6 +13220,7 @@ const PAGE_FN = {
   financeiro: viewFinanceiro, relatorios: viewRelatorios, ajustes: viewAjustes
 };
 
+let rcUltimaPagina = null;   /* última página desenhada: o contador rola de 0 quando muda */
 function renderPage(preserveFocus = true) {
   const host = document.getElementById('pageHost');
   if (!host) return;
@@ -13000,6 +13239,14 @@ function renderPage(preserveFocus = true) {
   if (typeof podeVer === 'function' && !podeVer(UI.page)) UI.page = 'hoje';
   const fn = PAGE_FN[UI.page] || viewHoje;
   host.innerHTML = fn();
+  /* contador rolante dos indicadores: página nova → rola de 0 até o valor;
+     mesma página com valor novo → rola do valor anterior (ver RC) */
+  if (typeof RC !== 'undefined' && typeof RC.animarTodos === 'function') {
+    const paginaAtual = String(UI.page || '');
+    const paginaAbriu = paginaAtual !== rcUltimaPagina;
+    rcUltimaPagina = paginaAtual;
+    RC.animarTodos(host, paginaAbriu);
+  }
   Charts.bindHover(host);
   /* ordem dos cartões: aplica a salva e reativa o arraste nesta página */
   if (window.CardDrag) CardDrag.refresh(host);
@@ -13906,12 +14153,12 @@ function openExpense(id) {
     <div class="mini-kpis" style="margin-bottom:16px">
       <div class="card card--inset" style="padding:12px">
         <div class="t-micro">Valor${Number(e.quantity) > 1 ? ' · ' + e.quantity + '×' : ''}</div>
-        <div class="t-h2" style="font-family:var(--font-display);color:var(--neg)">${money(valorDaDespesa(e))}</div>
+        <div class="t-h2" style="font-family:var(--font-display);color:var(--neg)">${RC.paraHTML(money(valorDaDespesa(e)), 'despesa:valor')}</div>
         <div class="t-xs dim">${Number(e.quantity) > 1 ? `${e.quantity}× ${money(e.amount)}` : e.installmentGroup ? `1 de ${e.installmentCount} parcelas` : 'lançamento único'}</div>
       </div>
       <div class="card card--inset" style="padding:12px">
         <div class="t-micro">${e.installmentGroup ? 'Parcelamento' : 'Situação'}</div>
-        <div class="t-h2" style="font-family:var(--font-display);font-size:22px">${e.installmentGroup ? `${e.installmentIndex}/${e.installmentCount}` : 'lançada'}</div>
+        <div class="t-h2" style="font-family:var(--font-display);font-size:22px">${e.installmentGroup ? RC.paraHTML(`${e.installmentIndex}/${e.installmentCount}`, 'despesa:parcela') : 'lançada'}</div>
         <div class="t-xs dim">${e.installmentGroup ? (e.installmentPaid ? 'esta parcela confirmada' : 'esta parcela a confirmar') : 'entra no caixa do mês'}</div>
       </div>
       <div class="card card--inset" style="padding:12px">
@@ -14767,17 +15014,17 @@ function openPaymentHistory(id) {
     : `<div class="mini-kpis" style="margin-bottom:16px">
       <div class="card card--inset" style="padding:12px">
         <div class="t-micro">Total pago</div>
-        <div class="t-h2" style="font-family:var(--font-display)">${money(pagoTotal)}</div>
+        <div class="t-h2" style="font-family:var(--font-display)">${RC.paraHTML(money(pagoTotal), 'ficha-fin:total')}</div>
         <div class="t-xs dim">${meses.size === 1 ? '1 mês quitado' : `${meses.size} meses quitados`}</div>
       </div>
       <div class="card card--inset" style="padding:12px">
         <div class="t-micro">Em aberto</div>
-        <div class="t-h2" style="font-family:var(--font-display);color:${abertoTotal ? 'var(--neg)' : 'var(--pos)'}">${money(abertoTotal)}</div>
+        <div class="t-h2" style="font-family:var(--font-display);color:${abertoTotal ? 'var(--neg)' : 'var(--pos)'}">${RC.paraHTML(money(abertoTotal), 'ficha-fin:aberto')}</div>
         <div class="t-xs dim">${abertos.length === 1 ? '1 mensalidade' : `${abertos.length} mensalidades`}</div>
       </div>
       <div class="card card--inset" style="padding:12px">
         <div class="t-micro">Mensalidade</div>
-        <div class="t-h2" style="font-family:var(--font-display)">${s.bolsa ? 'bolsa' : money(ticket)}</div>
+        <div class="t-h2" style="font-family:var(--font-display)">${s.bolsa ? 'bolsa' : RC.paraHTML(money(ticket), 'ficha-fin:mensalidade')}</div>
         <div class="t-xs dim">vence dia ${esc(s.dueDay)}${ultimoPago ? ` · pago em ${dateBR(ultimoPago.paidAt)}` : ''}</div>
       </div>
     </div>

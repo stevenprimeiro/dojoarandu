@@ -1,5 +1,5 @@
 ARANDU — SISTEMA DO DOJO
-versão 3.3.91
+versão 3.3.92
 
 ================================================================
 O QUE É
@@ -16,7 +16,7 @@ instala na tela inicial como app (PWA).
 CONTEÚDO DO PACOTE
 ================================================================
 
-  index.html                         890.9 KB
+  index.html                         902.9 KB
   manifest.webmanifest                 1.7 KB
   sw.js                                3.7 KB
   assets/icon-192.png                 29.2 KB
@@ -94,15 +94,16 @@ DADOS E SINCRONIA
   no repositório. O app usa só a chave pública do Supabase.
 
 ================================================================
-NESTA VERSÃO (3.3.91)
+NESTA VERSÃO (3.3.92)
 ================================================================
 
-- Aparência: A porta de entrada usa o laranja-vermelho da logo (#fd341d) nos destaques, foco, teclas PIN e usuário selecionado.
+- Números com contador rolante estilo odômetro: ao abrir a página, os indicadores (KPIs), os números grandes dos cartões e os números das fichas rolam de 0 até o valor; quando um valor muda na mesma tela, rola do número anterior até o novo. Não usa biblioteca externa e respeita a opção de movimento reduzido do aparelho.
 
 ================================================================
 VERSÕES RECENTES
 ================================================================
 
+  3.3.92 · 2026-12-15
   3.3.91 · 2026-11-28
   3.3.90 · 2026-11-28
   3.3.89 · 2026-11-28

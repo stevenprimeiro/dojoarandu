@@ -6,7 +6,7 @@
 Chamada, mensalidades, treinos, calendário e relatórios — com a base compartilhada
 entre os três professores, ao vivo.
 
-`v3.3.91` · zero dependências · base no Supabase · abre offline
+`v3.3.92` · zero dependências · base no Supabase · abre offline
 
 </div>
 
@@ -25,8 +25,8 @@ de estado **sem recarregar a página**.
 
 | | |
 | :--- | :--- |
-| **Versão** | 3.3.91 |
-| **App** | `index.html` — 891 KB, tudo embutido (CSS, JS, SVG, imagem da marca) · **sem base de dados dentro** |
+| **Versão** | 3.3.92 |
+| **App** | `index.html` — 903 KB, tudo embutido (CSS, JS, SVG, imagem da marca) · **sem base de dados dentro** |
 | **Dependências externas** | **zero** — sem CDN, sem fonte externa, sem biblioteca de gráfico |
 | **Usuários** | exatamente três: Nicholas, Anderson e Steven |
 | **Base** | Supabase · projeto `dojoarandu` · Postgres + RLS fechado |
@@ -156,6 +156,7 @@ acessibilidade do HTML, uma varredura de tela × tema × paleta conferindo o con
 
 | Versão | O que trouxe |
 | :--- | :--- |
+| **3.3.92** | contador rolante estilo odômetro (prompt *Counter* do Superdesign) nos números do app: ao abrir a página os indicadores rolam de 0 até o valor, e uma ficha também anima os números ao abrir; sem biblioteca externa, com o gradiente do rolo nos dois temas e respeitando *movimento reduzido* |
 | **3.3.91** | destaques da tela de login fixos no laranja-vermelho `#fd341d` da logo; o restante do app mantém a paleta escolhida |
 | **3.3.90** | botão Fazer chamada da tela inicial corrigido; ações `data-act` cobertas e nós SVG do mapa técnico passam a aceitar Enter/Espaço |
 | **3.3.89** | imagem oficial agora com fundo transparente; traços pretos preservados em login, splash, interface e ícones PWA |
